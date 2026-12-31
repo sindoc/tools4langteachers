@@ -1,3 +1,5 @@
 * text=auto eol=lf
+*.xsl linguist-language=XSLT
+site/** linguist-generated
 *.cmd text eol=crlf
 *.png binary

@@ -1,0 +1,1156 @@
+
+ { "en" : 
+  [ 
+   { "typed" : 
+    [ "film",
+     "movie",
+     "cinema",
+     "motion picture" ],
+    "finds" : 
+    [ "film",
+     "movie",
+     "cinema",
+     "motion picture" ] },
+   
+   { "typed" : 
+    [ "holiday",
+     "vacation" ],
+    "finds" : 
+    [ "holiday",
+     "vacation" ] },
+   
+   { "typed" : 
+    [ "timetable",
+     "schedule" ],
+    "finds" : 
+    [ "timetable",
+     "schedule" ] },
+   
+   { "typed" : 
+    [ "lift",
+     "elevator" ],
+    "finds" : 
+    [ "lift",
+     "elevator" ] },
+   
+   { "typed" : 
+    [ "flat",
+     "apartment" ],
+    "finds" : 
+    [ "flat",
+     "apartment" ] },
+   
+   { "typed" : 
+    [ "truck",
+     "lorry" ],
+    "finds" : 
+    [ "truck",
+     "lorry" ] },
+   
+   { "typed" : 
+    [ "shop",
+     "store",
+     "supermarket",
+     "mall" ],
+    "finds" : 
+    [ "shop",
+     "store",
+     "supermarket",
+     "mall" ] },
+   
+   { "typed" : 
+    [ "railway",
+     "railroad",
+     "train" ],
+    "finds" : 
+    [ "railway",
+     "railroad",
+     "train" ] },
+   
+   { "typed" : 
+    [ "taxi",
+     "cab" ],
+    "finds" : 
+    [ "taxi",
+     "cab" ] },
+   
+   { "typed" : 
+    [ "hire",
+     "rental",
+     "rent" ],
+    "finds" : 
+    [ "hire",
+     "rental",
+     "rent" ] },
+   
+   { "typed" : 
+    [ "parking",
+     "car park",
+     "parking lot" ],
+    "finds" : 
+    [ "parking",
+     "car park",
+     "parking lot" ] },
+   
+   { "typed" : 
+    [ "telephone",
+     "phone",
+     "mobile",
+     "mobile phone",
+     "cell phone",
+     "cellphone",
+     "smartphone" ],
+    "finds" : 
+    [ "telephone",
+     "phone",
+     "mobile",
+     "mobile phone",
+     "cell phone",
+     "cellphone",
+     "smartphone" ] },
+   
+   { "typed" : 
+    [ "television",
+     "tv",
+     "telly" ],
+    "finds" : 
+    [ "television",
+     "tv",
+     "telly" ] },
+   
+   { "typed" : 
+    [ "salesperson",
+     "shop assistant",
+     "sales clerk",
+     "sales assistant",
+     "cashier" ],
+    "finds" : 
+    [ "salesperson",
+     "shop assistant",
+     "sales clerk",
+     "sales assistant",
+     "cashier" ] },
+   
+   { "typed" : 
+    [ "city",
+     "town",
+     "downtown" ],
+    "finds" : 
+    [ "city",
+     "town",
+     "downtown" ] },
+   
+   { "typed" : 
+    [ "subway",
+     "underground",
+     "metro",
+     "tube" ],
+    "finds" : 
+    [ "train",
+     "public transport" ] },
+   
+   { "typed" : 
+    [ "soccer",
+     "football",
+     "basketball",
+     "tennis" ],
+    "finds" : 
+    [ "sport" ] },
+   
+   { "typed" : 
+    [ "tv show",
+     "tv series",
+     "soap opera",
+     "sitcom" ],
+    "finds" : 
+    [ "tv programme",
+     "television programme",
+     "programme" ] },
+   
+   { "typed" : 
+    [ "mail" ],
+    "finds" : 
+    [ "letter" ] },
+   
+   { "typed" : 
+    [ "cv",
+     "resume",
+     "cover letter" ],
+    "finds" : 
+    [ "application" ] },
+   
+   { "typed" : 
+    [ "college",
+     "university" ],
+    "finds" : 
+    [ "academic" ] },
+   
+   { "typed" : 
+    [ "trip",
+     "journey",
+     "travel*",
+     "tour",
+     "excursion",
+     "outing" ],
+    "finds" : 
+    [ "trip",
+     "journey",
+     "travel*",
+     "tour",
+     "excursion",
+     "outing" ] },
+   
+   { "typed" : 
+    [ "hotel",
+     "accommodation",
+     "lodging",
+     "housing" ],
+    "finds" : 
+    [ "hotel",
+     "accommodation",
+     "lodging",
+     "housing" ] },
+   
+   { "typed" : 
+    [ "restaurant",
+     "cafe",
+     "dining",
+     "eating out" ],
+    "finds" : 
+    [ "restaurant",
+     "cafe",
+     "dining",
+     "eating out" ] },
+   
+   { "typed" : 
+    [ "doctor",
+     "physician",
+     "gp" ],
+    "finds" : 
+    [ "doctor",
+     "physician",
+     "gp" ] },
+   
+   { "typed" : 
+    [ "symptom",
+     "ailment",
+     "illness",
+     "ill",
+     "sick",
+     "sickness",
+     "disease" ],
+    "finds" : 
+    [ "symptom",
+     "ailment",
+     "illness",
+     "ill",
+     "sick",
+     "sickness",
+     "disease" ] },
+   
+   { "typed" : 
+    [ "price",
+     "cost",
+     "money" ],
+    "finds" : 
+    [ "price",
+     "cost",
+     "money" ] },
+   
+   { "typed" : 
+    [ "buy",
+     "buying",
+     "purchase",
+     "shopping" ],
+    "finds" : 
+    [ "buy",
+     "buying",
+     "purchase",
+     "shopping" ] },
+   
+   { "typed" : 
+    [ "pet",
+     "animal" ],
+    "finds" : 
+    [ "pet",
+     "animal" ] },
+   
+   { "typed" : 
+    [ "weather",
+     "forecast" ],
+    "finds" : 
+    [ "weather",
+     "forecast" ] },
+   
+   { "typed" : 
+    [ "friend",
+     "mate",
+     "buddy" ],
+    "finds" : 
+    [ "friend",
+     "mate",
+     "buddy" ] },
+   
+   { "typed" : 
+    [ "colleague",
+     "coworker",
+     "co worker",
+     "workmate" ],
+    "finds" : 
+    [ "colleague",
+     "coworker",
+     "co worker",
+     "workmate" ] },
+   
+   { "typed" : 
+    [ "supervisor",
+     "boss",
+     "manager" ],
+    "finds" : 
+    [ "supervisor",
+     "boss",
+     "manager" ] },
+   
+   { "typed" : 
+    [ "job",
+     "career",
+     "profession" ],
+    "finds" : 
+    [ "occupation",
+     "employment",
+     "workplace" ] },
+   
+   { "typed" : 
+    [ "hello",
+     "goodbye",
+     "bye" ],
+    "finds" : 
+    [ "greet",
+     "greeting",
+     "farewell" ] },
+   
+   { "typed" : 
+    [ "chat",
+     "small talk",
+     "chitchat" ],
+    "finds" : 
+    [ "casual conversation",
+     "informal conversation" ] },
+   
+   { "typed" : 
+    [ "advertisement",
+     "advert",
+     "ad",
+     "commercials" ],
+    "finds" : 
+    [ "advertisement",
+     "advert",
+     "ad",
+     "commercials" ] },
+   
+   { "typed" : 
+    [ "leaflet",
+     "flyer",
+     "brochure",
+     "pamphlet",
+     "prospectus" ],
+    "finds" : 
+    [ "leaflet",
+     "flyer",
+     "brochure",
+     "pamphlet",
+     "prospectus" ] },
+   
+   { "typed" : 
+    [ "picture",
+     "photo",
+     "photograph",
+     "image",
+     "illustration",
+     "drawing" ],
+    "finds" : 
+    [ "picture",
+     "photo",
+     "photograph",
+     "image",
+     "illustration",
+     "drawing" ] },
+   
+   { "typed" : 
+    [ "story",
+     "stories",
+     "tale",
+     "narrative",
+     "anecdote" ],
+    "finds" : 
+    [ "story",
+     "stories",
+     "tale",
+     "narrative",
+     "anecdote" ] },
+   
+   { "typed" : 
+    [ "novel",
+     "fiction",
+     "literature" ],
+    "finds" : 
+    [ "novel",
+     "fiction",
+     "literature" ] },
+   
+   { "typed" : 
+    [ "poem",
+     "poetry" ],
+    "finds" : 
+    [ "poem",
+     "poetry" ] },
+   
+   { "typed" : 
+    [ "song",
+     "lyrics" ],
+    "finds" : 
+    [ "song",
+     "lyrics" ] },
+   
+   { "typed" : 
+    [ "podcast",
+     "radio",
+     "broadcast" ],
+    "finds" : 
+    [ "podcast",
+     "radio",
+     "broadcast" ] },
+   
+   { "typed" : 
+    [ "internet",
+     "online",
+     "website",
+     "web" ],
+    "finds" : 
+    [ "internet",
+     "online",
+     "website",
+     "web" ] },
+   
+   { "typed" : 
+    [ "social media",
+     "blog",
+     "vlog",
+     "forum" ],
+    "finds" : 
+    [ "social media",
+     "blog",
+     "vlog",
+     "forum" ] },
+   
+   { "typed" : 
+    [ "essay",
+     "composition" ],
+    "finds" : 
+    [ "essay",
+     "composition" ] },
+   
+   { "typed" : 
+    [ "questionnaire",
+     "survey" ],
+    "finds" : 
+    [ "questionnaire",
+     "survey" ] },
+   
+   { "typed" : 
+    [ "job interview" ],
+    "finds" : 
+    [ "interview" ] },
+   
+   { "typed" : 
+    [ "texting",
+     "sms" ],
+    "finds" : 
+    [ "text message" ] },
+   
+   { "typed" : 
+    [ "paper",
+     "press" ],
+    "finds" : 
+    [ "newspaper" ] },
+   
+   { "typed" : 
+    [ "loudspeaker",
+     "tannoy",
+     "pa system" ],
+    "finds" : 
+    [ "announcement" ] },
+   
+   { "typed" : 
+    [ "public speaking",
+     "powerpoint",
+     "slideshow" ],
+    "finds" : 
+    [ "presentation",
+     "slides" ] },
+   
+   { "typed" : 
+    [ "handwriting" ],
+    "finds" : 
+    [ "handwritten" ] },
+   
+   { "typed" : 
+    [ "write",
+     "writing",
+     "written" ],
+    "finds" : 
+    [ "write",
+     "writing",
+     "written" ] },
+   
+   { "typed" : 
+    [ "summar*",
+     "recap*",
+     "sum up",
+     "synthesis*" ],
+    "finds" : 
+    [ "summar*",
+     "recap*",
+     "sum up",
+     "synthesis*" ] },
+   
+   { "typed" : 
+    [ "paraphras*",
+     "rephras*",
+     "reformulat*",
+     "reword*" ],
+    "finds" : 
+    [ "paraphras*",
+     "rephras*",
+     "reformulat*",
+     "reword*" ] },
+   
+   { "typed" : 
+    [ "guess",
+     "infer*",
+     "deduce",
+     "extrapolate" ],
+    "finds" : 
+    [ "guess",
+     "infer*",
+     "deduce",
+     "extrapolate" ] },
+   
+   { "typed" : 
+    [ "persua*",
+     "convinc*" ],
+    "finds" : 
+    [ "persua*",
+     "convinc*" ] },
+   
+   { "typed" : 
+    [ "compar*",
+     "contrast*" ],
+    "finds" : 
+    [ "compar*",
+     "contrast*" ] },
+   
+   { "typed" : 
+    [ "opinion",
+     "view",
+     "viewpoint",
+     "point of view" ],
+    "finds" : 
+    [ "opinion",
+     "view",
+     "viewpoint",
+     "point of view" ] },
+   
+   { "typed" : 
+    [ "dispute",
+     "conflict",
+     "disagreement",
+     "quarrel" ],
+    "finds" : 
+    [ "dispute",
+     "conflict",
+     "disagreement",
+     "quarrel" ] },
+   
+   { "typed" : 
+    [ "complaint",
+     "complain",
+     "complaining" ],
+    "finds" : 
+    [ "complaint",
+     "complain",
+     "complaining" ] },
+   
+   { "typed" : 
+    [ "apolog*",
+     "sorry" ],
+    "finds" : 
+    [ "apolog*",
+     "sorry" ] },
+   
+   { "typed" : 
+    [ "collaborat*",
+     "cooperat*",
+     "teamwork",
+     "group work",
+     "pair work" ],
+    "finds" : 
+    [ "collaborat*",
+     "cooperat*",
+     "teamwork",
+     "group work",
+     "pair work" ] },
+   
+   { "typed" : 
+    [ "mistake",
+     "error",
+     "slip" ],
+    "finds" : 
+    [ "mistake",
+     "error",
+     "slip" ] },
+   
+   { "typed" : 
+    [ "joke",
+     "joking",
+     "humour",
+     "humorous",
+     "funny",
+     "amusing" ],
+    "finds" : 
+    [ "joke",
+     "joking",
+     "humour",
+     "humorous",
+     "funny",
+     "amusing" ] },
+   
+   { "typed" : 
+    [ "irony",
+     "ironic",
+     "sarcasm",
+     "sarcastic" ],
+    "finds" : 
+    [ "irony",
+     "ironic",
+     "sarcasm",
+     "sarcastic" ] },
+   
+   { "typed" : 
+    [ "slang",
+     "colloquial*" ],
+    "finds" : 
+    [ "slang",
+     "colloquial*" ] },
+   
+   { "typed" : 
+    [ "feeling",
+     "emotion*",
+     "mood" ],
+    "finds" : 
+    [ "feeling",
+     "emotion*",
+     "mood" ] },
+   
+   { "typed" : 
+    [ "empathy",
+     "sympath*",
+     "condolence" ],
+    "finds" : 
+    [ "empathy",
+     "sympath*",
+     "condolence" ] },
+   
+   { "typed" : 
+    [ "prejudice",
+     "bias",
+     "stereotype" ],
+    "finds" : 
+    [ "prejudice",
+     "bias",
+     "stereotype" ] },
+   
+   { "typed" : 
+    [ "fast",
+     "quick",
+     "quickly",
+     "rapid",
+     "rapidly" ],
+    "finds" : 
+    [ "fast",
+     "quick",
+     "quickly",
+     "rapid",
+     "rapidly" ] },
+   
+   { "typed" : 
+    [ "difficult",
+     "difficulty",
+     "difficulties",
+     "hard",
+     "challenging" ],
+    "finds" : 
+    [ "difficult",
+     "difficulty",
+     "difficulties",
+     "hard",
+     "challenging" ] },
+   
+   { "typed" : 
+    [ "spelling",
+     "spell",
+     "spelt",
+     "spelled",
+     "orthographic*" ],
+    "finds" : 
+    [ "spelling",
+     "spell",
+     "spelt",
+     "spelled",
+     "orthographic*" ] },
+   
+   { "typed" : 
+    [ "grammar",
+     "grammatical*",
+     "syntax" ],
+    "finds" : 
+    [ "grammar",
+     "grammatical*",
+     "syntax" ] },
+   
+   { "typed" : 
+    [ "pronunciation",
+     "pronounc*",
+     "mispron*",
+     "phonological" ],
+    "finds" : 
+    [ "pronunciation",
+     "pronounc*",
+     "mispron*",
+     "phonological" ] },
+   
+   { "typed" : 
+    [ "vocabulary",
+     "vocab",
+     "lexis",
+     "lexical" ],
+    "finds" : 
+    [ "vocabulary",
+     "vocab",
+     "lexis",
+     "lexical" ] },
+   
+   { "typed" : 
+    [ "assignment",
+     "homework" ],
+    "finds" : 
+    [ "assignment",
+     "homework" ] },
+   
+   { "typed" : 
+    [ "learner",
+     "student",
+     "pupil" ],
+    "finds" : 
+    [ "learner",
+     "student",
+     "pupil" ] },
+   
+   { "typed" : 
+    [ "pros and cons",
+     "pros",
+     "benefit" ],
+    "finds" : 
+    [ "advantage",
+     "disadvantage" ] },
+   
+   { "typed" : 
+    [ "gist",
+     "main idea",
+     "main point" ],
+    "finds" : 
+    [ "gist",
+     "main point",
+     "main idea" ] },
+   
+   { "typed" : 
+    [ "manual",
+     "guidelines" ],
+    "finds" : 
+    [ "instructions" ] } ],
+  "fr" : 
+  [ 
+   { "typed" : 
+    [ "film",
+     "cinéma" ],
+    "finds" : 
+    [ "film",
+     "cinéma" ] },
+   
+   { "typed" : 
+    [ "courriel",
+     "e-mail",
+     "mail",
+     "mél" ],
+    "finds" : 
+    [ "courriel",
+     "e-mail",
+     "mail",
+     "mél" ] },
+   
+   { "typed" : 
+    [ "télévision",
+     "télé",
+     "tv",
+     "télévisé*" ],
+    "finds" : 
+    [ "télévision",
+     "télé",
+     "tv",
+     "télévisé*" ] },
+   
+   { "typed" : 
+    [ "téléphone",
+     "portable",
+     "mobile",
+     "cellulaire",
+     "téléphonique" ],
+    "finds" : 
+    [ "téléphone",
+     "portable",
+     "mobile",
+     "cellulaire",
+     "téléphonique" ] },
+   
+   { "typed" : 
+    [ "voyage",
+     "trajet",
+     "excursion",
+     "déplacement" ],
+    "finds" : 
+    [ "voyage",
+     "trajet",
+     "excursion",
+     "déplacement" ] },
+   
+   { "typed" : 
+    [ "magasin",
+     "boutique",
+     "supermarché" ],
+    "finds" : 
+    [ "magasin",
+     "boutique",
+     "supermarché" ] },
+   
+   { "typed" : 
+    [ "achat",
+     "courses",
+     "acheter" ],
+    "finds" : 
+    [ "achat",
+     "courses",
+     "acheter" ] },
+   
+   { "typed" : 
+    [ "prix",
+     "coût",
+     "tarif",
+     "argent" ],
+    "finds" : 
+    [ "prix",
+     "coût",
+     "tarif",
+     "argent" ] },
+   
+   { "typed" : 
+    [ "hôtel",
+     "logement",
+     "hébergement",
+     "habitation" ],
+    "finds" : 
+    [ "hôtel",
+     "logement",
+     "hébergement",
+     "habitation" ] },
+   
+   { "typed" : 
+    [ "médecin",
+     "docteur" ],
+    "finds" : 
+    [ "médecin",
+     "docteur" ] },
+   
+   { "typed" : 
+    [ "symptôme",
+     "maladie",
+     "malade" ],
+    "finds" : 
+    [ "symptôme",
+     "maladie",
+     "malade" ] },
+   
+   { "typed" : 
+    [ "ami",
+     "amie",
+     "copain",
+     "copine" ],
+    "finds" : 
+    [ "ami",
+     "amie",
+     "copain",
+     "copine" ] },
+   
+   { "typed" : 
+    [ "image",
+     "photo",
+     "illustration",
+     "dessin" ],
+    "finds" : 
+    [ "image",
+     "photo",
+     "illustration",
+     "dessin" ] },
+   
+   { "typed" : 
+    [ "lettre",
+     "courrier",
+     "correspondance" ],
+    "finds" : 
+    [ "lettre",
+     "courrier",
+     "correspondance" ] },
+   
+   { "typed" : 
+    [ "publicité",
+     "pub",
+     "petite annonce" ],
+    "finds" : 
+    [ "publicité",
+     "pub",
+     "petite annonce" ] },
+   
+   { "typed" : 
+    [ "brochure",
+     "prospectus",
+     "dépliant" ],
+    "finds" : 
+    [ "brochure",
+     "prospectus",
+     "dépliant" ] },
+   
+   { "typed" : 
+    [ "histoire",
+     "récit",
+     "conte",
+     "anecdote" ],
+    "finds" : 
+    [ "histoire",
+     "récit",
+     "conte",
+     "anecdote" ] },
+   
+   { "typed" : 
+    [ "roman",
+     "littérature" ],
+    "finds" : 
+    [ "roman",
+     "littérature" ] },
+   
+   { "typed" : 
+    [ "poème",
+     "poésie" ],
+    "finds" : 
+    [ "poème",
+     "poésie" ] },
+   
+   { "typed" : 
+    [ "essai",
+     "dissertation",
+     "rédaction" ],
+    "finds" : 
+    [ "essai",
+     "dissertation",
+     "rédaction" ] },
+   
+   { "typed" : 
+    [ "exposé",
+     "présentation",
+     "conférence" ],
+    "finds" : 
+    [ "exposé",
+     "présentation",
+     "conférence" ] },
+   
+   { "typed" : 
+    [ "résumé",
+     "résumer",
+     "résumant",
+     "synthèse",
+     "synthétiser",
+     "récapituler" ],
+    "finds" : 
+    [ "résumé",
+     "résumer",
+     "résumant",
+     "synthèse",
+     "synthétiser",
+     "récapituler" ] },
+   
+   { "typed" : 
+    [ "reformul*",
+     "paraphras*" ],
+    "finds" : 
+    [ "reformul*",
+     "paraphras*" ] },
+   
+   { "typed" : 
+    [ "déduire",
+     "déduction",
+     "deviner",
+     "inférer" ],
+    "finds" : 
+    [ "déduire",
+     "déduction",
+     "deviner",
+     "inférer" ] },
+   
+   { "typed" : 
+    [ "opinion",
+     "avis",
+     "point de vue" ],
+    "finds" : 
+    [ "opinion",
+     "avis",
+     "point de vue" ] },
+   
+   { "typed" : 
+    [ "désaccord",
+     "conflit",
+     "dispute" ],
+    "finds" : 
+    [ "désaccord",
+     "conflit",
+     "dispute" ] },
+   
+   { "typed" : 
+    [ "plainte",
+     "réclamation" ],
+    "finds" : 
+    [ "plainte",
+     "réclamation" ] },
+   
+   { "typed" : 
+    [ "excuse",
+     "s’excuser",
+     "pardon" ],
+    "finds" : 
+    [ "excuse",
+     "s’excuser",
+     "pardon" ] },
+   
+   { "typed" : 
+    [ "collabor*",
+     "coopér*" ],
+    "finds" : 
+    [ "collabor*",
+     "coopér*" ] },
+   
+   { "typed" : 
+    [ "erreur",
+     "faute" ],
+    "finds" : 
+    [ "erreur",
+     "faute" ] },
+   
+   { "typed" : 
+    [ "humour",
+     "blague",
+     "plaisanterie",
+     "plaisanter" ],
+    "finds" : 
+    [ "humour",
+     "blague",
+     "plaisanterie",
+     "plaisanter" ] },
+   
+   { "typed" : 
+    [ "émotion",
+     "sentiment" ],
+    "finds" : 
+    [ "émotion",
+     "sentiment" ] },
+   
+   { "typed" : 
+    [ "vocabulaire",
+     "lexique",
+     "lexical*" ],
+    "finds" : 
+    [ "vocabulaire",
+     "lexique",
+     "lexical*" ] },
+   
+   { "typed" : 
+    [ "grammaire",
+     "grammatical*" ],
+    "finds" : 
+    [ "grammaire",
+     "grammatical*" ] },
+   
+   { "typed" : 
+    [ "orthographe",
+     "orthographique" ],
+    "finds" : 
+    [ "orthographe",
+     "orthographique" ] },
+   
+   { "typed" : 
+    [ "difficile",
+     "difficulté",
+     "dur" ],
+    "finds" : 
+    [ "difficile",
+     "difficulté",
+     "dur" ] },
+   
+   { "typed" : 
+    [ "rapide",
+     "rapidement",
+     "vite" ],
+    "finds" : 
+    [ "rapide",
+     "rapidement",
+     "vite" ] },
+   
+   { "typed" : 
+    [ "comparer",
+     "comparaison" ],
+    "finds" : 
+    [ "comparer",
+     "comparaison" ] },
+   
+   { "typed" : 
+    [ "météo",
+     "temps qu’il fait" ],
+    "finds" : 
+    [ "météo",
+     "temps qu’il fait" ] },
+   
+   { "typed" : 
+    [ "boulot",
+     "métier",
+     "job" ],
+    "finds" : 
+    [ "travail",
+     "emploi" ] },
+   
+   { "typed" : 
+    [ "foot",
+     "football",
+     "tennis" ],
+    "finds" : 
+    [ "sport" ] },
+   
+   { "typed" : 
+    [ "devoirs" ],
+    "finds" : 
+    [ "tâche" ] } ] }

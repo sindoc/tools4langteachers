@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="../schema/planner.rnc" type="application/relax-ng-compact-syntax"?>
+<!-- The whole planner. This is the file to transform: xslt/planner.xsl makes site/ from it. -->
+<planner xmlns="https://sindoc.github.io/tools4langteachers/ns/site"
+         xmlns:db="http://docbook.org/ns/docbook"
+         xmlns:xi="http://www.w3.org/2001/XInclude"
+         xml:lang="en">
+  <db:info>
+    <db:title>CEFR levels by skill</db:title>
+    <db:abstract>
+      <db:para>A planner for English teachers. Set a student’s CEFR level in listening, reading, speaking and writing on a blue staircase, see what to teach next, tick off can-do statements and save the profile. Includes an Oxford Discover 5 unit map with easier and harder goals, grammar and vocabulary by level, all CEFR 2020 descriptors in English and French, search and a quiz. Also known as a student progress tracker or can-do checklist.</db:para>
+    </db:abstract>
+  </db:info>
+
+  <!-- the tabs, in this order -->
+  <pages>
+    <xi:include href="pages/student.xml"/>
+    <xi:include href="pages/od5.xml"/>
+    <xi:include href="pages/level.xml"/>
+    <xi:include href="pages/ladder.xml"/>
+    <xi:include href="pages/search.xml"/>
+    <xi:include href="pages/quiz.xml"/>
+    <xi:include href="pages/notes.xml"/>
+  </pages>
+
+  <!-- what the pages are made from -->
+  <content>
+    <xi:include href="cefr/framework.xml"/>
+    <xi:include href="course/oxford-discover.xml"/>
+    <xi:include href="course/core-inventory.xml"/>
+    <xi:include href="synonyms.xml"/>
+  </content>
+</planner>

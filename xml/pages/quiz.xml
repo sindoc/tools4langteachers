@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="../../schema/planner.rnc" type="application/relax-ng-compact-syntax"?>
+<page xmlns="https://sindoc.github.io/tools4langteachers/ns/site"
+      xmlns:db="http://docbook.org/ns/docbook"
+      name="quiz">
+  <db:info>
+    <db:title>Which level is this?</db:title>
+    <db:titleabbrev>Quiz me</db:titleabbrev>
+  </db:info>
+
+  <db:para role="aside">Plus levels count as their main level: B2+ is B2.</db:para>
+  <level-quiz label="Skill"/>
+</page>

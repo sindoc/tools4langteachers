@@ -1,0 +1,716 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="../../schema/planner.rnc" type="application/relax-ng-compact-syntax"?>
+<!-- CEFR descriptors for writing. © Council of Europe, 2020: see NOTICE.md. The wording is theirs.
+     <condition> marks the help or limit written into a descriptor. The marks are ours: please correct them. -->
+<scales xmlns="https://sindoc.github.io/tools4langteachers/ns/cefr" skill="writing">
+
+  <activity>
+    <title xml:lang="en">Written production</title>
+
+    <scale xml:id="overall-written-production">
+      <title xml:lang="en">Overall written production</title>
+      <title xml:lang="fr">Production écrite générale</title>
+      <descriptor n="316" level="C2">
+        <can xml:lang="en">Can produce clear, smoothly flowing, complex texts in an appropriate and effective style and a logical structure which helps the reader identify significant points.</can>
+        <can xml:lang="fr">Peut composer des textes clairs, limpides et fluides, dans un style approprié et efficace, avec une structure logique qui aide le destinataire à identifier les points importants.</can>
+      </descriptor>
+      <descriptor n="317" level="C1">
+        <can xml:lang="en">Can produce clear, well-structured texts of complex subjects, underlining the relevant salient issues, expanding and supporting points of view at some length with subsidiary points, reasons and relevant examples, and rounding off with an appropriate conclusion.</can>
+        <can xml:lang="fr">Peut composer des textes clairs, bien structurés sur des sujets complexes, en soulignant les points pertinents les plus saillants et en développant et confirmant un point de vue de manière élaborée par l’intégration d’arguments secondaires, de justifications et d’exemples pertinents pour parvenir à une conclusion appropriée.</can>
+      </descriptor>
+      <descriptor n="318" level="C1">
+        <can xml:lang="en">Can employ the structure and conventions of a variety of genres, varying the tone, style and register according to addressee, text type and theme.</can>
+        <can xml:lang="fr">Peut utiliser la structure et les conventions d’une diversité de genres, en adaptant le ton, le style et le registre au public cible, ainsi que le type de texte et le sujet.</can>
+      </descriptor>
+      <descriptor n="319" level="B2">
+        <can xml:lang="en">Can produce clear, detailed texts on a variety of subjects related to their field of interest, synthesising and evaluating information and arguments from a number of sources.</can>
+        <can xml:lang="fr">Peut composer des textes clairs et détaillés sur une gamme étendue de sujets relatifs à son domaine d’intérêt en faisant la synthèse et l’évaluation d’informations et d’arguments empruntés à des sources diverses.</can>
+      </descriptor>
+      <descriptor n="320" level="B1">
+        <can xml:lang="en">Can produce straightforward connected texts on a range of familiar subjects within their field of interest, by linking a series of shorter discrete elements into a linear sequence.</can>
+        <can xml:lang="fr">Peut produire des textes suivis non complexes sur une gamme de sujets variés dans son domaine en liant une série d’éléments discrets en une séquence linéaire.</can>
+      </descriptor>
+      <descriptor n="321" level="A2">
+        <can xml:lang="en">Can produce a series of simple phrases and sentences linked with simple connectors like “and”, “but” and “because”.</can>
+        <can xml:lang="fr">Peut produire une série d’expressions et de phrases simples reliées par des connecteurs simples tels que « et », « <condition>mais » et « parce que »</condition>.</can>
+      </descriptor>
+      <descriptor n="322" level="A1">
+        <can xml:lang="en">Can give information about matters of personal relevance (e.g. likes and dislikes, family, pets) using simple words/signs and basic expressions.</can>
+        <can xml:lang="fr">Peut donner des renseignements sur des sujets relevant de sa vie privée (par ex. ce qu’il/elle aime et n’aime pas, la famille, les animaux domestiques) en utilisant des mots et des expressions simples.</can>
+      </descriptor>
+      <descriptor n="323" level="A1">
+        <can xml:lang="en">Can produce simple isolated phrases and sentences.</can>
+        <can xml:lang="fr">Peut produire des expressions et des phrases simples isolées.</can>
+      </descriptor>
+      <descriptor n="324" level="Pre-A1">
+        <can xml:lang="en">Can give basic personal information (e.g. name, address, nationality)<condition>, perhaps with the use of a dictionary</condition>.</can>
+        <can xml:lang="fr">Peut donner des renseignements simples et personnels (par ex. le nom, l’adresse, la nationalité) <condition>en utilisant éventuellement un dictionnaire</condition>.</can>
+      </descriptor>
+    </scale>
+
+    <scale xml:id="creative-writing">
+      <title xml:lang="en">Creative writing</title>
+      <title xml:lang="fr">Écriture créative</title>
+      <descriptor n="325" level="C2">
+        <can xml:lang="en">Can relate clear, smoothly flowing and engaging stories and descriptions of experience in a style appropriate to the genre adopted.</can>
+        <can xml:lang="fr">Peut raconter des histoires ou des récits d’expérience captivants, de manière limpide et fluide et dans un style approprié au genre adopté.</can>
+      </descriptor>
+      <descriptor n="326" level="C2">
+        <can xml:lang="en">Can exploit idiom and humour appropriately to enhance the impact of the text.</can>
+        <can xml:lang="fr">Peut utiliser des expressions idiomatiques et faire preuve d’humour à bon escient pour renforcer l’impact du texte.</can>
+      </descriptor>
+      <descriptor n="327" level="C1">
+        <can xml:lang="en">Can produce clear, detailed, well-structured and developed descriptions and imaginative texts in an assured, personal, natural style appropriate to the reader in mind.</can>
+        <can xml:lang="fr">Peut composer des textes descriptifs et de fiction clairs, détaillés, bien construits dans un style sûr, personnel et naturel approprié au lecteur visé.</can>
+      </descriptor>
+      <descriptor n="328" level="C1">
+        <can xml:lang="en">Can incorporate idiom and humour, <condition>though use of the latter is not always appropriate</condition>.</can>
+        <can xml:lang="fr">Peut intégrer des expressions idiomatiques et humoristiques, ces dernières n’étant pas toujours utilisées à bon escient.</can>
+      </descriptor>
+      <descriptor n="329" level="C1">
+        <can xml:lang="en">Can give a detailed critical review of cultural events (e.g. plays, films, concerts) or literary works.</can>
+        <can xml:lang="fr">Peut faire un rapport critique détaillé d’événements culturels ou d’œuvres littéraires (par ex. des pièces de théâtre, des films, des concerts).</can>
+      </descriptor>
+      <descriptor n="330" level="B2+">
+        <can xml:lang="en">Can give clear, detailed descriptions of real or imaginary events and experiences marking the relationship between ideas in clear connected text, and following established conventions of the genre concerned.</can>
+        <can xml:lang="fr">Peut faire des descriptions élaborées d’événements et d’expériences réels ou imaginaires en indiquant la relation entre les idées d’un texte bien structuré et en respectant les règles du genre en question.</can>
+      </descriptor>
+      <descriptor n="331" level="B2">
+        <can xml:lang="en">Can give clear, detailed descriptions on a variety of subjects related to their field of interest.</can>
+        <can xml:lang="fr">Peut faire des descriptions claires et détaillées sur une variété de sujets en rapport avec son domaine d’intérêt.</can>
+      </descriptor>
+      <descriptor n="332" level="B2">
+        <can xml:lang="en">Can give a review of a film, book or play.</can>
+        <can xml:lang="fr">Peut faire une critique de film, de livre ou de pièce de théâtre.</can>
+      </descriptor>
+      <descriptor n="333" level="B1+">
+        <can xml:lang="en">Can clearly signal chronological sequence in narrative text.</can>
+        <can xml:lang="fr">Peut indiquer clairement l’ordre chronologique d’un texte narratif.</can>
+      </descriptor>
+      <descriptor n="334" level="B1+">
+        <can xml:lang="en">Can give a simple review of a film, book or TV programme using a limited range of language.</can>
+        <can xml:lang="fr">Peut faire une critique simple d’un film, un livre ou un programme télévisé, en utilisant une gamme limitée de langage.</can>
+      </descriptor>
+      <descriptor n="335" level="B1">
+        <can xml:lang="en">Can give straightforward, detailed descriptions on a range of familiar subjects within their field of interest.</can>
+        <can xml:lang="fr">Peut faire des descriptions détaillées non complexes sur une gamme étendue de sujets familiers dans le cadre de son domaine d’intérêt.</can>
+      </descriptor>
+      <descriptor n="336" level="B1">
+        <can xml:lang="en">Can give accounts of experiences, describing feelings and reactions in simple, connected text.</can>
+        <can xml:lang="fr">Peut faire le compte rendu d’expériences en décrivant ses sentiments et ses réactions dans un texte simple et structuré.</can>
+      </descriptor>
+      <descriptor n="337" level="B1">
+        <can xml:lang="en">Can give a description of an event, a recent trip – real or imagined.</can>
+        <can xml:lang="fr">Peut faire la description d’un événement, d’un voyage récent, réel ou imaginé.</can>
+      </descriptor>
+      <descriptor n="338" level="B1">
+        <can xml:lang="en">Can narrate a story.</can>
+        <can xml:lang="fr">Peut raconter une histoire.</can>
+      </descriptor>
+      <descriptor n="339" level="A2+">
+        <can xml:lang="en">Can describe everyday aspects of their environment e.g. people, places, a job or study experience in linked sentences.</can>
+        <can xml:lang="fr">Peut décrire les aspects quotidiens de son environnement, par exemple les gens, les lieux, le travail ou les études, avec des phrases reliées entre elles.</can>
+      </descriptor>
+      <descriptor n="340" level="A2+">
+        <can xml:lang="en">Can give very short, basic descriptions of events, past activities and personal experiences.</can>
+        <can xml:lang="fr">Peut faire une description brève et élémentaire d’un événement, d’activités passées et d’expériences personnelles.</can>
+      </descriptor>
+      <descriptor n="341" level="A2+">
+        <can xml:lang="en">Can tell a simple story (e.g. about events on a holiday or about life in the distant future).</can>
+        <can xml:lang="fr">Peut raconter une histoire simple (par ex. sur des événements lors de vacances ou sur la vie dans un avenir lointain).</can>
+      </descriptor>
+      <descriptor n="342" level="A2">
+        <can xml:lang="en">Can produce a series of simple phrases and sentences about their family, living conditions, educational background, or present or most recent job.</can>
+        <can xml:lang="fr">Peut produire une suite de phrases et d’expressions simples sur sa famille, ses conditions de vie, sa formation, son travail actuel ou le dernier en date.</can>
+      </descriptor>
+      <descriptor n="343" level="A2">
+        <can xml:lang="en">Can create short, simple imaginary biographies and simple poems about people.</can>
+        <can xml:lang="fr">Peut créer élaborer des biographies imaginaires et des poèmes courts et simples sur les gens.</can>
+      </descriptor>
+      <descriptor n="344" level="A2">
+        <can xml:lang="en">Can create diary entries that describe activities (e.g. daily routine, outings, sports, hobbies), people and places, using basic, concrete vocabulary and simple phrases and sentences with simple connectives like “and”, “but” and “because”.</can>
+        <can xml:lang="fr">Peut créer des rubriques de journal décrivant des activités (par ex. les occupations quotidiennes, les sorties, le sport, les passe-temps), des personnes et des lieux, en utilisant un vocabulaire concret et des expressions et des phrases simples avec des connecteurs simples tels que « et », « <condition>mais », « parce que »</condition>.</can>
+      </descriptor>
+      <descriptor n="345" level="A2">
+        <can xml:lang="en">Can compose an introduction to a story or continue a story, <condition>provided they can consult a dictionary and references </condition>(e.g. tables of verb tenses in a course book).</can>
+        <can xml:lang="fr">Peut imaginer le début d’une histoire ou en continuer une, <condition>à condition de pouvoir consulter un dictionnaire et des ouvrages de référence </condition>(par ex. les tables de conjugaisons dans un manuel scolaire).</can>
+      </descriptor>
+      <descriptor n="346" level="A1">
+        <can xml:lang="en">Can produce simple phrases and sentences about themselves and imaginary people, where they live and what they do.</can>
+        <can xml:lang="fr">Peut produire des phrases et des expressions simples sur lui/elle-même et des personnages imaginaires, où ils vivent et ce qu’ils font.</can>
+      </descriptor>
+      <descriptor n="347" level="A1">
+        <can xml:lang="en">Can describe in very simple language what a room looks like.</can>
+        <can xml:lang="fr">Peut décrire très simplement une pièce dans une habitation.</can>
+      </descriptor>
+      <descriptor n="348" level="A1">
+        <can xml:lang="en">Can use simple words/signs and phrases to describe certain everyday objects (e.g. the colour of a car, whether it is big or small).</can>
+        <can xml:lang="fr">Peut utiliser des mots ou des signes et des expressions simples pour décrire certains objets familiers (par ex. la couleur d’une voiture, sa taille).</can>
+      </descriptor>
+      <no-descriptor n="349" level="Pre-A1">
+        <note xml:lang="en">No descriptors available</note>
+        <note xml:lang="fr">Pas de descripteur disponible</note>
+      </no-descriptor>
+    </scale>
+
+    <scale xml:id="reports-and-essays">
+      <title xml:lang="en">Reports and essays</title>
+      <title xml:lang="fr">Essais et rapports</title>
+      <descriptor n="350" level="C2">
+        <can xml:lang="en">Can produce clear, smoothly flowing, complex reports, articles or essays which present a case, or give critical appreciation of proposals or literary works.</can>
+        <can xml:lang="fr">Peut produire des rapports, articles ou essais complexes clairs et fluides, qui posent une problématique ou peut donner une appréciation critique sur des propositions ou des œuvres littéraires.</can>
+      </descriptor>
+      <descriptor n="351" level="C2">
+        <can xml:lang="en">Can provide an appropriate and effective logical structure which helps the reader identify significant points.</can>
+        <can xml:lang="fr">Peut proposer un plan logique adapté et efficace qui aide le lecteur à identifier les points importants.</can>
+      </descriptor>
+      <descriptor n="352" level="C2">
+        <can xml:lang="en">Can set out multiple perspectives on complex academic or professional topics, clearly distinguishing their own ideas and opinions from those in the sources.</can>
+        <can xml:lang="fr">Peut présenter sous diverses perspectives des sujets académiques ou professionnels en faisant une distinction claire entre ses propres idées et opinions et celles des sources.</can>
+      </descriptor>
+      <descriptor n="353" level="C1">
+        <can xml:lang="en">Can produce clear, well-structured expositions of complex subjects, underlining the relevant salient issues.</can>
+        <can xml:lang="fr">Peut exposer clairement et de façon bien structurée des sujets complexes en soulignant les points marquants pertinents.</can>
+      </descriptor>
+      <descriptor n="354" level="C1">
+        <can xml:lang="en">Can expand and support points of view at some length with subsidiary points, reasons and relevant examples.</can>
+        <can xml:lang="fr">Peut développer et soutenir des points de vue assez longuement à l’aide d’arguments secondaires, de justifications et d’exemples pertinents.</can>
+      </descriptor>
+      <descriptor n="355" level="C1">
+        <can xml:lang="en">Can produce a suitable introduction and conclusion to a longer report, article or dissertation on a complex academic or professional topic <condition>provided the topic is within their field of interest and there are opportunities for redrafting and revision</condition>.</can>
+        <can xml:lang="fr">Peut concevoir une introduction et une conclusion appropriées pour un rapport, un article ou une dissertation d’une certaine longueur et sur un sujet académique ou professionnel complexe, <condition>à condition qu’il soit en rapport avec son centre d’intérêt et qu’il lui soit possible de corriger le texte</condition>.</can>
+      </descriptor>
+      <descriptor n="356" level="B2+">
+        <can xml:lang="en">Can produce an essay or report which develops an argument systematically with appropriate highlighting of significant points and relevant supporting detail.</can>
+        <can xml:lang="fr">Peut produire un essai ou un rapport qui développe une argumentation de façon méthodique en soulignant de manière appropriée les points importants et les détails pertinents qui viennent l’appuyer.</can>
+      </descriptor>
+      <descriptor n="357" level="B2+">
+        <can xml:lang="en">Can produce a detailed description of a complex process.</can>
+        <can xml:lang="fr">Peut rédiger, dans le détail, un processus complexe.</can>
+      </descriptor>
+      <descriptor n="358" level="B2+">
+        <can xml:lang="en">Can evaluate different ideas or solutions to a problem.</can>
+        <can xml:lang="fr">Peut évaluer des idées différentes ou des solutions à un problème.</can>
+      </descriptor>
+      <descriptor n="359" level="B2">
+        <can xml:lang="en">Can produce an essay or report which develops an argument, giving reasons in support of or against a particular point of view and explaining the advantages and disadvantages of various options.</can>
+        <can xml:lang="fr">Peut produire un essai ou un rapport qui développe une argumentation en apportant des justifications pour ou contre un point de vue particulier et en expliquant les avantages et les inconvénients de différentes options.</can>
+      </descriptor>
+      <descriptor n="360" level="B2">
+        <can xml:lang="en">Can synthesise information and arguments from a number of sources.</can>
+        <can xml:lang="fr">Peut synthétiser des informations et des arguments issus de sources diverses.</can>
+      </descriptor>
+      <descriptor n="361" level="B1+">
+        <can xml:lang="en">Can produce short, simple essays on topics of interest.</can>
+        <can xml:lang="fr">Peut produire de courts essais simples sur des sujets d’intérêt général.</can>
+      </descriptor>
+      <descriptor n="362" level="B1+">
+        <can xml:lang="en">Can produce a text on a topical subject of personal interest, using simple language to list advantages and disadvantages, and give and justify their opinion.</can>
+        <can xml:lang="fr">Peut produire un texte sur un sujet en rapport avec son centre d’intérêt, en utilisant un langage simple pour lister les avantages et les inconvénients, donner et justifier son opinion.</can>
+      </descriptor>
+      <descriptor n="363" level="B1+">
+        <can xml:lang="en">Can summarise, report and give their opinion about accumulated factual information on familiar routine and non-routine matters within their field with some confidence.</can>
+        <can xml:lang="fr">Peut résumer avec une certaine assurance un ensemble d’informations factuelles sur des sujets familiers courants et non courants dans son domaine, en rendre compte et donner son opinion.</can>
+      </descriptor>
+      <descriptor n="364" level="B1">
+        <can xml:lang="en">Can produce very brief reports in a standard conventionalised format, which pass on routine factual information and state reasons for actions.</can>
+        <can xml:lang="fr">Peut produire des rapports très courts de forme standard conventionnelle pour transmettre des informations factuelles courantes et justifier des actions.</can>
+      </descriptor>
+      <descriptor n="365" level="B1">
+        <can xml:lang="en">Can present a topic in a short report or poster, using photographs and short blocks of text.</can>
+        <can xml:lang="fr">Peut présenter un sujet dans un court rapport ou une affiche en y intégrant des illustrations, des photos ainsi que des textes courts.</can>
+      </descriptor>
+      <descriptor n="366" level="A2">
+        <can xml:lang="en">Can produce simple texts on familiar subjects of interest, linking sentences with connectors like “and”, “because” or “then”.</can>
+        <can xml:lang="fr">Peut produire des textes simples sur des sujets d’intérêt familiers, en liant les phrases avec des connecteurs tels que « et », « parce que », « ensuite ».</can>
+      </descriptor>
+      <descriptor n="367" level="A2">
+        <can xml:lang="en">Can give their impressions and opinions about topics of personal interest (e.g. lifestyles and culture, stories), using basic everyday vocabulary and expressions.</can>
+        <can xml:lang="fr">Peut donner ses impressions et son opinion sur des sujets d’intérêt personnel (par ex. les modes de vie et la culture, les histoires) en utilisant un vocabulaire et des expressions de tous les jours.</can>
+      </descriptor>
+      <no-descriptor n="368" level="A1">
+        <note xml:lang="en">No descriptors available</note>
+        <note xml:lang="fr">Pas de descripteur disponible</note>
+      </no-descriptor>
+      <no-descriptor n="369" level="Pre-A1">
+        <note xml:lang="en">No descriptors available</note>
+        <note xml:lang="fr">Pas de descripteur disponible</note>
+      </no-descriptor>
+    </scale>
+  </activity>
+
+  <activity>
+    <title xml:lang="en">Written interaction</title>
+
+    <scale xml:id="overall-written-interaction">
+      <title xml:lang="en">Overall written interaction</title>
+      <title xml:lang="fr">Interaction écrite générale</title>
+      <descriptor n="615" level="C2">
+        <can xml:lang="en">Can express themselves in an appropriate tone and style in virtually any type of formal and informal interaction.</can>
+        <can xml:lang="fr">Peut s’exprimer dans le style et le ton appropriés dans pratiquement tous les types d’interaction écrite, formels et informels.</can>
+      </descriptor>
+      <descriptor n="616" level="C1">
+        <can xml:lang="en">Can express themselves with clarity and precision, relating to the addressee flexibly and effectively.</can>
+        <can xml:lang="fr">Peut s’exprimer avec clarté et précision, en s’adaptant au destinataire avec souplesse et efficacité.</can>
+      </descriptor>
+      <descriptor n="617" level="B2">
+        <can xml:lang="en">Can express news and views effectively in writing, and relate to those of others.</can>
+        <can xml:lang="fr">Peut relater des informations et exprimer des points de vue par écrit et s’adapter à ceux des autres.</can>
+      </descriptor>
+      <descriptor n="618" level="B1+">
+        <can xml:lang="en">Can convey information and ideas on abstract as well as concrete topics, check information, and ask about or explain problems with reasonable precision.</can>
+        <can xml:lang="fr">Peut apporter des informations et des idées sur des sujets abstraits et concrets, vérifier l’information, poser des questions sur un problème ou l’exposer assez précisément.</can>
+      </descriptor>
+      <descriptor n="619" level="B1">
+        <can xml:lang="en">Can compose personal letters and notes asking for or conveying simple information of immediate relevance, getting across the point they feel to be important.</can>
+        <can xml:lang="fr">Peut rédiger des notes et des lettres personnelles pour demander ou transmettre des informations simples d’intérêt immédiat et faire comprendre les points qu’il/elle considère comme importants.</can>
+      </descriptor>
+      <descriptor n="620" level="A2">
+        <can xml:lang="en">Can compose short, simple formulaic notes relating to matters in areas of immediate need.</can>
+        <can xml:lang="fr">Peut rédiger de brèves notes simples toutes faites en rapport avec des besoins immédiats.</can>
+      </descriptor>
+      <descriptor n="621" level="A1">
+        <can xml:lang="en">Can ask for or pass on personal details.</can>
+        <can xml:lang="fr">Peut demander ou transmettre des renseignements personnels détaillés.</can>
+      </descriptor>
+      <descriptor n="622" level="Pre-A1">
+        <can xml:lang="en">Can convey basic information (e.g. name, address, family) in short phrases on a form or in a note, <condition>with the use of a dictionary</condition>.</can>
+        <can xml:lang="fr">Peut transmettre des informations très simples (par ex. son nom, son adresse, sa famille), avec des phrases courtes, sur un formulaire ou une note, <condition>en utilisant un dictionnaire</condition>.</can>
+      </descriptor>
+    </scale>
+
+    <scale xml:id="correspondence">
+      <title xml:lang="en">Correspondence</title>
+      <title xml:lang="fr">Correspondance</title>
+      <descriptor n="623" level="C2">
+        <can xml:lang="en">Can compose virtually any type of correspondence necessary in the course of their professional life in an appropriate tone and style.</can>
+        <can xml:lang="fr">Peut rédiger pratiquement tout type de correspondance nécessaire à sa vie professionnelle, en adoptant un ton et un style adaptés à la situation.</can>
+      </descriptor>
+      <descriptor n="624" level="C1">
+        <can xml:lang="en">Can express themselves with clarity and precision in personal correspondence, using language flexibly and effectively, including emotional, allusive and joking usage.</can>
+        <can xml:lang="fr">Peut s’exprimer avec clarté et précision dans sa correspondance personnelle, avec souplesse et efficacité, y compris dans un registre affectif, allusif ou humoristique.</can>
+      </descriptor>
+      <descriptor n="625" level="C1">
+        <can xml:lang="en">Can, with good expression and accuracy, compose formal correspondence such as letters of clarification, application, recommendation, reference, complaint, sympathy and condolence.</can>
+        <can xml:lang="fr">Peut rédiger avec exactitude des correspondances formelles comme des demandes d’éclaircissements, des candidatures, des recommandations, références, réclamations, ou des lettres pour exprimer sa sympathie ou ses condoléances.</can>
+      </descriptor>
+      <descriptor n="626" level="B2+">
+        <can xml:lang="en">Can maintain a relationship through personal correspondence using the language fluently and effectively to give detailed descriptions of experiences, pose sympathetic questions and follow up issues of mutual interest.</can>
+        <can xml:lang="fr">Peut maintenir une relation par une correspondance personnelle, en utilisant la langue couramment et efficacement pour décrire de façon détaillée des expériences, poser des questions aimables et donner suite aux problèmes d’intérêt commun.</can>
+      </descriptor>
+      <descriptor n="627" level="B2+">
+        <can xml:lang="en">Can in most cases understand idiomatic expressions and colloquialisms in correspondence and other communications and use the most common ones themselves as appropriate to the situation.</can>
+        <can xml:lang="fr">Peut dans la plupart des cas comprendre des expressions idiomatiques ou familières dans une correspondance ou dans d’autres communications écrites et utiliser les plus courantes de façon adaptée à la situation.</can>
+      </descriptor>
+      <descriptor n="628" level="B2+">
+        <can xml:lang="en">Can compose formal correspondence such as letters of enquiry, request, application and complaint using appropriate register, structure and conventions.</can>
+        <can xml:lang="fr">Peut rédiger des correspondances formelles, comme des demandes de renseignements, des requêtes, des candidatures et des réclamations en utilisant un registre de langue, des structures et des conventions appropriées.</can>
+      </descriptor>
+      <descriptor n="629" level="B2+">
+        <can xml:lang="en">Can compose a forceful <condition>but polite letter of complaint, including supporting details and a statement of the desired outcome</condition>.</can>
+        <can xml:lang="fr">Peut rédiger une lettre de réclamation ferme <condition>mais courtoise, avec des détails à l’appui et l’indication des résultats désirés</condition>.</can>
+      </descriptor>
+      <descriptor n="630" level="B2">
+        <can xml:lang="en">Can compose letters conveying degrees of emotion and highlighting the personal significance of events and experiences and commenting on the correspondent’s news and views.</can>
+        <can xml:lang="fr">Peut rédiger des lettres exprimant différents degrés d’émotion, souligner en quoi un événement ou une expérience sont importants pour lui/elle dans un événement ou une expérience et faire des commentaires sur les nouvelles et les points de vue du correspondant.</can>
+      </descriptor>
+      <descriptor n="631" level="B2">
+        <can xml:lang="en">Can use formality and conventions appropriate to the context when writing personal and professional letters and e-mails.</can>
+        <can xml:lang="fr">Peut utiliser les formalités et les conventions d’usage adaptées au contexte dans des lettres et des courriels personnels et professionnels.</can>
+      </descriptor>
+      <descriptor n="632" level="B2">
+        <can xml:lang="en">Can compose formal e-mails/letters of invitation, thanks or apology using appropriate registers and conventions.</can>
+        <can xml:lang="fr">Peut rédiger des lettres ou des courriels formels d’invitation, de remerciements ou d’excuse en utilisant le registre de langue et les conventions appropriés.</can>
+      </descriptor>
+      <descriptor n="633" level="B2">
+        <can xml:lang="en">Can compose non-routine professional letters, using appropriate structure and conventions, <condition>provided these are restricted to matters of fact</condition>.</can>
+        <can xml:lang="fr">Peut rédiger des lettres professionnelles qui sortent de l’ordinaire, en utilisant des structures et des conventions appropriées, <condition>à condition que celles-ci ne portent que sur des faits</condition>.</can>
+      </descriptor>
+      <descriptor n="634" level="B2">
+        <can xml:lang="en">Can obtain, by letter or e-mail, information required for a particular purpose, collate it and forward it by e-mail to other people.</can>
+        <can xml:lang="fr">Peut se procurer par lettre ou par courriel les informations dont il a besoin dans un but particulier, rassembler ces informations et les transmettre par courriel à d’autres.</can>
+      </descriptor>
+      <descriptor n="635" level="B1+">
+        <can xml:lang="en">Can compose personal letters giving news and expressing thoughts about abstract or cultural topics such as music or film.</can>
+        <can xml:lang="fr">Peut rédiger une lettre personnelle pour donner des nouvelles ou exprimer sa pensée sur un sujet abstrait ou culturel, tel un film ou de la musique.</can>
+      </descriptor>
+      <descriptor n="636" level="B1+">
+        <can xml:lang="en">Can compose letters expressing different opinions and giving detailed accounts of personal feelings and experiences.</can>
+        <can xml:lang="fr">Peut rédiger des lettres pour exprimer diverses opinions, relater des expériences et exprimer des sentiments personnels de façon détaillée.</can>
+      </descriptor>
+      <descriptor n="637" level="B1+">
+        <can xml:lang="en">Can reply to an advertisement in writing and ask for further information on items that interest them.</can>
+        <can xml:lang="fr">Peut répondre par écrit à une annonce et demander un complément d’information sur les offres qui l’intéressent.</can>
+      </descriptor>
+      <descriptor n="638" level="B1+">
+        <can xml:lang="en">Can compose basic formal e-mails/letters (e.g. to make a complaint and request action).</can>
+        <can xml:lang="fr">Peut rédiger des courriels et des lettres formelles simples pour faire une réclamation ou demander à ce qu’une action soit menée.</can>
+      </descriptor>
+      <descriptor n="639" level="B1">
+        <can xml:lang="en">Can compose personal letters describing experiences, feelings and events in some detail.</can>
+        <can xml:lang="fr">Peut rédiger des lettres personnelles décrivant en détail expériences, sentiments et événements.</can>
+      </descriptor>
+      <descriptor n="640" level="B1">
+        <can xml:lang="en">Can compose basic e-mails/letters of a factual nature (e.g. to request information or to ask for and give confirmation).</can>
+        <can xml:lang="fr">Peut rédiger des courriels et des lettres simples portant sur des faits, pour obtenir des renseignements, demander ou donner une confirmation.</can>
+      </descriptor>
+      <descriptor n="641" level="B1">
+        <can xml:lang="en">Can compose a basic letter of application with limited supporting details.</can>
+        <can xml:lang="fr">Peut rédiger une lettre de motivation simple avec peu de détails à l’appui.</can>
+      </descriptor>
+      <descriptor n="642" level="A2+">
+        <can xml:lang="en">Can exchange information by text message, by e-mail or in short letters, responding to questions from the other person (e.g. about a new product or activity).</can>
+        <can xml:lang="fr">Peut échanger des renseignements par textos, courriels ou dans des lettres courtes, pour répondre à la demande de quelqu’un (par ex. sur un nouveau produit ou une activité).</can>
+      </descriptor>
+      <descriptor n="643" level="A2">
+        <can xml:lang="en">Can convey personal information of a routine nature, for example in a short e-mail or letter introducing themselves.</can>
+        <can xml:lang="fr">Peut transmettre des informations personnelles habituelles, par exemple dans un courriel court ou une lettre où il/elle se présente.</can>
+      </descriptor>
+      <descriptor n="644" level="A2">
+        <can xml:lang="en">Can compose very simple personal letters expressing thanks and apology.</can>
+        <can xml:lang="fr">Peut rédiger une lettre personnelle très simple pour exprimer des remerciements ou des excuses.</can>
+      </descriptor>
+      <descriptor n="645" level="A2">
+        <can xml:lang="en">Can compose short, simple notes, e-mails and text messages (e.g. to send or reply to an invitation, to confirm or change an arrangement).</can>
+        <can xml:lang="fr">Peut rédiger des notes, des courriels et des textos courts et simples (par ex. pour envoyer une invitation ou y répondre, confirmer ou modifier un accord).</can>
+      </descriptor>
+      <descriptor n="646" level="A2">
+        <can xml:lang="en">Can compose a short text in a greetings card (e.g. for someone’s birthday or to wish them a Happy New Year).</can>
+        <can xml:lang="fr">Peut rédiger une carte de vœux courte et très simple (par ex. carte d’anniversaire ou de nouvel-an).</can>
+      </descriptor>
+      <descriptor n="647" level="A1">
+        <can xml:lang="en">Can compose messages and online postings as a series of very short sentences about hobbies and likes/dislikes, using simple words and formulaic expressions, with reference to a dictionary.</can>
+        <can xml:lang="fr">Peut rédiger des messages et des publications sur internet comprenant une série de phrases très courtes décrivant des passe-temps, des préférences, en utilisant des mots simples ou des expressions toutes faites, <condition>à l’aide d’un dictionnaire</condition>.</can>
+      </descriptor>
+      <descriptor n="648" level="A1">
+        <can xml:lang="en">Can compose a short, simple postcard.</can>
+        <can xml:lang="fr">Peut rédiger une carte postale simple et brève.</can>
+      </descriptor>
+      <descriptor n="649" level="A1">
+        <can xml:lang="en">Can compose a short, very simple message (e.g. a text message) to friends to give them a piece of information or to ask them a question.</can>
+        <can xml:lang="fr">Peut rédiger un message court et très simple (par ex. un texto) à des amis pour leur donner un renseignement ou leur poser une question.</can>
+      </descriptor>
+      <descriptor n="650" level="Pre-A1">
+        <can xml:lang="en">Can convey basic personal information in short phrases and sentences, with reference to a dictionary.</can>
+        <can xml:lang="fr">Peut écrire des phrases courtes pour donner des renseignements personnels simples <condition>en utilisant un dictionnaire</condition>.</can>
+      </descriptor>
+    </scale>
+
+    <scale xml:id="notes-messages-and-forms">
+      <title xml:lang="en">Notes, messages and forms</title>
+      <title xml:lang="fr">Notes, messages et formulaires</title>
+      <no-descriptor n="651" level="C2">
+        <note xml:lang="en">No descriptors available; see B2</note>
+        <note xml:lang="fr">Pas de descripteur disponible ; voir B2</note>
+      </no-descriptor>
+      <no-descriptor n="652" level="C1">
+        <note xml:lang="en">No descriptors available; see B2</note>
+        <note xml:lang="fr">Pas de descripteur disponible ; voir B2</note>
+      </no-descriptor>
+      <descriptor n="653" level="B2">
+        <can xml:lang="en">Can take or leave complex personal or professional messages, <condition>provided they can ask for clarification or elaboration if necessary</condition>.</can>
+        <can xml:lang="fr">Peut prendre des messages personnels et professionnels complexes et en laisser, <condition>à condition qu’il/elle puisse, si nécessaire, demander des éclaircissements ou des compléments d’information</condition>.</can>
+      </descriptor>
+      <descriptor n="654" level="B1+">
+        <can xml:lang="en">Can take routine messages that are likely to occur in a personal, professional or academic context.</can>
+        <can xml:lang="fr">Peut prendre les messages habituels que l’on peut trouver dans des contextes personnels, professionnels ou académiques.</can>
+      </descriptor>
+      <descriptor n="655" level="B1+">
+        <can xml:lang="en">Can take messages communicating enquiries and explaining problems.</can>
+        <can xml:lang="fr">Peut prendre un message concernant une demande d’information et l’explication d’un problème.</can>
+      </descriptor>
+      <descriptor n="656" level="B1">
+        <can xml:lang="en">Can formulate notes conveying simple information of immediate relevance to friends, service people, teachers and others who feature in their everyday life, getting across comprehensibly the points they feel are important.</can>
+        <can xml:lang="fr">Peut rédiger des notes qui transmettent une information simple et immédiatement pertinente à des amis, à des employés, à des professeurs et autres personnes fréquentées dans la vie quotidienne, en communiquant de manière compréhensible les points qui lui semblent importants.</can>
+      </descriptor>
+      <descriptor n="657" level="B1">
+        <can xml:lang="en">Can take messages over the phone containing several points, <condition>provided the caller dictates these clearly and sympathetically</condition>.</can>
+        <can xml:lang="fr">Peut prendre des messages au téléphone, comportant plusieurs points, <condition>à condition que l’interlocuteur les dicte clairement et de façon indulgente</condition>.</can>
+      </descriptor>
+      <descriptor n="658" level="A2+">
+        <can xml:lang="en">Can take a short, simple message <condition>provided they can ask for repetition and reformulation</condition>.</can>
+        <can xml:lang="fr">Peut prendre un message bref et simple <condition>à condition de pouvoir faire répéter et reformuler</condition>.</can>
+      </descriptor>
+      <descriptor n="659" level="A2">
+        <can xml:lang="en">Can formulate short, simple notes and messages relating to matters in areas of immediate need.</can>
+        <can xml:lang="fr">Peut rédiger une note ou un message simples et brefs, concernant des besoins immédiats.</can>
+      </descriptor>
+      <descriptor n="660" level="A2">
+        <can xml:lang="en">Can fill in personal and other details on most everyday forms (e.g. to open a bank account, or to send a letter by recorded delivery).</can>
+        <can xml:lang="fr">Peut fournir des renseignements personnels ou autres, sur la plupart des formulaires courants (par ex. pour ouvrir un compte bancaire ou pour envoyer une lettre par courrier recommandé).</can>
+      </descriptor>
+      <descriptor n="661" level="A1">
+        <can xml:lang="en">Can fill in numbers and dates, own name, nationality, address, age, date of birth or arrival in the country, etc., e.g. on a hotel registration form.</can>
+        <can xml:lang="fr">Peut écrire chiffres et dates, nom, nationalité, adresse, âge, date de naissance ou d’arrivée dans le pays, etc. sur une fiche d’hôtel par exemple.</can>
+      </descriptor>
+      <descriptor n="662" level="A1">
+        <can xml:lang="en">Can leave a simple message giving information regarding for instance where they have gone, or what time they will be back (e.g. “Shopping: back at 5 p.m.”).</can>
+        <can xml:lang="fr">Peut laisser un message simple indiquant par ex. l’endroit où il/elle est allé/e, à quelle heure il/elle compte revenir (exemple : Je fais les courses : je rentre à 5 heures).</can>
+      </descriptor>
+      <descriptor n="663" level="Pre-A1">
+        <can xml:lang="en">Can fill in very simple registration forms with basic personal details: name, address, nationality, marital status.</can>
+        <can xml:lang="fr">Peut remplir des formulaires d’inscription très simples avec des renseignements personnels très simples : nom, adresse, nationalité, situation familiale.</can>
+      </descriptor>
+    </scale>
+  </activity>
+
+  <activity>
+    <title xml:lang="en">Online interaction</title>
+
+    <scale xml:id="online-conversation-and-discussion">
+      <title xml:lang="en">Online conversation and discussion</title>
+      <title xml:lang="fr">Conversation et discussion en ligne</title>
+      <descriptor n="664" level="C2">
+        <can xml:lang="en">Can express themselves with clarity and precision in real-time online discussion, adjusting language flexibly and sensitively to context, including emotional, allusive and joking usage.</can>
+        <can xml:lang="fr">Peut, dans une discussion en ligne en direct, s’exprimer avec précision et clarté, ajustant son langage avec souplesse et sensibilité en fonction du contexte, montrer de l’émotion, faire des allusions et des plaisanteries.</can>
+      </descriptor>
+      <descriptor n="665" level="C2">
+        <can xml:lang="en">Can anticipate and deal effectively with possible misunderstandings (including cultural ones), communication issues and emotional reactions in an online discussion.</can>
+        <can xml:lang="fr">Peut anticiper et gérer efficacement d’éventuels malentendus (y compris culturels), des problèmes de communication et des réactions émotionnelles lors d’une discussion en ligne.</can>
+      </descriptor>
+      <descriptor n="666" level="C2">
+        <can xml:lang="en">Can easily and quickly adapt their register and style to suit different online environments, communication purposes and speech acts.</can>
+        <can xml:lang="fr">Peut adapter aisément et rapidement son registre et son style pour qu’ils correspondent aux différents contextes en ligne, aux objectifs de communication et aux actes de parole.</can>
+      </descriptor>
+      <descriptor n="667" level="C1">
+        <can xml:lang="en">Can engage in real-time online exchanges with several participants, understanding the communicative intentions and cultural implications of the various contributions.</can>
+        <can xml:lang="fr">Peut engager des échanges en ligne en direct avec plusieurs participants, et comprendre les intentions de communication et les implications culturelles des différentes contributions.</can>
+      </descriptor>
+      <descriptor n="668" level="C1">
+        <can xml:lang="en">Can participate effectively in live, online professional or academic discussion, asking for and giving further clarification of complex, abstract issues as necessary.</can>
+        <can xml:lang="fr">Peut participer de façon efficace en ligne et en direct à des discussions professionnelles ou portant sur des sujets abstraits, demander et donner <condition>si nécessaire des éclaircissements complémentaires sur des questions abstraites et complexes</condition>.</can>
+      </descriptor>
+      <descriptor n="669" level="C1">
+        <can xml:lang="en">Can adapt their register according to the context of online interaction, moving from one register to the other within the same exchange <condition>if necessary</condition>.</can>
+        <can xml:lang="fr">Peut adapter son registre en fonction du contexte d’une interaction en ligne et passer, <condition>si nécessaire, d’un registre à un autre au cours de l’échange</condition>.</can>
+      </descriptor>
+      <descriptor n="670" level="C1">
+        <can xml:lang="en">Can evaluate, restate and challenge arguments in professional or academic live online chat and discussion.</can>
+        <can xml:lang="fr">Peut évaluer des arguments, les reformuler et les contester dans une conversation ou une discussion en ligne professionnelle ou académique.</can>
+      </descriptor>
+      <descriptor n="671" level="B2+">
+        <can xml:lang="en">Can engage in online exchanges, linking their contributions to previous ones in the thread, understanding cultural implications and reacting appropriately.</can>
+        <can xml:lang="fr">Peut engager des échanges en ligne, relier ses contributions à d’autres déjà publiées, saisir les implications culturelles et réagir de façon adéquate.</can>
+      </descriptor>
+      <descriptor n="672" level="B2">
+        <can xml:lang="en">Can participate actively in an online discussion, stating and responding to opinions on topics of interest at some length, <condition>provided contributors avoid unusual or complex language and allow time for responses</condition>.</can>
+        <can xml:lang="fr">Peut participer activement à une discussion en ligne, donner son point de vue et répondre à des opinions sur des sujets d’une certaine longueur présentant un intérêt, <condition>à condition que les participants n’utilisent pas un langage inhabituel ou complexe et laissent du temps pour répondre</condition>.</can>
+      </descriptor>
+      <descriptor n="673" level="B2">
+        <can xml:lang="en">Can engage in online exchanges between several participants, effectively linking their contributions to previous ones in the thread, <condition>provided a moderator helps manage the discussion</condition>.</can>
+        <can xml:lang="fr">Peut s’engager dans des échanges en ligne entre plusieurs participants, relier efficacement ses contributions à d’autres déjà publiées, <condition>à condition qu’un modérateur aide à gérer la discussion</condition>.</can>
+      </descriptor>
+      <descriptor n="674" level="B2">
+        <can xml:lang="en">Can recognise misunderstandings and disagreements that arise in an online interaction and deal with them, <condition>provided the interlocutor</condition>(s) are willing to co-operate.</can>
+        <can xml:lang="fr">Peut se rendre compte de malentendus et de désaccords lors d’une interaction en ligne et peut les gérer, <condition>à condition que le ou les interlocuteurs soient prêts à coopérer</condition>.</can>
+      </descriptor>
+      <descriptor n="675" level="B1+">
+        <can xml:lang="en">Can engage in real-time online exchanges with more than one participant, recognising the communicative intentions of each contributor, <condition>but may not understand details or implications without further explanation</condition>.</can>
+        <can xml:lang="fr">Peut s’engager dans des échanges en ligne en temps réel avec plus d’un participant, prendre en compte les intentions communicatives de chaque intervenant, <condition>mais peut ne pas comprendre les détails et les implications</condition>.</can>
+      </descriptor>
+      <descriptor n="676" level="B1+">
+        <can xml:lang="en">Can post online accounts of social events, experiences and activities referring to embedded links and media and sharing personal feelings.</can>
+        <can xml:lang="fr">Peut publier en ligne des récits d’événements sociaux, d’expériences et d’activités, se référer à des liens ou des médias embarqués et partager des impressions personnelles.</can>
+      </descriptor>
+      <descriptor n="677" level="B1">
+        <can xml:lang="en">Can post a comprehensible contribution in an online discussion on a familiar topic of interest, <condition>provided they can prepare the text beforehand and use online tools to fill gaps in language and check accuracy</condition>.</can>
+        <can xml:lang="fr">Peut publier une contribution claire à une discussion en ligne sur un sujet d’ordre familier, <condition>à condition d’avoir préparé le texte à l’avance et de pouvoir utiliser en ligne des outils pour combler ses lacunes linguistiques et vérifier l’exactitude de ses écrits</condition>.</can>
+      </descriptor>
+      <descriptor n="678" level="B1">
+        <can xml:lang="en">Can make personal online postings about experiences, feelings and events and respond individually to the comments of others in some detail, <condition>though lexical limitations sometimes cause repetition and inappropriate formulation</condition>.</can>
+        <can xml:lang="fr">Peut publier en ligne à titre personnel des expériences, des impressions et des événements, répondre de façon détaillée aux commentaires ; <condition>mais des lacunes lexicales entrainent parfois des répétitions et des difficultés de formulation</condition>.</can>
+      </descriptor>
+      <descriptor n="679" level="A2+">
+        <can xml:lang="en">Can introduce themselves and manage simple exchanges online, asking and answering questions and exchanging ideas on predictable everyday topics, <condition>provided enough time is allowed to formulate responses, and that they interact with one interlocutor at a time</condition>.</can>
+        <can xml:lang="fr">Peut se présenter et gérer des échanges simples en ligne, poser des questions, répondre, échanger des idées sur des sujets ordinaires prévisibles, <condition>à condition d’avoir assez de temps pour formuler ses réponses et de n’échanger qu’avec un seul interlocuteur à la fois</condition>.</can>
+      </descriptor>
+      <descriptor n="680" level="A2+">
+        <can xml:lang="en">Can make short descriptive online postings about everyday matters, social activities and feelings, with simple key details.</can>
+        <can xml:lang="fr">Peut publier de courtes descriptions en ligne avec des détails clés simples sur des questions quotidiennes, des activités sociales et des impressions.</can>
+      </descriptor>
+      <descriptor n="681" level="A2+">
+        <can xml:lang="en">Can comment on other people’s online postings, <condition>provided they are written/signed in simple language, reacting to embedded media by expressing feelings of surprise, interest and indifference in a simple way</condition>.</can>
+        <can xml:lang="fr">Peut commenter les publications en ligne d’autres personnes, <condition>à condition qu’elles soient rédigées en langue simple ou signées et réagir à des médias embarqués en exprimant de façon simple de la surprise, de l’intérêt, de l’indifférence</condition>.</can>
+      </descriptor>
+      <descriptor n="682" level="A2">
+        <can xml:lang="en">Can engage in basic social communication online (e.g. a simple message on a virtual card for special occasions, sharing news and making/confirming arrangements to meet).</can>
+        <can xml:lang="fr">Peut s’engager dans une communication sociale simple en ligne (par ex. un message simple sur des cartes virtuelles pour des événements particuliers, pour partager des nouvelles et organiser/confirmer des rencontres).</can>
+      </descriptor>
+      <descriptor n="683" level="A2">
+        <can xml:lang="en">Can make brief positive or negative comments online about embedded links and media using a repertoire of basic language, <condition>though they will generally have to refer to an online translation tool and other resources</condition>.</can>
+        <can xml:lang="fr">Peut faire de courts commentaires positifs et négatifs en ligne sur des médias embarqués en utilisant une langue simple <condition>mais il/elle aura en général besoin de faire appel à un outil de traduction en ligne ou à d’autres ressources</condition>.</can>
+      </descriptor>
+      <descriptor n="684" level="A1">
+        <can xml:lang="en">Can formulate very simple messages and personal online postings as a series of very short sentences about hobbies, likes/dislikes, etc., <condition>relying on the aid of a translation tool</condition>.</can>
+        <can xml:lang="fr">Peut écrire des messages et des publications personnelles en ligne très simples, sur ses loisirs, ce qu’il/elle aime ou n’aime pas, etc. avec des phrases très courtes et à l’aide d’un outil de traduction.</can>
+      </descriptor>
+      <descriptor n="685" level="A1">
+        <can xml:lang="en">Can use formulaic expressions and combinations of simple words/signs to post short positive and negative reactions to simple online postings and their embedded links and media, and can respond to further comments with standard expressions of thanks and apology.</can>
+        <can xml:lang="fr">Peut utiliser des expressions toutes faites et des combinaisons de mots simples ou de signes, pour réagir, en ligne, positivement ou négativement à des publications simples et à des médias embarqués et peut répondre aux commentaires en remerciant ou en s’excusant à l’aide d’expressions standards.</can>
+      </descriptor>
+      <descriptor n="686" level="Pre-A1">
+        <can xml:lang="en">Can post simple online greetings, using basic formulaic expressions and emoticons.</can>
+        <can xml:lang="fr">Peut publier des messages simples de salutation en ligne, en utilisant des expressions toutes faites simples.</can>
+      </descriptor>
+      <descriptor n="687" level="Pre-A1">
+        <can xml:lang="en">Can post online short simple statements about themselves (e.g. relationship status, nationality, occupation), <condition>provided they can select them from a menu and/or refer to an online translation tool</condition>.</can>
+        <can xml:lang="fr">Peut publier des messages simples en ligne pour se présenter (par ex. sa situation de famille, sa nationalité, son métier), <condition>à condition de pouvoir choisir dans une liste de mots et/ou d’utiliser un outil de traduction en ligne</condition>.</can>
+      </descriptor>
+    </scale>
+
+    <scale xml:id="goal-oriented-online-transactions-and-collaboration">
+      <title xml:lang="en">Goal-oriented online transactions and collaboration</title>
+      <title xml:lang="fr">Transactions et coopération en ligne axées sur des objectifs</title>
+      <descriptor n="688" level="C2">
+        <can xml:lang="en">Can resolve misunderstandings and deal effectively with frictions that arise during the collaborative process.</can>
+        <can xml:lang="fr">Peut résoudre des malentendus et gérer efficacement des frictions qui surviennent pendant le processus collaboratif.</can>
+      </descriptor>
+      <descriptor n="689" level="C2">
+        <can xml:lang="en">Can provide guidance and add precision to the work of a group at the redrafting and editing stages of collaborative work.</can>
+        <can xml:lang="fr">Peut ajouter des précisions et donner des directives à un groupe de travail au cours des étapes de reformulation et de rédaction.</can>
+      </descriptor>
+      <descriptor n="690" level="C1">
+        <can xml:lang="en">Can co-ordinate a group that is working on a project online, formulating and revising detailed instructions, evaluating proposals from team members, and providing clarifications in order to accomplish the shared tasks.</can>
+        <can xml:lang="fr">Peut assurer la coordination d’un groupe qui travaille sur un projet en ligne, formuler et revoir des instructions détaillées, juger de l’intérêt des propositions des membres de l’équipe et apporter les éclaircissements nécessaires pour accomplir les tâches communes.</can>
+      </descriptor>
+      <descriptor n="691" level="C1">
+        <can xml:lang="en">Can deal with complex online transactions in a service role (e.g. applications with complicated requirements), adjusting language flexibly to manage discussions and negotiations.</can>
+        <can xml:lang="fr">Peut gérer des transactions complexes en ligne dans l’offre de services (par ex. des applications avec des demandes complexes), adapter avec aisance la langue qu’il/elle utilise pour gérer la discussion et la négociation.</can>
+      </descriptor>
+      <descriptor n="692" level="C1">
+        <can xml:lang="en">Can participate in complex projects requiring collaborative writing and redrafting as well as other forms of online collaboration, following and relaying instructions with precision in order to reach the goal.</can>
+        <can xml:lang="fr">Peut participer à des projets complexes impliquant une rédaction et des corrections collectives ainsi que d’autres formes de collaboration en ligne, suivre et transmettre des consignes avec précision pour atteindre l’objectif.</can>
+      </descriptor>
+      <descriptor n="693" level="C1">
+        <can xml:lang="en">Can deal effectively with communication problems and cultural issues that arise in an online collaborative or transactional exchange by reformulating, clarifying and providing examples through media (visual, audio, graphic).</can>
+        <can xml:lang="fr">Peut gérer efficacement des problèmes de communication et des problèmes culturels qui surviennent lors d’échanges en ligne participatifs ou transactionnels, reformuler, clarifier et donner des exemples à l’aide de moyens audiovisuels (visuel, audio, graphique).</can>
+      </descriptor>
+      <descriptor n="694" level="B2+">
+        <can xml:lang="en">Can take a lead role in online collaborative work within their area(s) of expertise, keeping the group on task by reminding it of roles, responsibilities and deadlines in order to achieve established goals.</can>
+        <can xml:lang="fr">Peut jouer un rôle moteur dans un travail collectif en ligne dans son domaine d’expertise, faire que le groupe se concentre sur la tâche en rappelant les rôles, les responsabilités et les échéances pour atteindre les objectifs établis.</can>
+      </descriptor>
+      <descriptor n="695" level="B2+">
+        <can xml:lang="en">Can engage in online collaborative or transactional exchanges within their area(s) of expertise that require negotiation of conditions and explanation of complicated details and special requirements.</can>
+        <can xml:lang="fr">Peut s’engager dans des échanges en ligne, participatifs ou transactionnels, dans son domaine d’expertise comportant des négociations sur des conditions et des explications sur des détails compliqués et des demandes exceptionnelles.</can>
+      </descriptor>
+      <descriptor n="696" level="B2+">
+        <can xml:lang="en">Can deal with misunderstandings and unexpected problems that arise in online collaborative or transactional exchanges by responding politely and appropriately in order to help resolve the issue.</can>
+        <can xml:lang="fr">Peut gérer les malentendus et les problèmes imprévus qui surviennent dans des échanges en ligne participatifs ou transactionnels en répondant poliment et de façon appropriée pour résoudre le problème.</can>
+      </descriptor>
+      <descriptor n="697" level="B2">
+        <can xml:lang="en">Can collaborate online with a group that is working on a project, justifying proposals, seeking clarification and playing a supportive role in order to accomplish shared tasks.</can>
+        <can xml:lang="fr">Peut coopérer en ligne à un travail de groupe sur un projet, justifier des propositions, demander des éclaircissements et apporter son concours pour accomplir les tâches communes.</can>
+      </descriptor>
+      <descriptor n="698" level="B1+">
+        <can xml:lang="en">Can engage in online transactions that require an extended exchange of information, <condition>provided the interlocutor</condition>(s) avoid complex language and are willing to repeat and reformulate when necessary.</can>
+        <can xml:lang="fr">Peut s’engager dans des transactions en ligne qui supposent un échange important d’informations, <condition>à condition que les interlocuteurs évitent d’utiliser une langue complexe et soient prêts à répéter et reformuler si nécessaire</condition>.</can>
+      </descriptor>
+      <descriptor n="699" level="B1+">
+        <can xml:lang="en">Can interact online with a group that is working on a project, following straightforward instructions, seeking clarification and helping to accomplish the shared tasks.</can>
+        <can xml:lang="fr">Peut interagir en ligne avec un groupe travaillant sur un projet, suivre des instructions directes, demander des éclaircissements et coopérer à la réalisation des tâches communes.</can>
+      </descriptor>
+      <descriptor n="700" level="B1">
+        <can xml:lang="en">Can engage in online collaborative or transactional exchanges that require simple clarification or explanation of relevant details, such as registering for a course, tour or event, or applying for membership.</can>
+        <can xml:lang="fr">Peut s’engager dans des échanges participatifs ou transactionnels qui demandent des éclaircissements simples ou des explications sur des détails importants tels que l’inscription à un cours, une visite guidée, un événement ou une demande d’adhésion.</can>
+      </descriptor>
+      <descriptor n="701" level="B1">
+        <can xml:lang="en">Can interact online with a partner or small group working on a project, <condition>provided there are visual aids such as images, statistics and graphs to clarify more complex concepts</condition>.</can>
+        <can xml:lang="fr">Peut interagir en ligne avec un partenaire ou un petit groupe travaillant sur un projet, <condition>à condition qu’il y ait des aides visuelles telles que des images, des statistiques et des graphiques pour clarifier les notions plus complexes</condition>.</can>
+      </descriptor>
+      <descriptor n="702" level="B1">
+        <can xml:lang="en">Can respond to instructions and ask questions or request clarifications in order to accomplish a shared task online.</can>
+        <can xml:lang="fr">Peut répondre à des instructions et poser des questions ou demander des éclaircissements pour accomplir en ligne une tâche commune.</can>
+      </descriptor>
+      <descriptor n="703" level="A2+">
+        <can xml:lang="en">Can use formulaic language to respond to routine problems arising in online transactions (e.g. concerning availability of models and special offers, delivery dates, addresses).</can>
+        <can xml:lang="fr">Peut utiliser des formules toutes faites pour répondre à des problèmes courants dans des transactions en ligne (par ex. la disponibilité de produits et d’offres spéciales, les dates de livraison, les adresses, etc.).</can>
+      </descriptor>
+      <descriptor n="704" level="A2+">
+        <can xml:lang="en">Can interact online with a supportive partner in a simple collaborative task, responding to basic instructions and seeking clarification, <condition>provided there are visual aids such as images, statistics or graphs to clarify the concepts involved</condition>.</can>
+        <can xml:lang="fr">Peut interagir en ligne avec un partenaire coopératif dans la réalisation d’une tâche commune simple, suivre des consignes simples, demander des précisions, <condition>si des aides visuelles telles que des illustrations, des statistiques, des graphiques, rendent les notions impliquées plus claires</condition>.</can>
+      </descriptor>
+      <descriptor n="705" level="A2">
+        <can xml:lang="en">Can make simple online transactions (e.g. ordering goods or enrolling in a course) by filling in an online form or questionnaire, providing personal details and confirming acceptance of terms and conditions, declining extra services, etc.</can>
+        <can xml:lang="fr">Peut faire des transactions simples en ligne (comme une commande de produits ou l’inscription à un cours), en complétant un formulaire ou un questionnaire en ligne, donner des informations personnelles, accepter les conditions et refuser des services supplémentaires.</can>
+      </descriptor>
+      <descriptor n="706" level="A2">
+        <can xml:lang="en">Can ask basic questions about the availability of a product or feature.</can>
+        <can xml:lang="fr">Peut poser des questions simples sur la disponibilité d’un produit ou d’un article.</can>
+      </descriptor>
+      <descriptor n="707" level="A2">
+        <can xml:lang="en">Can respond to simple instructions and ask simple questions in order to accomplish a shared task online <condition>with the help of a supportive interlocutor</condition>.</can>
+        <can xml:lang="fr">Peut répondre à des instructions simples et poser des questions simples pour accomplir en ligne une tâche commune avec l’aide d’un interlocuteur coopératif.</can>
+      </descriptor>
+      <descriptor n="708" level="A1">
+        <can xml:lang="en">Can complete a very simple online purchase or application, providing basic personal information (e.g. name, e-mail or telephone number).</can>
+        <can xml:lang="fr">Peut compléter un formulaire très simple d’achat ou de demande en ligne, donner des informations personnelles de base (nom, adresse électronique ou numéro de téléphone).</can>
+      </descriptor>
+      <descriptor n="709" level="Pre-A1">
+        <can xml:lang="en">Can make selections (e.g. choosing a product, size, colour) in a simple online purchase or application form, <condition>provided there is visual support</condition>.</can>
+        <can xml:lang="fr">Peut choisir (par ex. un produit, une taille, une couleur) dans un simple formulaire d’achat ou de demande en ligne, <condition>à condition de disposer d’un support visuel</condition>.</can>
+      </descriptor>
+    </scale>
+  </activity>
+
+  <activity>
+    <title xml:lang="en">Linguistic competence</title>
+
+    <scale xml:id="orthographic-control">
+      <title xml:lang="en">Orthographic control</title>
+      <title xml:lang="fr">Maîtrise de l’orthographe</title>
+      <descriptor n="1211" level="C2">
+        <can xml:lang="en">Writing is orthographically free of error.</can>
+        <can xml:lang="fr">Les écrits sont sans faute d’orthographe.</can>
+      </descriptor>
+      <descriptor n="1212" level="C1">
+        <can xml:lang="en">Layout, paragraphing and punctuation are consistent and helpful.</can>
+        <can xml:lang="fr">La mise en page, les paragraphes et la ponctuation sont logiques et facilitants.</can>
+      </descriptor>
+      <descriptor n="1213" level="C1">
+        <can xml:lang="en">Spelling is accurate, apart from occasional slips of the pen.</can>
+        <can xml:lang="fr">L’orthographe est exacte à l’exception de quelques erreurs occasionnelles.</can>
+      </descriptor>
+      <descriptor n="1214" level="B2">
+        <can xml:lang="en">Can produce clearly intelligible, continuous writing which follows standard layout and paragraphing conventions.</can>
+        <can xml:lang="fr">Peut produire un écrit suivi, clair et intelligible qui suive les règles d’usage de la mise en page et de l’organisation des paragraphes</can>
+      </descriptor>
+      <descriptor n="1215" level="B2">
+        <can xml:lang="en">Spelling and punctuation are reasonably accurate <condition>but may show signs of mother-tongue influence</condition>.</can>
+        <can xml:lang="fr">L’orthographe et la ponctuation sont relativement exactes <condition>mais peuvent subir l’influence de la première langue</condition>.</can>
+      </descriptor>
+      <descriptor n="1216" level="B1">
+        <can xml:lang="en">Can produce continuous writing which is generally intelligible throughout.</can>
+        <can xml:lang="fr">Peut produire un écrit suivi généralement compréhensible tout du long.</can>
+      </descriptor>
+      <descriptor n="1217" level="B1">
+        <can xml:lang="en">Spelling, punctuation and layout are accurate enough to be followed most of the time.</can>
+        <can xml:lang="fr">L’orthographe, la ponctuation et la mise en page sont suffisamment justes pour être en général suivies facilement.</can>
+      </descriptor>
+      <descriptor n="1218" level="A2">
+        <can xml:lang="en">Can copy short sentences on everyday subjects, e.g. directions on how to get somewhere.</can>
+        <can xml:lang="fr">Peut copier de courtes expressions sur des sujets courants, par ex. les indications pour aller quelque part.</can>
+      </descriptor>
+      <descriptor n="1219" level="A2">
+        <can xml:lang="en">Can write with reasonable phonetic accuracy (<condition>but not necessarily fully standard spelling</condition>) short words that are in their oral vocabulary.</can>
+        <can xml:lang="fr">Peut écrire avec une relative exactitude phonétique (<condition>mais pas forcément orthographique</condition>) des mots courts qui appartiennent à son vocabulaire parlé.</can>
+      </descriptor>
+      <descriptor n="1220" level="A1">
+        <can xml:lang="en">Can copy familiar words and short phrases, e.g. simple signs or instructions, names of everyday objects, names of shops, and set phrases used regularly.</can>
+        <can xml:lang="fr">Peut recopier de courtes expressions et des mots familiers, par exemple des signaux ou des consignes simples, le nom des objets quotidiens, le nom des magasins et un ensemble d’expressions utilisées régulièrement.</can>
+      </descriptor>
+      <descriptor n="1221" level="A1">
+        <can xml:lang="en">Can spell their address, nationality and other personal details.</can>
+        <can xml:lang="fr">Peut orthographier son adresse, sa nationalité et d’autres informations personnelles.</can>
+      </descriptor>
+      <descriptor n="1222" level="A1">
+        <can xml:lang="en">Can use basic punctuation (e.g. full stops, question marks).</can>
+        <can xml:lang="fr">Peut utiliser une ponctuation très simple (par ex. le point, ou le point d’interrogation)</can>
+      </descriptor>
+      <no-descriptor n="1223" level="Pre-A1">
+        <note xml:lang="en">No descriptors available</note>
+        <note xml:lang="fr">Pas de descripteur disponible</note>
+      </no-descriptor>
+    </scale>
+  </activity>
+
+</scales>

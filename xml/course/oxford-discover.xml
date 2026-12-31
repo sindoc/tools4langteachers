@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="../../schema/planner.rnc" type="application/relax-ng-compact-syntax"?>
+<!-- How Oxford Discover meets the CEFR. Unit titles are Oxford University Press's: see NOTICE.md.
+     The levels of the grammar, the writing goals and the advice are ours: please review them.
+     To plan for another course, copy this file and change it. -->
+<course xmlns="https://sindoc.github.io/tools4langteachers/ns/course" xml:id="oxford-discover">
+  <title>Oxford Discover</title>
+  <publisher>Oxford University Press</publisher>
+
+  <book code="OD1" level="A1"/>
+  <book code="OD2" level="A1"/>
+  <book code="OD3" level="A2"/>
+
+  <book code="OD4" level="B1" unit-order="inferred">
+    <unit n="1"><grammar>Predictions with will</grammar></unit>
+    <unit n="2"><grammar>Future real conditional</grammar></unit>
+    <unit n="3"><grammar>Verbs followed by infinitives</grammar></unit>
+    <unit n="4"><grammar>Verbs followed by gerunds</grammar></unit>
+    <unit n="5"><grammar>Present continuous for future plans</grammar></unit>
+    <unit n="6"><grammar>Polite offers</grammar></unit>
+    <unit n="7"><grammar>Indefinite pronouns</grammar></unit>
+    <unit n="8"><grammar>Offers with shall and will</grammar></unit>
+    <unit n="9"><grammar>Negative indefinite pronouns</grammar></unit>
+    <unit n="10"><grammar>Tag questions</grammar></unit>
+    <unit n="11"><grammar>Order of adjectives</grammar></unit>
+    <unit n="12"><grammar>Used to</grammar></unit>
+    <unit n="13"><grammar>Must, mustn’t, have to, don’t have to</grammar></unit>
+    <unit n="14"><grammar>Present perfect</grammar></unit>
+    <unit n="15"><grammar>Present perfect with ever and never</grammar></unit>
+    <unit n="16"><grammar>Present perfect with already, just and yet</grammar></unit>
+    <unit n="17"><grammar>Present perfect with for and since</grammar></unit>
+    <unit n="18"><grammar>Present perfect and simple past</grammar></unit>
+  </book>
+
+  <book code="OD5" level="B1">
+
+    <theme n="1">
+      <question>Why do we protect animals?</question>
+      <unit n="1">
+        <title>Dreaming of Dodos</title>
+        <grammar level="B1">Present perfect and present perfect continuous</grammar>
+        <speaking>Talking about an opinion</speaking>
+        <reading genre="Fantasy">Author’s purpose</reading>
+      </unit>
+      <unit n="2">
+        <title>Save Our Tigers!</title>
+        <grammar level="A2 B1">Review of tenses</grammar>
+        <speaking>Giving reasons</speaking>
+        <reading genre="Article">Monitor and clarify</reading>
+      </unit>
+      <project>
+        <title>Persuasive e-mail</title>
+        <goal aim="easier" descriptor="642"/>
+        <goal aim="on-level" descriptor="636"/>
+        <goal aim="harder" descriptor="359"/>
+      </project>
+    </theme>
+
+    <theme n="2">
+      <question>What are teeth for?</question>
+      <unit n="3">
+        <title>The Cavity; Have You Any Idea?</title>
+        <grammar level="A1 A2">Modals of ability</grammar>
+        <speaking>Talking about teeth</speaking>
+        <reading genre="Poems">Looking for sensory details</reading>
+      </unit>
+      <unit n="4">
+        <title>Teeth: Not Just for Eating</title>
+        <grammar level="B1">Modals of certainty</grammar>
+        <speaking>Comparing things</speaking>
+        <reading genre="Informational">Using visuals</reading>
+      </unit>
+      <project>
+        <title>Report</title>
+        <goal aim="easier" descriptor="366"/>
+        <goal aim="on-level" descriptor="364"/>
+        <goal aim="harder" descriptor="360"/>
+      </project>
+    </theme>
+
+    <theme n="3">
+      <question>Why are wheels important?</question>
+      <unit n="5">
+        <title>A Revolution in History</title>
+        <grammar level="A2">Future with will and going to</grammar>
+        <speaking>Planning a trip</speaking>
+        <reading genre="Informational">Re-reading</reading>
+      </unit>
+      <unit n="6">
+        <title>Planet SinRota</title>
+        <grammar level="A2">Present continuous for the future</grammar>
+        <speaking>Giving advice</speaking>
+        <reading genre="Science fiction">Drawing conclusions</reading>
+      </unit>
+      <project>
+        <title>Opinion essay</title>
+        <goal aim="easier" descriptor="367"/>
+        <goal aim="on-level" descriptor="362"/>
+        <goal aim="harder" descriptor="359"/>
+      </project>
+    </theme>
+
+    <theme n="4">
+      <question>How do animals communicate?</question>
+      <unit n="7">
+        <title>Magdi and the Dolphin</title>
+        <grammar level="B1">Reported speech with said that</grammar>
+        <speaking>Asking for clarification</speaking>
+        <reading genre="Narrative fiction">Character</reading>
+      </unit>
+      <unit n="8">
+        <title>Chatterboxes</title>
+        <grammar level="B1">Reported speech with told or asked</grammar>
+        <speaking>Summarising what you have learned</speaking>
+        <reading genre="Article">Asking questions</reading>
+      </unit>
+      <project>
+        <title>Descriptive essay</title>
+        <goal aim="easier" descriptor="339"/>
+        <goal aim="on-level" descriptor="335"/>
+        <goal aim="harder" descriptor="331"/>
+      </project>
+    </theme>
+
+    <theme n="5">
+      <question>What do different cultures give to the world?</question>
+      <unit n="9">
+        <title>Journey Back in Time</title>
+        <grammar level="A1 A2">Questions</grammar>
+        <speaking>Using question words</speaking>
+        <reading genre="Historical narrative">Main idea and details</reading>
+      </unit>
+      <unit n="10">
+        <title>Choco Choco Boom Boom!</title>
+        <grammar level="A1 A2">Short answers</grammar>
+        <speaking>Making suggestions</speaking>
+        <reading genre="Fantasy">Visualising</reading>
+      </unit>
+      <project>
+        <title>Travel brochure</title>
+        <goal aim="easier" descriptor="339"/>
+        <goal aim="on-level" descriptor="365"/>
+        <goal aim="harder" descriptor="331"/>
+      </project>
+    </theme>
+
+    <theme n="6">
+      <question>Why are mountains important?</question>
+      <unit n="11">
+        <title>What’s So Good about Mountains?</title>
+        <grammar level="B1">Passive</grammar>
+        <speaking>Interviewing</speaking>
+        <reading genre="Informational">Cause and effect</reading>
+      </unit>
+      <unit n="12">
+        <title>The Lost Explorer</title>
+        <grammar level="B1">Past passive</grammar>
+        <speaking>Asking for advice</speaking>
+        <reading genre="Story">The five Ws</reading>
+      </unit>
+      <project>
+        <title>Story</title>
+        <goal aim="easier" descriptor="341"/>
+        <goal aim="on-level" descriptor="338"/>
+        <goal aim="harder" descriptor="330"/>
+      </project>
+    </theme>
+
+    <theme n="7">
+      <question>Why do we use money?</question>
+      <unit n="13">
+        <title>The Sound of Money and the Smell of Soup</title>
+        <grammar level="B1">Adjectives and adverbs</grammar>
+        <speaking>Talking about future plans</speaking>
+        <reading genre="Folktale">Summarising</reading>
+      </unit>
+      <unit n="14">
+        <title>The History of Money</title>
+        <grammar level="B1">Unreal conditional</grammar>
+        <speaking>Talking about money</speaking>
+        <reading genre="Website article">Compare and contrast</reading>
+      </unit>
+      <project>
+        <title>Summary</title>
+        <goal aim="easier" descriptor="847"/>
+        <goal aim="on-level" descriptor="844"/>
+        <goal aim="harder" descriptor="842"/>
+      </project>
+    </theme>
+
+    <theme n="8">
+      <question>How do we express ourselves?</question>
+      <unit n="15">
+        <title>One Man’s Self-Expression</title>
+        <grammar>Sense verb + adjective</grammar>
+        <speaking>Explaining your opinions</speaking>
+        <reading genre="Informational">Taking notes</reading>
+      </unit>
+      <unit n="16">
+        <title>The Tempest</title>
+        <grammar>Infinitive as subject</grammar>
+        <speaking>Expressing thanks</speaking>
+        <reading genre="Scene from a play">Making connections</reading>
+      </unit>
+      <project match="nearest">
+        <title>Scene from a play</title>
+        <goal aim="easier" descriptor="345"/>
+        <goal aim="on-level" descriptor="338"/>
+        <goal aim="harder" descriptor="330"/>
+      </project>
+    </theme>
+
+    <theme n="9">
+      <question>Why do we make buildings?</question>
+      <unit n="17">
+        <title>The World’s Most Extraordinary Buildings</title>
+        <grammar level="A2">A, an, the and no article</grammar>
+        <speaking>Giving reasons</speaking>
+        <reading genre="Magazine article">Sequence of events</reading>
+      </unit>
+      <unit n="18">
+        <title>The Mystery of Peril Castle</title>
+        <grammar level="A2 B1">Review of tenses and future forms</grammar>
+        <speaking>Accepting or refusing invitations</speaking>
+        <reading genre="Mystery story">Making predictions</reading>
+      </unit>
+      <project match="nearest">
+        <title>Magazine article</title>
+        <goal aim="easier" descriptor="366"/>
+        <goal aim="on-level" descriptor="361"/>
+        <goal aim="harder" descriptor="360"/>
+      </project>
+    </theme>
+
+  </book>
+
+  <book code="OD6" level="B2">
+    <unit n="1"><grammar>Future continuous</grammar></unit>
+    <unit n="2"><grammar>Continuous tenses</grammar></unit>
+    <unit n="3"><grammar>Modals</grammar></unit>
+    <unit n="4"><grammar>Past perfect</grammar></unit>
+    <unit n="5"><grammar>Past perfect continuous</grammar></unit>
+    <unit n="6"><grammar>Defining relative clauses: people</grammar></unit>
+    <unit n="7"><grammar>Defining relative clauses: objects and places</grammar></unit>
+    <unit n="8"><grammar>Defining relative clauses with whose</grammar></unit>
+    <unit n="9"><grammar>Non-defining relative clauses</grammar></unit>
+    <unit n="10"><grammar>Passive: present perfect</grammar></unit>
+    <unit n="11"><grammar>Passive questions: present perfect</grammar></unit>
+    <unit n="12"><grammar>Passive: past perfect</grammar></unit>
+    <unit n="13"><grammar>Passive: future</grammar></unit>
+    <unit n="14"><grammar>Passive review</grammar></unit>
+    <unit n="15"><grammar>Past unreal conditional</grammar></unit>
+    <unit n="16"><grammar>If only and I wish</grammar></unit>
+    <unit n="17"><grammar>Review of present and past tenses</grammar></unit>
+    <unit n="18"><grammar>Review of future forms</grammar></unit>
+  </book>
+
+  <!-- What the planner says about a student and OD5. <skills/> becomes the names of the skills concerned. -->
+  <advice book="OD5">
+    <verdict when="far-below">OD5 is too hard in places</verdict>
+    <verdict when="below">Not ready for OD5 without support</verdict>
+    <verdict when="partly-below">OD5 fits, with support</verdict>
+    <verdict when="at">OD5 is the right book</verdict>
+    <verdict when="above">Ready for OD6</verdict>
+    <reason when="at">OD5 level in <skills/>.</reason>
+    <reason when="below">One level below OD5 in <skills/>: use the easier project goals and OD3–4 review.</reason>
+    <reason when="far-below">Two or more levels below in <skills/>: OD5 texts and tasks will need replacing, not just simplifying.</reason>
+    <reason when="above">Ahead of OD5 in <skills/>: use the harder project goals.</reason>
+  </advice>
+</course>

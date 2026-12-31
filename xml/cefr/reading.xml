@@ -1,0 +1,481 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="../../schema/planner.rnc" type="application/relax-ng-compact-syntax"?>
+<!-- CEFR descriptors for reading. © Council of Europe, 2020: see NOTICE.md. The wording is theirs.
+     <condition> marks the help or limit written into a descriptor. The marks are ours: please correct them. -->
+<scales xmlns="https://sindoc.github.io/tools4langteachers/ns/cefr" skill="reading">
+
+  <activity>
+    <title xml:lang="en">Reading comprehension</title>
+
+    <scale xml:id="overall-reading-comprehension">
+      <title xml:lang="en">Overall reading comprehension</title>
+      <title xml:lang="fr">Compréhension générale de l’écrit</title>
+      <descriptor n="97" level="C2">
+        <can xml:lang="en">Can understand virtually all types of texts including abstract, structurally complex, or highly colloquial literary and non-literary writings.</can>
+        <can xml:lang="fr">Peut comprendre presque toute forme d’écrit, y compris des textes (littéraires ou non) abstraits et structurellement complexes ou très riches en expressions familières.</can>
+      </descriptor>
+      <descriptor n="98" level="C2">
+        <can xml:lang="en">Can understand a wide range of long and complex texts, appreciating subtle distinctions of style and implicit as well as explicit meaning.</can>
+        <can xml:lang="fr">Peut comprendre une gamme étendue de textes longs et complexes en appréciant de subtiles distinctions de style et le sens implicite autant qu’explicite.</can>
+      </descriptor>
+      <descriptor n="99" level="C1">
+        <can xml:lang="en">Can understand in detail lengthy, complex texts, whether or not these relate to their own area of speciality, <condition>provided they can reread difficult sections</condition>.</can>
+        <can xml:lang="fr">Peut comprendre dans le détail des textes longs et complexes, qu’ils se rapportent ou non à son domaine, <condition>à condition de pouvoir relire les parties difficiles</condition>.</can>
+      </descriptor>
+      <descriptor n="100" level="C1">
+        <can xml:lang="en">Can understand a wide variety of texts including literary writings, newspaper or magazine articles, and specialised academic or professional publications, <condition>provided there are opportunities for rereading and they have access to reference tools</condition>.</can>
+        <can xml:lang="fr">Peut comprendre une grande variété de textes, y compris des textes littéraires, des articles de journaux ou de magazines et des publications spécialisées, académiques ou professionnelles, <condition>à condition de pouvoir les relire et d’avoir accès à des ouvrages de référence</condition>.</can>
+      </descriptor>
+      <descriptor n="101" level="B2">
+        <can xml:lang="en">Can read with a large degree of independence, adapting style and speed of reading to different texts and purposes, and using appropriate reference sources selectively. Has a broad active reading vocabulary, <condition>but may experience some difficulty with low-frequency idioms</condition>.</can>
+        <can xml:lang="fr">Peut lire avec un grand degré d’autonomie en adaptant le mode et la rapidité de lecture à différents textes et objectifs et en utilisant sélectivement les sources de référence appropriées. Possède un vocabulaire de lecture large et actif <condition>mais pourra avoir des difficultés avec des expressions idiomatiques moins fréquentes</condition>.</can>
+      </descriptor>
+      <descriptor n="102" level="B1">
+        <can xml:lang="en">Can read straightforward factual texts on subjects related to their field of interest with a satisfactory level of comprehension.</can>
+        <can xml:lang="fr">Peut lire des textes factuels clairs sur des sujets relatifs à son domaine et à ses intérêts avec un niveau satisfaisant de compréhension.</can>
+      </descriptor>
+      <descriptor n="103" level="A2+">
+        <can xml:lang="en">Can understand short, simple texts on familiar matters of a concrete type which consist of high frequency everyday or job-related language.</can>
+        <can xml:lang="fr">Peut comprendre de courts textes simples sur des sujets concrets courants comportant une fréquence élevée de langue quotidienne ou relative au travail.</can>
+      </descriptor>
+      <descriptor n="104" level="A2">
+        <can xml:lang="en">Can understand short, simple texts containing the highest frequency vocabulary, including a proportion of shared international vocabulary items.</can>
+        <can xml:lang="fr">Peut comprendre des textes courts et simples contenant un vocabulaire extrêmement fréquent, y compris un vocabulaire internationalement partagé.</can>
+      </descriptor>
+      <descriptor n="105" level="A1">
+        <can xml:lang="en">Can understand very short, simple texts a single phrase at a time, picking up familiar names, words and basic phrases and rereading as required.</can>
+        <can xml:lang="fr">Peut comprendre des textes très courts et très simples, phrase par phrase, en relevant des noms, des mots familiers et des expressions très élémentaires et en relisant autant de fois que nécessaire.</can>
+      </descriptor>
+      <descriptor n="106" level="Pre-A1">
+        <can xml:lang="en">Can recognise familiar words/signs accompanied by pictures, such as a fast-food restaurant menu illustrated with photos or a picture book using familiar vocabulary.</can>
+        <can xml:lang="fr">Peut reconnaître des mots et des signes familiers accompagnés d’images, comme, par ex., un menu de restauration rapide illustré par des photos ou un livre d’images utilisant un vocabulaire familier.</can>
+      </descriptor>
+    </scale>
+
+    <scale xml:id="reading-correspondence">
+      <title xml:lang="en">Reading correspondence</title>
+      <title xml:lang="fr">Comprendre la correspondance</title>
+      <descriptor n="107" level="C2">
+        <can xml:lang="en">Can understand specialised, formal correspondence on a complex topic.</can>
+        <can xml:lang="fr">Peut comprendre une correspondance spécialisée et formelle dans sur un sujet complexe.</can>
+      </descriptor>
+      <descriptor n="108" level="C1">
+        <can xml:lang="en">Can understand any correspondence given the occasional use of a dictionary.</can>
+        <can xml:lang="fr">Peut comprendre tout type de correspondance avec l’utilisation éventuelle d’un dictionnaire.</can>
+      </descriptor>
+      <descriptor n="109" level="C1">
+        <can xml:lang="en">Can understand implicit as well as explicit attitudes, emotions and opinions expressed in e-mails, discussion forums, vlogs/blogs, etc., <condition>provided there are opportunities for rereading and they have access to reference tools</condition>.</can>
+        <can xml:lang="fr">Peut comprendre des opinions, des émotions et des attitudes exprimées de façon implicite et explicite, dans des courriels, des forums en ligne, des blogs etc., <condition>à condition qu’il ou elle puisse relire et utiliser des outils de référence</condition>.</can>
+      </descriptor>
+      <descriptor n="110" level="C1">
+        <can xml:lang="en">Can understand slang, idiomatic expressions and jokes in private correspondence.</can>
+        <can xml:lang="fr">Peut comprendre de l’argot, des expressions idiomatiques et de l’humour dans une correspondance privée.</can>
+      </descriptor>
+      <descriptor n="111" level="B2">
+        <can xml:lang="en">Can read correspondence relating to their field of interest and readily grasp the essential meaning.</can>
+        <can xml:lang="fr">Peut lire une correspondance dans son domaine et saisir facilement l’essentiel du sens.</can>
+      </descriptor>
+      <descriptor n="112" level="B2">
+        <can xml:lang="en">Can understand what is said in a personal e-mail or posting even where some colloquial language is used.</can>
+        <can xml:lang="fr">Peut comprendre un courriel ou une publication sur les réseaux sociaux même s’ils sont rédigés en langage familier.</can>
+      </descriptor>
+      <descriptor n="113" level="B1+">
+        <can xml:lang="en">Can understand formal correspondence on less familiar subjects well enough to redirect it to someone else.</can>
+        <can xml:lang="fr">Peut comprendre suffisamment bien une correspondance formelle sur un sujet peu familier, pour être capable de la transférer à quelqu’un d’autre.</can>
+      </descriptor>
+      <descriptor n="114" level="B1">
+        <can xml:lang="en">Can understand the description of events, feelings and wishes in personal letters well enough to correspond regularly with a pen friend.</can>
+        <can xml:lang="fr">Peut comprendre la description d’événements, de sentiments ou de souhaits suffisamment bien pour entretenir une correspondance personnelle régulière avec un correspondant ami.</can>
+      </descriptor>
+      <descriptor n="115" level="B1">
+        <can xml:lang="en">Can understand straightforward personal letters, e-mails or postings giving a relatively detailed account of events and experiences.</can>
+        <can xml:lang="fr">Peut comprendre des lettres personnelles, des courriels et des publications simples sur les réseaux sociaux, qui relatent de façon assez détaillée des événements et des expériences.</can>
+      </descriptor>
+      <descriptor n="116" level="B1">
+        <can xml:lang="en">Can understand standard formal correspondence and online postings in their area of professional interest.</can>
+        <can xml:lang="fr">Peut comprendre une correspondance standard formelle ou des publications sur les réseaux sociaux dans son domaine d’intérêt professionnel.</can>
+      </descriptor>
+      <descriptor n="117" level="A2+">
+        <can xml:lang="en">Can understand a simple personal letter, e-mail or post in which the person writing is talking about familiar subjects (such as friends or family) or asking questions on these subjects.</can>
+        <can xml:lang="fr">Peut comprendre une lettre personnelle, un courriel ou une publication sur les réseaux sociaux simples, dans lesquels la personne qui écrit parle de sujets familiers (les amis ou la famille) ou pose des questions à leur sujet.</can>
+      </descriptor>
+      <descriptor n="118" level="A2+">
+        <can xml:lang="en">Can understand basic types of standard routine letters and faxes (enquiries, orders, letters of confirmation, etc.) on familiar topics.</can>
+        <can xml:lang="fr">Peut comprendre les principaux types de lettres standards habituelles (demande d’information, commandes, confirmations, etc.) sur des sujets familiers.</can>
+      </descriptor>
+      <descriptor n="119" level="A2">
+        <can xml:lang="en">Can understand short, simple personal letters.</can>
+        <can xml:lang="fr">Peut comprendre des lettres personnelles simples et brèves.</can>
+      </descriptor>
+      <descriptor n="120" level="A2">
+        <can xml:lang="en">Can understand very simple formal e-mails and letters (e.g. confirmation of a booking or online purchase).</can>
+        <can xml:lang="fr">Peut comprendre des lettres et des courriels formels très simples (par ex. la confirmation d’une réservation ou d’un achat en ligne).</can>
+      </descriptor>
+      <descriptor n="121" level="A1">
+        <can xml:lang="en">Can understand short, simple messages on postcards.</can>
+        <can xml:lang="fr">Peut comprendre de petits messages simples et brefs sur une carte postale.</can>
+      </descriptor>
+      <descriptor n="122" level="A1">
+        <can xml:lang="en">Can understand short, simple messages sent via social media or e-mail (e.g. proposing what to do, when and where to meet).</can>
+        <can xml:lang="fr">Peut comprendre de petits messages simples, envoyés par courriel ou sur les réseaux sociaux (par ex. proposer quoi faire, où et quand se rencontrer).</can>
+      </descriptor>
+      <descriptor n="123" level="Pre-A1">
+        <can xml:lang="en">Can understand from a letter, card or e-mail the event to which they are being invited and the information given about day, time and location.</can>
+        <can xml:lang="fr">Peut comprendre, dans une lettre, une carte ou un courriel, l’événement auquel il/ elle est invité/e, ainsi que le jour, l’heure et le lieu de l’invitation.</can>
+      </descriptor>
+      <descriptor n="124" level="Pre-A1">
+        <can xml:lang="en">Can recognise times and places in very simple notes and text messages from friends or colleagues (e.g. “Back at 4 o’clock” or “In the meeting room”), <condition>provided there are no abbreviations</condition>.</can>
+        <can xml:lang="fr">Peut reconnaître des horaires et des lieux dans des notes et des messages très simples venant d’amis ou de collègues, par ex. « Je reviens à 4 heures » ou « Dans la salle de réunions », <condition>à condition qu’il n’y ait pas d’abréviations</condition>.</can>
+      </descriptor>
+    </scale>
+
+    <scale xml:id="reading-for-orientation">
+      <title xml:lang="en">Reading for orientation</title>
+      <title xml:lang="fr">Lire pour s’orienter</title>
+      <no-descriptor n="125" level="C2">
+        <note xml:lang="en">No descriptors available; see B2</note>
+        <note xml:lang="fr">Pas de descripteur disponible ; voir B2</note>
+      </no-descriptor>
+      <no-descriptor n="126" level="C1">
+        <note xml:lang="en">No descriptors available; see B2</note>
+        <note xml:lang="fr">Pas de descripteur disponible ; voir B2</note>
+      </no-descriptor>
+      <descriptor n="127" level="B2+">
+        <can xml:lang="en">Can scan quickly through several sources (articles, reports, websites, books, etc.) in parallel, in both their own field and in related fields, and can identify the relevance and usefulness of particular sections for the task at hand.</can>
+        <can xml:lang="fr">Peut parcourir rapidement plusieurs textes en parallèle (articles, rapports, sites internet, ouvrages, etc.), dans son domaine d’intérêt et dans des domaines qui y sont liés, et peut identifier ce qui est pertinent et utile dans certains passages, pour la tâche en cours.</can>
+      </descriptor>
+      <descriptor n="128" level="B2">
+        <can xml:lang="en">Can scan quickly through long and complex texts, locating relevant details.</can>
+        <can xml:lang="fr">Peut parcourir rapidement un texte long et complexe et en relever les points pertinents.</can>
+      </descriptor>
+      <descriptor n="129" level="B2">
+        <can xml:lang="en">Can quickly identify the content and relevance of news items, articles and reports on a wide range of professional topics, deciding whether closer study is worthwhile.</can>
+        <can xml:lang="fr">Peut identifier rapidement le contenu et la pertinence d’informations nouvelles, d’un article ou d’un rapport dans une gamme étendue de sujets professionnels et décider <condition>si une lecture plus approfondie vaut la peine</condition>.</can>
+      </descriptor>
+      <descriptor n="130" level="B1+">
+        <can xml:lang="en">Can scan longer texts in order to locate desired information, and gather information from different parts of a text, or from different texts in order to fulfil a specific task.</can>
+        <can xml:lang="fr">Peut parcourir un texte assez long pour y localiser une information recherchée et peut réunir des informations provenant de différentes parties du texte, ou de textes différents, afin d’accomplir une tâche précise.</can>
+      </descriptor>
+      <descriptor n="131" level="B1+">
+        <can xml:lang="en">Can scan through straightforward, factual texts in magazines, brochures or on the web, identify what they are about and decide whether they contain information that might be of practical use.</can>
+        <can xml:lang="fr">Peut parcourir rapidement des textes factuels clairs dans des magazines, des brochures ou sur Internet, identifier le thème et décider <condition>si l’information qu’ils contiennent peut être utile</condition>.</can>
+      </descriptor>
+      <descriptor n="132" level="B1">
+        <can xml:lang="en">Can find and understand relevant information in everyday material, such as letters, brochures and short official documents.</can>
+        <can xml:lang="fr">Peut trouver et comprendre l’information pertinente dans des écrits quotidiens tels que des lettres, des prospectus et de courts documents officiels.</can>
+      </descriptor>
+      <descriptor n="133" level="B1">
+        <can xml:lang="en">Can pick out important information about preparation and usage on the labels on foodstuff and medicine.</can>
+        <can xml:lang="fr">Peut identifier les informations importantes sur les étiquettes, pour la préparation et l’utilisation d’aliments et de médicaments.</can>
+      </descriptor>
+      <descriptor n="134" level="B1">
+        <can xml:lang="en">Can assess whether an article, report or review is on the required topic.</can>
+        <can xml:lang="fr">Peut estimer <condition>si un article, un rapport ou un compte rendu correspond bien au sujet recherché</condition>.</can>
+      </descriptor>
+      <descriptor n="135" level="B1">
+        <can xml:lang="en">Can understand the important information in simple, clearly drafted adverts in newspapers or magazines, <condition>provided there are not too many abbreviations</condition>.</can>
+        <can xml:lang="fr">Peut comprendre l’information importante dans des publicités simples et clairement rédigées, dans un journal ou un magazine, <condition>à condition qu’il n’y ait pas trop d’abréviations</condition>.</can>
+      </descriptor>
+      <descriptor n="136" level="A2+">
+        <can xml:lang="en">Can find specific information in practical, concrete, predictable texts (e.g. travel guidebooks, recipes), <condition>provided they are produced in simple language</condition>.</can>
+        <can xml:lang="fr">Peut trouver une information précise dans des textes concrets, pratiques, prévisibles (par ex. dans un guide touristique, une recette de cuisine), <condition>à condition qu’ils soient écrits dans un langage simple</condition>.</can>
+      </descriptor>
+      <descriptor n="137" level="A2+">
+        <can xml:lang="en">Can understand the main information in short and simple descriptions of goods in brochures and websites (e.g. portable digital devices, cameras).</can>
+        <can xml:lang="fr">Peut comprendre l’information principale dans la description courte et simple d’un produit sur des brochures ou un site internet (par ex. un appareil numérique portable, une caméra, etc.).</can>
+      </descriptor>
+      <descriptor n="138" level="A2">
+        <can xml:lang="en">Can find specific, predictable information in simple everyday material such as advertisements, prospectuses, menus, reference lists and timetables.</can>
+        <can xml:lang="fr">Peut trouver un renseignement spécifique et prévisible dans des documents courants simples tels que des prospectus, menus, annonces, listes et horaires.</can>
+      </descriptor>
+      <descriptor n="139" level="A2">
+        <can xml:lang="en">Can locate specific information in lists and isolate the information required (e.g. use the Yellow Pages to find a service or tradesman).</can>
+        <can xml:lang="fr">Peut localiser une information spécifique dans une liste et isoler cette information (par ex. dans les « Pages jaunes » pour trouver un service ou un artisan).</can>
+      </descriptor>
+      <descriptor n="140" level="A2">
+        <can xml:lang="en">Can understand everyday signs and notices, etc. in public places, such as streets, restaurants, railway stations; in workplaces, such as directions, instructions, hazard warnings.</can>
+        <can xml:lang="fr">Peut comprendre les signaux et les panneaux courants dans des lieux publics tels que des rues, restaurants, gares et sur les lieux de travail pour l’orientation, les instructions, les consignes de sécurité.</can>
+      </descriptor>
+      <descriptor n="141" level="A1">
+        <can xml:lang="en">Can recognise familiar names, words/signs and very basic phrases on simple notices in the most common everyday situations.</can>
+        <can xml:lang="fr">Peut reconnaître les noms, les mots ou les signes et des phrases très élémentaires sur des notes simples concernant les situations les plus ordinaires de la vie quotidienne.</can>
+      </descriptor>
+      <descriptor n="142" level="A1">
+        <can xml:lang="en">Can understand store guides (information on which floors departments are on) and directions (e.g. where to find lifts).</can>
+        <can xml:lang="fr">Peut comprendre les informations écrites dans les magasins (à quel étage se trouve tel département) et les indications (par ex. « emplacement des ascenseurs »).</can>
+      </descriptor>
+      <descriptor n="143" level="A1">
+        <can xml:lang="en">Can understand basic hotel information (e.g. times when meals are served).</can>
+        <can xml:lang="fr">Peut comprendre l’information de base donnée dans les hôtels (par ex. l’heure des repas).</can>
+      </descriptor>
+      <descriptor n="144" level="A1">
+        <can xml:lang="en">Can find and understand simple, important information in advertisements, programmes for special events, leaflets and brochures (e.g. what is proposed, costs, the date and place of the event, departure times).</can>
+        <can xml:lang="fr">Peut trouver et comprendre des informations importantes <condition>mais simples, dans les publicités, les programmes d’événements, les prospectus, les brochures </condition>(par ex. ce qui est proposé, les prix, la date, l’endroit, l’heure de départ, etc.).</can>
+      </descriptor>
+      <descriptor n="145" level="Pre-A1">
+        <can xml:lang="en">Can understand simple everyday signs such as “Parking”, “Station”, “Dining room”, “No smoking”, etc.</can>
+        <can xml:lang="fr">Peut comprendre des panneaux très simples qui font partie de la vie quotidienne comme « Parking », « Gare », « Salle à manger », « Interdiction de fumer », etc.</can>
+      </descriptor>
+      <descriptor n="146" level="Pre-A1">
+        <can xml:lang="en">Can find information about places, times and prices on posters, flyers and notices.</can>
+        <can xml:lang="fr">Peut trouver des informations sur les lieux, les dates et les prix sur des panneaux d’affichage, des prospectus, des affiches.</can>
+      </descriptor>
+    </scale>
+
+    <scale xml:id="reading-for-information-and-argument">
+      <title xml:lang="en">Reading for information and argument</title>
+      <title xml:lang="fr">Lire pour s’informer et discuter</title>
+      <descriptor n="147" level="C2">
+        <can xml:lang="en">Can understand the finer points and implications of a complex report or article even outside their area of specialisation.</can>
+        <can xml:lang="fr">Peut comprendre les détails précis et les implications dans un rapport ou un article complexe, même en-dehors de son domaine de spécialité.</can>
+      </descriptor>
+      <descriptor n="148" level="C1">
+        <can xml:lang="en">Can understand in detail a wide range of lengthy, complex texts likely to be encountered in social, professional or academic life, identifying finer points of detail including attitudes and implied as well as stated opinions.</can>
+        <can xml:lang="fr">Peut comprendre dans le détail une gamme étendue de textes complexes que l’on peut rencontrer dans la vie sociale, professionnelle ou académique et identifier des points de détail fins, y compris les points de vue, que les opinions soient exprimées ou implicites.</can>
+      </descriptor>
+      <descriptor n="149" level="B2+">
+        <can xml:lang="en">Can obtain information, ideas and opinions from highly specialised sources within their field.</can>
+        <can xml:lang="fr">Peut obtenir des renseignements, des idées et des opinions de sources hautement spécialisées dans son domaine.</can>
+      </descriptor>
+      <descriptor n="150" level="B2+">
+        <can xml:lang="en">Can understand specialised articles outside their field, <condition>provided they can use a dictionary occasionally to confirm their interpretation of terminology</condition>.</can>
+        <can xml:lang="fr">Peut comprendre des articles spécialisés hors de son domaine <condition>à condition de se référer à un dictionnaire de temps en temps pour vérifier son interprétation de la terminologie</condition>.</can>
+      </descriptor>
+      <descriptor n="151" level="B2">
+        <can xml:lang="en">Can understand articles and reports concerned with contemporary problems in which particular stances or viewpoints are adopted.</can>
+        <can xml:lang="fr">Peut comprendre des articles et des rapports sur des problèmes contemporains dans lesquels les auteurs adoptent une position ou un point de vue particuliers.</can>
+      </descriptor>
+      <descriptor n="152" level="B2">
+        <can xml:lang="en">Can recognise when a text provides factual information and when it seeks to convince readers of something.</can>
+        <can xml:lang="fr">Peut reconnaître <condition>si un texte donne de l’information factuelle ou bien s’il cherche à convaincre les lecteurs</condition>.</can>
+      </descriptor>
+      <descriptor n="153" level="B2">
+        <can xml:lang="en">Can recognise different structures in discursive text: contrasting arguments, problem–solution presentation and cause–effect relationships.</can>
+        <can xml:lang="fr">Peut reconnaître la structuration d’un texte discursif : arguments et contre-arguments, présentation d’un problème et de sa solution et relations de cause à effet.</can>
+      </descriptor>
+      <descriptor n="154" level="B1+">
+        <can xml:lang="en">Can understand straightforward, factual texts on subjects relating to their interests or studies.</can>
+        <can xml:lang="fr">Peut comprendre des textes factuels clairs sur des sujets liés à ses domaines d’intérêt ou à ses études.</can>
+      </descriptor>
+      <descriptor n="155" level="B1+">
+        <can xml:lang="en">Can understand short texts on subjects that are familiar or of current interest, in which people give their points of view (e.g. critical contributions to an online discussion forum or readers’ letters to the editor).</can>
+        <can xml:lang="fr">Peut comprendre des textes courts sur des sujets familiers ou d’intérêt courant, dans lesquels les gens donnent leur point de vue (par ex. une contribution critique à une discussion en ligne dans un forum ou dans le courrier des lecteurs).</can>
+      </descriptor>
+      <descriptor n="156" level="B1+">
+        <can xml:lang="en">Can identify the main conclusions in clearly signalled argumentative texts.</can>
+        <can xml:lang="fr">Peut identifier les principales conclusions dans des textes clairement signalés comme argumentatifs.</can>
+      </descriptor>
+      <descriptor n="157" level="B1+">
+        <can xml:lang="en">Can recognise the line of argument in the treatment of the issue presented, <condition>though not necessarily in detail</condition>.</can>
+        <can xml:lang="fr">Peut reconnaître le schéma argumentatif suivi pour la présentation d’un problème, sans en comprendre nécessairement le détail.</can>
+      </descriptor>
+      <descriptor n="158" level="B1">
+        <can xml:lang="en">Can recognise significant points in straightforward news articles on familiar subjects.</can>
+        <can xml:lang="fr">Peut reconnaître les points significatifs dans des articles de presse direct et non complexe, sur des sujets familiers.</can>
+      </descriptor>
+      <descriptor n="159" level="B1">
+        <can xml:lang="en">Can understand most factual information that they are likely to come across on familiar subjects of interest, <condition>provided they have sufficient time for rereading</condition>.</can>
+        <can xml:lang="fr">Peut comprendre la plupart des informations factuelles susceptible d'être rencontrées sur des sujets familiers, <condition>à condition d’avoir suffisamment de temps pour relire</condition>.</can>
+      </descriptor>
+      <descriptor n="160" level="B1">
+        <can xml:lang="en">Can understand the main points in descriptive notes such as those on museum exhibits and explanatory boards in exhibitions.</can>
+        <can xml:lang="fr">Peut comprendre les points principaux de notes descriptives, telles que celles qu’on trouve dans les musées et sur les panneaux explicatifs dans les expositions.</can>
+      </descriptor>
+      <descriptor n="161" level="A2+">
+        <can xml:lang="en">Can identify specific information in simpler material they encounter such as letters, brochures and short news articles describing events.</can>
+        <can xml:lang="fr">Peut identifier l’information pertinente dans des écrits simples tels que des lettres, des brochures et de courts articles de journaux décrivant des événements.</can>
+      </descriptor>
+      <descriptor n="162" level="A2+">
+        <can xml:lang="en">Can follow the general outline of a news report on a familiar type of event, <condition>provided the contents are familiar and predictable</condition>.</can>
+        <can xml:lang="fr">Peut suivre les grandes lignes d’un reportage d’information sur un événement connu, <condition>à condition que les contenus soient familiers et prévisibles</condition>.</can>
+      </descriptor>
+      <descriptor n="163" level="A2+">
+        <can xml:lang="en">Can pick out the main information in short news reports or simple articles in which figures, names, illustrations and titles play a prominent role and support the meaning of the text.</can>
+        <can xml:lang="fr">Peut repérer l’information principale dans un article de journal ou un reportage court et simple, dans lesquels les chiffres, les noms, les illustrations et les titres facilitent grandement la compréhension.</can>
+      </descriptor>
+      <descriptor n="164" level="A2+">
+        <can xml:lang="en">Can understand the main points of short texts dealing with everyday topics (e.g. lifestyle, hobbies, sports, weather).</can>
+        <can xml:lang="fr">Peut comprendre les points principaux de textes courts qui traitent de sujets quotidiens (par ex., le style de vie, les loisirs, les sports, la météo).</can>
+      </descriptor>
+      <descriptor n="165" level="A2">
+        <can xml:lang="en">Can understand texts describing people, places, everyday life and culture, etc., <condition>provided they use simple language</condition>.</can>
+        <can xml:lang="fr">Peut comprendre des textes qui décrivent des gens, des lieux, la vie et la culture quotidiennes, etc., <condition>à condition qu’ils soient écrits dans un langage simple</condition>.</can>
+      </descriptor>
+      <descriptor n="166" level="A2">
+        <can xml:lang="en">Can understand information given in illustrated brochures and maps (e.g. the principal attractions of a city).</can>
+        <can xml:lang="fr">Peut comprendre l’information donnée dans des brochures ou des cartes illustrées (par ex. les lieux à visiter dans une ville).</can>
+      </descriptor>
+      <descriptor n="167" level="A2">
+        <can xml:lang="en">Can understand the main points in short news items on subjects of personal interest (e.g. sport, celebrities).</can>
+        <can xml:lang="fr">Peut comprendre les points principaux d’informations courtes sur des sujets d’intérêt personnel (par ex. sur le sport, les célébrités, etc.).</can>
+      </descriptor>
+      <descriptor n="168" level="A2">
+        <can xml:lang="en">Can understand a short factual description or report within their own field, <condition>provided simple language is used and that it does not contain unpredictable detail</condition>.</can>
+        <can xml:lang="fr">Peut comprendre une courte description factuelle ou un reportage dans son domaine, <condition>à condition que le langage soit simple et ne comprenne pas de détails imprévisibles</condition>.</can>
+      </descriptor>
+      <descriptor n="169" level="A2">
+        <can xml:lang="en">Can understand most of what people say about themselves in a personal ad or post and what they say they like in other people.</can>
+        <can xml:lang="fr">Peut, dans un courrier personnel, comprendre la plupart de ce que les gens disent sur eux-mêmes ou sur ce qu’ils disent aimer chez les autres.</can>
+      </descriptor>
+      <descriptor n="170" level="A1">
+        <can xml:lang="en">Can get an idea of the content of simpler informational material and short, simple descriptions, especially <condition>if there is visual support</condition>.</can>
+        <can xml:lang="fr">Peut se faire une idée du contenu d’un texte informatif assez simple, et de descriptions courtes et simples surtout <condition>s’il est accompagné d’un document visuel</condition>.</can>
+      </descriptor>
+      <descriptor n="171" level="A1">
+        <can xml:lang="en">Can understand short texts on subjects of personal interest (e.g. news flashes about sports, music, travel or stories) composed in very simple language and supported by illustrations and pictures.</can>
+        <can xml:lang="fr">Peut comprendre des textes courts sur des sujets d’intérêt personnel (par ex. des flashs d’information sur le sport, la musique, des voyages ou des récits) <condition>s’ils sont rédigés avec des mots simples et s’ils sont illustrés par des images</condition>.</can>
+      </descriptor>
+      <descriptor n="172" level="Pre-A1">
+        <can xml:lang="en">Can understand the simplest informational material such as a fast-food restaurant menu illustrated with photos or an illustrated story formulated in very simple everyday words/signs.</can>
+        <can xml:lang="fr">Peut comprendre des documents informatifs extrêmement simples, comme par ex. un menu de restauration rapide avec des photos ou une histoire illustrée, formulée avec des mots quotidiens très simples.</can>
+      </descriptor>
+    </scale>
+
+    <scale xml:id="reading-instructions">
+      <title xml:lang="en">Reading instructions</title>
+      <title xml:lang="fr">Lire des instructions</title>
+      <no-descriptor n="173" level="C2">
+        <note xml:lang="en">No descriptors available; see C1</note>
+        <note xml:lang="fr">Pas de descripteur disponible ; voir C1</note>
+      </no-descriptor>
+      <descriptor n="174" level="C1">
+        <can xml:lang="en">Can understand in detail lengthy, complex instructions on a new machine or procedure, whether or not the instructions relate to their own area of speciality, <condition>provided they can reread difficult sections</condition>.</can>
+        <can xml:lang="fr">Peut comprendre dans le détail des instructions longues et complexes pour l’utilisation d’une nouvelle machine ou procédure, qu’elles soient ou non en relation avec son domaine de spécialité, <condition>à condition de pouvoir en relire les passages difficiles</condition>.</can>
+      </descriptor>
+      <descriptor n="175" level="B2">
+        <can xml:lang="en">Can understand lengthy, complex instructions in their field, including details on conditions and warnings, <condition>provided they can reread difficult sections</condition>.</can>
+        <can xml:lang="fr">Peut comprendre des instructions longues et complexes dans son domaine, y compris le détail des conditions et des mises en garde, <condition>à condition de pouvoir en relire les passages difficiles</condition>.</can>
+      </descriptor>
+      <descriptor n="176" level="B1+">
+        <can xml:lang="en">Can understand instructions and procedures in the form of a continuous text, for instance in a manual, <condition>provided they are familiar with the type of process or product concerned</condition>.</can>
+        <can xml:lang="fr">Peut comprendre des instructions et des procédures dans un texte suivi, par ex. dans un manuel, <condition>à condition que le produit ou la procédure lui soit familier</condition>.</can>
+      </descriptor>
+      <descriptor n="177" level="B1">
+        <can xml:lang="en">Can understand clearly expressed, straightforward instructions for a piece of equipment.</can>
+        <can xml:lang="fr">Peut comprendre le mode d’emploi d’un appareil <condition>s’il est direct, non complexe et rédigé clairement</condition>.</can>
+      </descriptor>
+      <descriptor n="178" level="B1">
+        <can xml:lang="en">Can follow simple instructions given on packaging (e.g. cooking instructions).</can>
+        <can xml:lang="fr">Peut suivre les instructions simples données sur les emballages, par ex. des instructions pour la cuisson.</can>
+      </descriptor>
+      <descriptor n="179" level="B1">
+        <can xml:lang="en">Can understand most short safety instructions, (e.g. on public transport or in manuals for the use of electrical equipment).</can>
+        <can xml:lang="fr">Peut comprendre la plupart des consignes de sécurité courtes (par ex. dans les transports publics ou pour l’utilisation de matériel électrique).</can>
+      </descriptor>
+      <descriptor n="180" level="A2+">
+        <can xml:lang="en">Can understand regulations, for example safety, when expressed in simple language.</can>
+        <can xml:lang="fr">Peut comprendre les réglementations concernant, par exemple, la sécurité, quand elles sont rédigées simplement.</can>
+      </descriptor>
+      <descriptor n="181" level="A2+">
+        <can xml:lang="en">Can understand short instructions illustrated step by step (e.g. for installing new technology).</can>
+        <can xml:lang="fr">Peut comprendre des instructions écrites courtes, illustrées pas à pas (par ex. pour installer un nouvel appareil).</can>
+      </descriptor>
+      <descriptor n="182" level="A2">
+        <can xml:lang="en">Can understand simple instructions on equipment encountered in everyday life – such as a public telephone.</can>
+        <can xml:lang="fr">Peut suivre le mode d’emploi d’un appareil d’usage courant comme un téléphone public.</can>
+      </descriptor>
+      <descriptor n="183" level="A2">
+        <can xml:lang="en">Can understand simple, brief instructions, <condition>provided they are illustrated and not presented in continuous text</condition>.</can>
+        <can xml:lang="fr">Peut comprendre de courtes instructions simples, <condition>à condition qu’elles soient illustrées et qu’il ne s’agisse pas d’un texte suivi</condition>.</can>
+      </descriptor>
+      <descriptor n="184" level="A2">
+        <can xml:lang="en">Can understand instructions on medicine labels expressed as a simple command (e.g. “Take before meals” or “Do not take <condition>if driving”</condition>).</can>
+        <can xml:lang="fr">Peut comprendre les indications sur les fiches descriptives des médicaments, lorsqu’il s’agit d’une simple consigne, par exemple « A prendre avant le repas », « Ne pas prendre <condition>si on conduit »</condition>.</can>
+      </descriptor>
+      <descriptor n="185" level="A2">
+        <can xml:lang="en">Can follow a simple recipe, especially <condition>if there are pictures to illustrate the most important steps</condition>.</can>
+        <can xml:lang="fr">Peut suivre une recette de cuisine simple, surtout <condition>si les étapes les plus importantes sont illustrées</condition>.</can>
+      </descriptor>
+      <descriptor n="186" level="A1">
+        <can xml:lang="en">Can follow short, simple directions (e.g. to go from X to Y).</can>
+        <can xml:lang="fr">Peut suivre des indications simples et courtes (par ex. pour aller d’un point à un autre).</can>
+      </descriptor>
+      <descriptor n="187" level="Pre-A1">
+        <can xml:lang="en">Can understand very short, simple, instructions used in familiar everyday contexts (e.g. “No parking”, “No food or drink”), especially <condition>if there are illustrations</condition>.</can>
+        <can xml:lang="fr">Peut comprendre des instructions très courtes et très simples, données dans un contexte familier et quotidien, comme « Défense de stationner », « Défense d’apporter des boissons ou de la nourriture » surtout <condition>si elles sont illustrées</condition>.</can>
+      </descriptor>
+    </scale>
+
+    <scale xml:id="reading-as-a-leisure-activity">
+      <title xml:lang="en">Reading as a leisure activity</title>
+      <title xml:lang="fr">Lire comme activité de loisir</title>
+      <descriptor n="188" level="C2">
+        <can xml:lang="en">Can read virtually all forms of texts including classical or colloquial literary and non-literary texts in different genres, appreciating subtle distinctions of style and implicit as well as explicit meaning.</can>
+        <can xml:lang="fr">Peut lire pratiquement toute forme d’écrit, y compris des textes de types différents, littéraires ou non, en langue classique ou familière en appréciant de subtiles distinctions de style ainsi que le sens implicite et explicite.</can>
+      </descriptor>
+      <descriptor n="189" level="C1">
+        <can xml:lang="en">Can read and appreciate a variety of literary texts, <condition>provided they can reread certain sections and that they can access reference tools if they wish</condition>.</can>
+        <can xml:lang="fr">Peut lire et apprécier une gamme de textes littéraires, <condition>à condition de pouvoir relire certains passages et d’utiliser, s’il/elle le souhaite des ouvrages de référence</condition>.</can>
+      </descriptor>
+      <descriptor n="190" level="C1">
+        <can xml:lang="en">Can read contemporary literary texts and non-fiction produced in the standard form of the language or a familiar variety with little difficulty and with appreciation of implicit meanings and ideas.</can>
+        <can xml:lang="fr">Peut lire sans grande difficulté des textes littéraires et des ouvrages généralistes contemporains, écrits en langage standard, en appréciant l’implicite et les idées.</can>
+      </descriptor>
+      <descriptor n="191" level="B2">
+        <can xml:lang="en">Can read for pleasure with a large degree of independence, adapting style and speed of reading to different texts (e.g. magazines, more straightforward novels, history books, biographies, travelogues, guides, lyrics, poems), using appropriate reference sources selectively.</can>
+        <can xml:lang="fr">Peut lire pour son plaisir de façon très autonome, en adaptant le mode et la rapidité de lecture à différents textes (par ex. des magazines, des romans assez simples, livres d’histoire, biographies, carnets de voyage, guides, passages de chansons, poèmes), en choisissant les sources adéquates.</can>
+      </descriptor>
+      <descriptor n="192" level="B2">
+        <can xml:lang="en">Can read novels with a strong, narrative plot and that use straightforward, unelaborated language, <condition>provided they can take their time and use a dictionary</condition>.</can>
+        <can xml:lang="fr">Peut lire des romans <condition>s’ils ont une trame narrative forte et sont rédigés dans un langage simple, à condition qu’il ou elle puisse prendre son temps et utiliser un dictionnaire</condition>.</can>
+      </descriptor>
+      <descriptor n="193" level="B1+">
+        <can xml:lang="en">Can read newspaper/magazine accounts of films, books, concerts, etc. produced for a wider audience and understand the main points.</can>
+        <can xml:lang="fr">Peut lire dans des journaux et des magazines, des comptes rendus de films, de livres, de concerts, etc. qui ont été écrits pour un large public et en comprendre les points principaux.</can>
+      </descriptor>
+      <descriptor n="194" level="B1+">
+        <can xml:lang="en">Can understand simple poems and song lyrics <condition>provided these employ straightforward language and style</condition>.</can>
+        <can xml:lang="fr">Peut comprendre des poèmes simples et des paroles de chansons rédigés dans un style et un langage simple.</can>
+      </descriptor>
+      <descriptor n="195" level="B1">
+        <can xml:lang="en">Can understand descriptions of places, events, explicitly expressed feelings and perspectives in narratives, guides and magazine articles that employ high frequency everyday language.</can>
+        <can xml:lang="fr">Peut comprendre la description de lieux, d’événements, de sentiments et de points de vue explicitement exprimés dans des récits, des guides et des articles de magazines rédigés dans un langage extrêmement courant et quotidien.</can>
+      </descriptor>
+      <descriptor n="196" level="B1">
+        <can xml:lang="en">Can understand a travel diary mainly describing the events of a journey and the experiences and discoveries of the writer.</can>
+        <can xml:lang="fr">Peut comprendre un journal de voyage décrivant principalement les événements pendant le trajet ainsi que les expériences et les découvertes que la personne a faites.</can>
+      </descriptor>
+      <descriptor n="197" level="B1">
+        <can xml:lang="en">Can follow the plot of stories, simple novels and comics with a clear linear storyline and high frequency everyday language, given regular use of a dictionary.</can>
+        <can xml:lang="fr">Peut suivre l’intrigue de récits, de romans simples et de bandes dessinées <condition>si le scénario est clair et linéaire et rédigé dans un langage très quotidien, à condition de pouvoir utiliser un dictionnaire</condition>.</can>
+      </descriptor>
+      <descriptor n="198" level="A2+">
+        <can xml:lang="en">Can understand enough to read short, simple stories and comic strips involving familiar, concrete situations described in high frequency everyday language.</can>
+        <can xml:lang="fr">Peut comprendre suffisamment pour lire des histoires et des bandes dessinées courtes, mettant en scène des situations concrètes et familières et rédigées dans un langage très quotidien.</can>
+      </descriptor>
+      <descriptor n="199" level="A2+">
+        <can xml:lang="en">Can understand the main points made in short magazine reports or guide entries that deal with concrete everyday topics (e.g. hobbies, sports, leisure activities, animals).</can>
+        <can xml:lang="fr">Peut comprendre les points principaux de reportages courts dans des magazines ou des guides qui traitent de sujets quotidiens concrets (par ex. les passe-temps, les sports, les activités de loisirs, les animaux).</can>
+      </descriptor>
+      <descriptor n="200" level="A2">
+        <can xml:lang="en">Can understand short narratives and descriptions of someone’s life composed in simple language.</can>
+        <can xml:lang="fr">Peut comprendre de courts récits et des descriptions au sujet de la vie de quelqu’un, <condition>s’ils sont rédigés avec des mots simples</condition>.</can>
+      </descriptor>
+      <descriptor n="201" level="A2">
+        <can xml:lang="en">Can understand what is happening in a photo story (e.g. in a lifestyle magazine) and form an impression of what the characters are like.</can>
+        <can xml:lang="fr">Peut comprendre ce qu’il se passe dans un roman-photo (par ex. dans un magazine de société) et se forger une idée sur les personnages.</can>
+      </descriptor>
+      <descriptor n="202" level="A2">
+        <can xml:lang="en">Can understand much of the information <condition>provided in a short description of a person </condition>(e.g. a celebrity).</can>
+        <can xml:lang="fr">Peut comprendre la plupart des informations dans une courte description de quelqu’un (par ex. d’une célébrité).</can>
+      </descriptor>
+      <descriptor n="203" level="A2">
+        <can xml:lang="en">Can understand the main point of a short article reporting an event that follows a predictable pattern (e.g. the Oscars), <condition>provided it is composed clearly in simple language</condition>.</can>
+        <can xml:lang="fr">Peut comprendre les points principaux d’un court article relatant un événement prévisible (par ex. la remise des Oscars), <condition>à condition qu’il soit rédigé dans un langage simple</condition>.</can>
+      </descriptor>
+      <descriptor n="204" level="A1">
+        <can xml:lang="en">Can understand short, illustrated narratives about everyday activities described in simple words.</can>
+        <can xml:lang="fr">Peut comprendre de courts récits illustrés, au sujet d’activités quotidiennes et rédigés avec des mots simples.</can>
+      </descriptor>
+      <descriptor n="205" level="A1">
+        <can xml:lang="en">Can understand in outline short texts in illustrated stories, <condition>provided the images help them to guess at a lot of the content</condition>.</can>
+        <can xml:lang="fr">Peut comprendre dans les grandes lignes des histoires courtes illustrées, <condition>à condition que les images l’aident à deviner le contenu</condition>.</can>
+      </descriptor>
+      <no-descriptor n="206" level="Pre-A1">
+        <note xml:lang="en">No descriptors available</note>
+        <note xml:lang="fr">Pas de descripteur disponible</note>
+      </no-descriptor>
+    </scale>
+  </activity>
+
+</scales>

@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="../schema/planner.rnc" type="application/relax-ng-compact-syntax"?>
+<!-- Words the search treats as the same. Add your own: one line per idea.
+
+     <same>  any of these words finds all of them.
+     <hint>  typing what is in <typed> also finds what is in <finds>, but not the reverse.
+
+     Plurals in -s and -es are found by themselves; ending="any" finds every ending (summar... finds
+     summary, summarise). Colour/color and organise/organize need no entry: see js/search.js. -->
+<synonyms xmlns="https://sindoc.github.io/tools4langteachers/ns/lexicon">
+
+  <topic xml:lang="en">
+    <title xml:lang="en">British and American words</title>
+    <same><word>film</word> <word>movie</word> <word>cinema</word> <word>motion picture</word></same>
+    <same><word>holiday</word> <word>vacation</word></same>
+    <same><word>timetable</word> <word>schedule</word></same>
+    <same><word>lift</word> <word>elevator</word></same>
+    <same><word>flat</word> <word>apartment</word></same>
+    <same><word>truck</word> <word>lorry</word></same>
+    <same><word>shop</word> <word>store</word> <word>supermarket</word> <word>mall</word></same>
+    <same><word>railway</word> <word>railroad</word> <word>train</word></same>
+    <same><word>taxi</word> <word>cab</word></same>
+    <same><word>hire</word> <word>rental</word> <word>rent</word></same>
+    <same><word>parking</word> <word>car park</word> <word>parking lot</word></same>
+    <same><word>telephone</word> <word>phone</word> <word>mobile</word> <word>mobile phone</word> <word>cell phone</word> <word>cellphone</word> <word>smartphone</word></same>
+    <same><word>television</word> <word>tv</word> <word>telly</word></same>
+    <same><word>salesperson</word> <word>shop assistant</word> <word>sales clerk</word> <word>sales assistant</word> <word>cashier</word></same>
+    <same><word>city</word> <word>town</word> <word>downtown</word></same>
+    <hint><typed>subway</typed> <typed>underground</typed> <typed>metro</typed> <typed>tube</typed> <finds>train</finds> <finds>public transport</finds></hint>
+    <hint><typed>soccer</typed> <typed>football</typed> <typed>basketball</typed> <typed>tennis</typed> <finds>sport</finds></hint>
+    <hint><typed>tv show</typed> <typed>tv series</typed> <typed>soap opera</typed> <typed>sitcom</typed> <finds>tv programme</finds> <finds>television programme</finds> <finds>programme</finds></hint>
+    <hint><typed>mail</typed> <finds>letter</finds></hint>
+    <hint><typed>cv</typed> <typed>resume</typed> <typed>cover letter</typed> <finds>application</finds></hint>
+    <hint><typed>college</typed> <typed>university</typed> <finds>academic</finds></hint>
+  </topic>
+
+  <topic xml:lang="en">
+    <title xml:lang="en">Everyday topics</title>
+    <same><word>trip</word> <word>journey</word> <word ending="any">travel</word> <word>tour</word> <word>excursion</word> <word>outing</word></same>
+    <same><word>hotel</word> <word>accommodation</word> <word>lodging</word> <word>housing</word></same>
+    <same><word>restaurant</word> <word>cafe</word> <word>dining</word> <word>eating out</word></same>
+    <same><word>doctor</word> <word>physician</word> <word>gp</word></same>
+    <same><word>symptom</word> <word>ailment</word> <word>illness</word> <word>ill</word> <word>sick</word> <word>sickness</word> <word>disease</word></same>
+    <same><word>price</word> <word>cost</word> <word>money</word></same>
+    <same><word>buy</word> <word>buying</word> <word>purchase</word> <word>shopping</word></same>
+    <same><word>pet</word> <word>animal</word></same>
+    <same><word>weather</word> <word>forecast</word></same>
+    <same><word>friend</word> <word>mate</word> <word>buddy</word></same>
+    <same><word>colleague</word> <word>coworker</word> <word>co worker</word> <word>workmate</word></same>
+    <same><word>supervisor</word> <word>boss</word> <word>manager</word></same>
+    <hint><typed>job</typed> <typed>career</typed> <typed>profession</typed> <finds>occupation</finds> <finds>employment</finds> <finds>workplace</finds></hint>
+    <hint><typed>hello</typed> <typed>goodbye</typed> <typed>bye</typed> <finds>greet</finds> <finds>greeting</finds> <finds>farewell</finds></hint>
+    <hint><typed>chat</typed> <typed>small talk</typed> <typed>chitchat</typed> <finds>casual conversation</finds> <finds>informal conversation</finds></hint>
+  </topic>
+
+  <topic xml:lang="en">
+    <title xml:lang="en">Texts and media</title>
+    <same><word>advertisement</word> <word>advert</word> <word>ad</word> <word>commercials</word></same>
+    <same><word>leaflet</word> <word>flyer</word> <word>brochure</word> <word>pamphlet</word> <word>prospectus</word></same>
+    <same><word>picture</word> <word>photo</word> <word>photograph</word> <word>image</word> <word>illustration</word> <word>drawing</word></same>
+    <same><word>story</word> <word>stories</word> <word>tale</word> <word>narrative</word> <word>anecdote</word></same>
+    <same><word>novel</word> <word>fiction</word> <word>literature</word></same>
+    <same><word>poem</word> <word>poetry</word></same>
+    <same><word>song</word> <word>lyrics</word></same>
+    <same><word>podcast</word> <word>radio</word> <word>broadcast</word></same>
+    <same><word>internet</word> <word>online</word> <word>website</word> <word>web</word></same>
+    <same><word>social media</word> <word>blog</word> <word>vlog</word> <word>forum</word></same>
+    <same><word>essay</word> <word>composition</word></same>
+    <same><word>questionnaire</word> <word>survey</word></same>
+    <hint><typed>job interview</typed> <finds>interview</finds></hint>
+    <hint><typed>texting</typed> <typed>sms</typed> <finds>text message</finds></hint>
+    <hint><typed>paper</typed> <typed>press</typed> <finds>newspaper</finds></hint>
+    <hint><typed>loudspeaker</typed> <typed>tannoy</typed> <typed>pa system</typed> <finds>announcement</finds></hint>
+    <hint><typed>public speaking</typed> <typed>powerpoint</typed> <typed>slideshow</typed> <finds>presentation</finds> <finds>slides</finds></hint>
+    <hint><typed>handwriting</typed> <finds>handwritten</finds></hint>
+  </topic>
+
+  <topic xml:lang="en">
+    <title xml:lang="en">What learners do with language</title>
+    <same><word>write</word> <word>writing</word> <word>written</word></same>
+    <same><word ending="any">summar</word> <word ending="any">recap</word> <word>sum up</word> <word ending="any">synthesis</word></same>
+    <same><word ending="any">paraphras</word> <word ending="any">rephras</word> <word ending="any">reformulat</word> <word ending="any">reword</word></same>
+    <same><word>guess</word> <word ending="any">infer</word> <word>deduce</word> <word>extrapolate</word></same>
+    <same><word ending="any">persua</word> <word ending="any">convinc</word></same>
+    <same><word ending="any">compar</word> <word ending="any">contrast</word></same>
+    <same><word>opinion</word> <word>view</word> <word>viewpoint</word> <word>point of view</word></same>
+    <same><word>dispute</word> <word>conflict</word> <word>disagreement</word> <word>quarrel</word></same>
+    <same><word>complaint</word> <word>complain</word> <word>complaining</word></same>
+    <same><word ending="any">apolog</word> <word>sorry</word></same>
+    <same><word ending="any">collaborat</word> <word ending="any">cooperat</word> <word>teamwork</word> <word>group work</word> <word>pair work</word></same>
+    <same><word>mistake</word> <word>error</word> <word>slip</word></same>
+    <same><word>joke</word> <word>joking</word> <word>humour</word> <word>humorous</word> <word>funny</word> <word>amusing</word></same>
+    <same><word>irony</word> <word>ironic</word> <word>sarcasm</word> <word>sarcastic</word></same>
+    <same><word>slang</word> <word ending="any">colloquial</word></same>
+    <same><word>feeling</word> <word ending="any">emotion</word> <word>mood</word></same>
+    <same><word>empathy</word> <word ending="any">sympath</word> <word>condolence</word></same>
+    <same><word>prejudice</word> <word>bias</word> <word>stereotype</word></same>
+    <same><word>fast</word> <word>quick</word> <word>quickly</word> <word>rapid</word> <word>rapidly</word></same>
+    <same><word>difficult</word> <word>difficulty</word> <word>difficulties</word> <word>hard</word> <word>challenging</word></same>
+    <same><word>spelling</word> <word>spell</word> <word>spelt</word> <word>spelled</word> <word ending="any">orthographic</word></same>
+    <same><word>grammar</word> <word ending="any">grammatical</word> <word>syntax</word></same>
+    <same><word>pronunciation</word> <word ending="any">pronounc</word> <word ending="any">mispron</word> <word>phonological</word></same>
+    <same><word>vocabulary</word> <word>vocab</word> <word>lexis</word> <word>lexical</word></same>
+    <same><word>assignment</word> <word>homework</word></same>
+    <same><word>learner</word> <word>student</word> <word>pupil</word></same>
+    <hint><typed>pros and cons</typed> <typed>pros</typed> <typed>benefit</typed> <finds>advantage</finds> <finds>disadvantage</finds></hint>
+    <hint><typed>gist</typed> <typed>main idea</typed> <typed>main point</typed> <finds>gist</finds> <finds>main point</finds> <finds>main idea</finds></hint>
+    <hint><typed>manual</typed> <typed>guidelines</typed> <finds>instructions</finds></hint>
+  </topic>
+
+  <topic xml:lang="fr">
+    <title xml:lang="en">French</title>
+    <same><word>film</word> <word>cinéma</word></same>
+    <same><word>courriel</word> <word>e-mail</word> <word>mail</word> <word>mél</word></same>
+    <same><word>télévision</word> <word>télé</word> <word>tv</word> <word ending="any">télévisé</word></same>
+    <same><word>téléphone</word> <word>portable</word> <word>mobile</word> <word>cellulaire</word> <word>téléphonique</word></same>
+    <same><word>voyage</word> <word>trajet</word> <word>excursion</word> <word>déplacement</word></same>
+    <same><word>magasin</word> <word>boutique</word> <word>supermarché</word></same>
+    <same><word>achat</word> <word>courses</word> <word>acheter</word></same>
+    <same><word>prix</word> <word>coût</word> <word>tarif</word> <word>argent</word></same>
+    <same><word>hôtel</word> <word>logement</word> <word>hébergement</word> <word>habitation</word></same>
+    <same><word>médecin</word> <word>docteur</word></same>
+    <same><word>symptôme</word> <word>maladie</word> <word>malade</word></same>
+    <same><word>ami</word> <word>amie</word> <word>copain</word> <word>copine</word></same>
+    <same><word>image</word> <word>photo</word> <word>illustration</word> <word>dessin</word></same>
+    <same><word>lettre</word> <word>courrier</word> <word>correspondance</word></same>
+    <same><word>publicité</word> <word>pub</word> <word>petite annonce</word></same>
+    <same><word>brochure</word> <word>prospectus</word> <word>dépliant</word></same>
+    <same><word>histoire</word> <word>récit</word> <word>conte</word> <word>anecdote</word></same>
+    <same><word>roman</word> <word>littérature</word></same>
+    <same><word>poème</word> <word>poésie</word></same>
+    <same><word>essai</word> <word>dissertation</word> <word>rédaction</word></same>
+    <same><word>exposé</word> <word>présentation</word> <word>conférence</word></same>
+    <same><word>résumé</word> <word>résumer</word> <word>résumant</word> <word>synthèse</word> <word>synthétiser</word> <word>récapituler</word></same>
+    <same><word ending="any">reformul</word> <word ending="any">paraphras</word></same>
+    <same><word>déduire</word> <word>déduction</word> <word>deviner</word> <word>inférer</word></same>
+    <same><word>opinion</word> <word>avis</word> <word>point de vue</word></same>
+    <same><word>désaccord</word> <word>conflit</word> <word>dispute</word></same>
+    <same><word>plainte</word> <word>réclamation</word></same>
+    <same><word>excuse</word> <word>s’excuser</word> <word>pardon</word></same>
+    <same><word ending="any">collabor</word> <word ending="any">coopér</word></same>
+    <same><word>erreur</word> <word>faute</word></same>
+    <same><word>humour</word> <word>blague</word> <word>plaisanterie</word> <word>plaisanter</word></same>
+    <same><word>émotion</word> <word>sentiment</word></same>
+    <same><word>vocabulaire</word> <word>lexique</word> <word ending="any">lexical</word></same>
+    <same><word>grammaire</word> <word ending="any">grammatical</word></same>
+    <same><word>orthographe</word> <word>orthographique</word></same>
+    <same><word>difficile</word> <word>difficulté</word> <word>dur</word></same>
+    <same><word>rapide</word> <word>rapidement</word> <word>vite</word></same>
+    <same><word>comparer</word> <word>comparaison</word></same>
+    <same><word>météo</word> <word>temps qu’il fait</word></same>
+    <hint><typed>boulot</typed> <typed>métier</typed> <typed>job</typed> <finds>travail</finds> <finds>emploi</finds></hint>
+    <hint><typed>foot</typed> <typed>football</typed> <typed>tennis</typed> <finds>sport</finds></hint>
+    <hint><typed>devoirs</typed> <finds>tâche</finds></hint>
+  </topic>
+
+</synonyms>

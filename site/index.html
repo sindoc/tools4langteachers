@@ -1,264 +1,940 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,">
-<title>CEFR levels by skill</title>
-<meta name="description" content="A planner for English teachers. Set a student’s CEFR level in listening, reading, speaking and writing on a blue staircase, see what to teach next, tick off can-do statements and save the profile. Includes an Oxford Discover 5 unit map with easier and harder goals, grammar and vocabulary by level, all CEFR 2020 descriptors in English and French, search and a quiz. Also known as a student progress tracker or can-do checklist.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1330);--ink:light-dark(#10183a,#eef1ff);--dim:light-dark(#4d5676,#b3bbdc);--line:light-dark(#cdd3e8,#36406b);--field:light-dark(#1747c9,#12329a);--sun:#ffd83d;--soft:light-dark(#eef2ff,#171f45);--mark:light-dark(#fff0a8,#5b4c00);
---L:light-dark(#00706b,#5fd6cd);--R:light-dark(#6a35a8,#c9a5f7);--S:light-dark(#b53a08,#ffa27a);--W:light-dark(#a8175c,#ff94c2);--Q:light-dark(#10183a,#eef1ff);--M:light-dark(#10183a,#eef1ff)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible Next","Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
-.band{padding:clamp(22px,3vw,40px) max(16px,calc((100vw - 1240px)/2),3vw)}
-h1,h2,h3,p{margin:0}h2{font-size:clamp(25px,3vw,34px);line-height:1.1;font-weight:800}
-button,select,input{font:inherit;color:inherit}button{cursor:pointer}
-:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px #10183a}
-.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button,.act{min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:6px;background:none;font-weight:600}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-select,input[type=search]{min-height:44px;width:100%;padding:8px 12px;border:1.5px solid var(--dim);border-radius:6px;background:var(--bg);font-size:16px}
-.dim{color:var(--dim)}mark{background:var(--mark);color:inherit;padding:0 2px;border-radius:2px}
-[hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
-<style>
-.top{background:var(--field);color:#fff;padding-bottom:0}
-.top nav{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;justify-content:space-between;margin-bottom:22px}
-.top h1{font-size:clamp(32px,4vw,46px);line-height:1.05;font-weight:800}
-.tabs{display:flex;flex-wrap:wrap;gap:2px 18px}.tabs a{color:#fff;font-weight:600;text-decoration:none;padding:10px 0;border-bottom:3px solid transparent}.tabs a[aria-current=page]{border-color:var(--sun)}
-.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:28px;align-items:end}
-.read{padding-bottom:26px}.read b{white-space:nowrap;display:block;font-size:clamp(56px,8vw,104px);line-height:1;margin-top:14px;color:var(--sun)}.read p{font-size:18px;max-width:34ch}.read small{font-size:15px;font-weight:600}
-.steps{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));align-items:end;height:clamp(210px,28vw,330px)}
-.steps button{position:relative;flex-direction:column;border:0;border-top:4px solid #fff;background:rgb(255 255 255/.13);color:#fff;font-weight:800;font-size:clamp(14px,1.7vw,21px);padding:8px 0;display:flex;align-items:center;justify-content:flex-start;gap:5px;line-height:1.05;transition:background .15s}
-.steps i{margin-top:auto;font:600 13px/1.15 inherit;font-style:normal;font-size:13px}.steps em{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;font-style:normal}.steps em b{background:#10183a;color:#fff;border-radius:50%;width:24px;height:24px;font-size:14px;display:grid;place-items:center}
-.steps button:nth-child(even){background:rgb(255 255 255/.2)}.steps button:hover{background:rgb(255 255 255/.36)}
-.steps button[aria-pressed=true]{background:var(--sun);color:#10183a;border-color:var(--sun)}
-@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);gap:0}.read{padding-bottom:12px}.read b{font-size:52px;margin-top:8px}.steps{height:255px}.steps em b{width:15px;height:15px;font-size:13px}.steps button{gap:2px;padding:6px 0 4px}.top nav{margin-bottom:10px}}
-</style>
-<header class="band top">
-<nav><div class="tabs" id="tabs"><a href="#student">A student</a><a href="#od5">Oxford Discover 5</a><a href="#level">By level</a><a href="#ladder">One scale, all levels</a><a href="#search">Search</a><a href="#quiz">Quiz me</a><a href="#notes">Notes</a></div></nav>
-<div class="hero"><div class="read"><h1>CEFR levels by skill</h1><b id="lvname">B2</b><small id="lvband">Independent user</small><p id="lvline"></p></div>
-<div class="steps" id="steps" role="group" aria-label="Choose a level"></div></div>
-</header>
-<style>
-.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 24px}
-@media(max-width:1000px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.skills{grid-template-columns:minmax(0,1fr)}}
-.sk{display:flex;flex-direction:column;gap:12px}.sk h2{display:flex;gap:10px;align-items:center;font-size:25px;color:var(--c)}.sk svg{width:30px;height:30px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.can,.not{padding:14px 16px;border-radius:6px}.can{background:var(--c);color:var(--bg);flex:1}.not{border:2px dashed var(--c);flex:1}
-.can h3,.not h3{font-size:16px;font-weight:800;margin-bottom:4px}.src{display:block;font-size:13px;margin-top:8px}
-.why{margin-top:20px;max-width:85ch}
-.bar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin:16px 0 8px}
-.sc{border-top:1.5px solid var(--line);padding:18px 0;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,5fr);gap:10px 26px}
-.sc h3{font-size:18px;line-height:1.25}.sc h4{margin:0 0 4px;font-size:14px}.sc ul{margin:0;padding-left:18px}.sc li{margin-bottom:8px}.sc li::marker{color:var(--c)}
-.nx{color:var(--dim)}.nx mark{color:var(--ink)}.no{font-size:13px;color:var(--dim);white-space:nowrap}.fr{display:block}.both .fr{margin-top:3px;font-style:italic}
-@media(max-width:800px){.sc{grid-template-columns:minmax(0,1fr)}.nx{border-left:2px dashed var(--c);padding-left:12px}}
-.tier{display:grid;grid-template-columns:86px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1.5px solid var(--line)}.tier>b{font-size:24px;line-height:1.1}.tier.on>b{background:var(--sun);color:#10183a;padding:6px 8px;border-radius:4px;align-self:start}
-.tier p{max-width:80ch;margin-bottom:8px}
-.q{font-size:clamp(20px,2.4vw,27px);line-height:1.35;max-width:46ch;margin:18px 0}.ans{display:flex;flex-wrap:wrap;gap:8px}.ans button{min-width:84px;min-height:52px;border:2px solid var(--ink);border-radius:6px;background:none;font-weight:800;font-size:18px}
-.ans .ok{background:var(--ink);color:var(--bg)}.ans .bad{text-decoration:line-through;border-style:dashed}
-.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:14px 0}
-.cols{columns:2 340px;column-gap:40px}.cols section{break-inside:avoid;margin-bottom:20px}.cols h3{font-size:19px}
-.lang{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--soft);padding-block:10px}a{color:inherit}
-</style>
-<style>
-.ros{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin:14px 0 20px}.ros label{flex:1 1 200px;max-width:300px}input.nm{min-height:44px;width:100%;padding:8px 12px;border:1.5px solid var(--dim);border-radius:6px;background:var(--bg);font-size:16px}
-.pl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 22px;padding:18px 0;border-top:1.5px solid var(--line)}.pl h3{color:var(--c);font-size:21px}.pl h3+p{font-size:14px}
-.strip{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}.strip button{min-height:46px;border:0;border-radius:4px;background:var(--soft);font-weight:600;font-size:clamp(13px,1.6vw,16px);padding:0;line-height:1.05}.strip .in{background:var(--c);color:var(--bg)}.strip [aria-pressed=true]{outline:3px solid var(--ink);outline-offset:1px;font-weight:800}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;margin-top:10px}.two b{display:block;font-size:14px}
-.say{background:var(--sun);color:#10183a;padding:18px 20px;border-radius:6px;font-size:19px;line-height:1.4;margin:6px 0 34px}.say b{font-size:22px;display:block}
-.tick{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;padding:8px 0;cursor:pointer}.tick input{width:22px;height:22px;margin:2px 0;accent-color:#1747c9}
-.grp{columns:2 380px;column-gap:36px}.grp section{break-inside:avoid;margin-bottom:16px}.grp h3{font-size:17px}
-.lg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 36px;margin-top:16px}.lg h3{font-size:18px;margin-bottom:4px}.lg ul{list-style:none;margin:0;padding:0}.lg li{border-top:1px solid var(--line);padding:6px 0;display:flex;justify-content:space-between;gap:12px}.lg li span{font-size:14px;text-align:right;font-weight:600;flex:none;max-width:48%}
-.uni{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:3px;margin:18px 0 10px}.uni div{background:var(--soft);padding:10px 2px;text-align:center;font-weight:800;border-radius:3px;font-size:15px}.uni .b1{background:var(--field);color:#fff}.uni .mix{background:var(--sun);color:#10183a}.uni .no1{background:none;border:1.5px dashed var(--dim)}
-.key{display:flex;flex-wrap:wrap;gap:4px 22px;margin-bottom:26px}.key b{font-size:19px}
-@media(max-width:700px){.uni{grid-template-columns:repeat(9,minmax(0,1fr))}.pl{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
-.bq{border-top:3px solid var(--ink);padding:18px 0 30px}.bq h3{font-size:24px;line-height:1.15}.un{display:grid;grid-template-columns:1fr 1fr;gap:16px 30px;margin:14px 0}.un h4,.tri h4{margin:0;font-size:17px}.un dl{margin:6px 0 0;display:grid;grid-template-columns:92px minmax(0,1fr);gap:3px 10px}.un dt{color:var(--dim);font-size:15px}.un dd{margin:0}
-.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.tri div{border-radius:6px;padding:12px 14px;background:var(--soft)}.tri .on{background:var(--W);color:var(--bg)}.tri .on .no{color:inherit}.tri .on mark{background:none;text-decoration:underline}
-@media(max-width:700px){.un,.tri{grid-template-columns:minmax(0,1fr)}}
-.warn{border:2px solid var(--ink);border-radius:6px;padding:12px 16px;margin:18px 0;max-width:90ch}
-details summary{min-height:44px;padding:10px 0;font-weight:600;cursor:pointer}details ol{columns:2 260px;margin:0 0 16px}
-</style>
-<div class="band lang"><span>Descriptors in</span><div class="seg" id="lang"></div></div>
-<main>
-<section id="v-student" class="band"><h2>Where is this student, and what comes next?</h2>
- <div class="ros"><div class="seg" id="roster"></div></div>
- <div class="ros"><label>Nickname or initials<input class="nm" id="sname" maxlength="40" autocomplete="off"></label><button class="act" id="ssave">Save student</button><button class="act" id="snew">Start a new one</button><button class="act" id="sdel" hidden>Delete</button></div>
- <p class="dim" id="smsg" role="status" style="margin:-8px 0 18px"></p>
- <p>Tap the highest level where the “Can” line is true on most days, not on the best day.</p>
- <div id="place" style="margin:14px 0"></div>
- <div class="say" id="say"></div>
- <h2>Teach next</h2><p class="dim" id="nexthow"></p>
- <div class="seg" id="psk" style="margin:14px 0"></div><div id="next"></div>
- <h2 style="margin-top:34px">Language to go with it</h2><p class="dim" id="langhow"></p><div class="lg" id="slang"></div>
-</section>
-<section id="v-od5" class="band" hidden><h2>Oxford Discover 5 is a B1 book</h2><p style="max-width:80ch;margin-top:8px">Oxford lists OD4 and OD5 as B1 and OD6 as B2. By grammar, OD5 mixes new B1 points with A2 review, so check the review units before you spend full lessons on them.</p>
- <div class="uni" id="uni"></div><div class="key" id="ukey"></div>
- <p class="warn"><b>Check against your book.</b> The unit list comes from a scope and sequence copy with no edition date. Four of its Big Questions match the second-edition Teacher’s Guide. The grammar levels and the project goals are matched by this page, not by Oxford.</p>
- <h2>B1 grammar that no OD5 unit heading covers</h2><p class="dim" style="max-width:80ch;margin-top:6px">These points are in the Core Inventory at B1. A point may still appear inside a lesson, so look before you add it.</p><div class="lg" id="gaps"></div>
- <h2 style="margin:36px 0 14px">Unit by unit, with an easier and a harder goal</h2><div id="bqs"></div>
- <details><summary>OD4 grammar, units 1 to 18 (what they should bring with them)</summary><p class="dim">The copy was hard to read, so the unit order here is inferred.</p><ol id="o4"></ol></details>
- <details><summary>OD6 grammar, units 1 to 18 (where they go next)</summary><ol id="o6"></ol></details>
-</section>
-<section id="v-level" hidden>
- <div class="band"><div class="skills" id="skills"></div>
- <p class="why dim">The CEFR only says what learners can do; it has no “cannot” list. These “Not yet” boxes are summaries of the next main level up, and the full list below uses the next step up. Treat both as what you should not expect or penalise, not as something to forbid. The # numbers are the descriptor numbers in the Council of Europe’s spreadsheet.</p></div>
- <div class="band" style="border-top:1.5px solid var(--line)"><h2 id="fullh"></h2>
- <div class="bar"><div class="seg" id="skf"></div><button class="act" id="copy">Copy this checklist</button></div>
- <p class="dim"><mark>Highlighted</mark> words are the conditions and limits written into a descriptor: the help a learner may still need at that level. They are picked out automatically by phrase, so read the whole sentence.</p>
- <div id="full" style="margin-top:14px"><p>Loading the descriptors…</p></div></div>
- <div class="band" style="border-top:1.5px solid var(--line)"><h2 id="ltitle"></h2><p class="dim" id="lsub"></p><div class="lg" id="llang"></div></div>
-</section>
-<section id="v-ladder" class="band" hidden><h2>One scale, all levels</h2><p class="dim">Read upwards to see exactly what changes from one level to the next.</p>
- <div class="ctl"><label>Scale<select id="scale"></select></label></div><div id="ladder"></div></section>
-<section id="v-search" class="band" hidden><h2>Search the descriptors</h2><div class="ctl"><label>Word or phrase, English or French<input type="search" id="find" placeholder="movie, vacation, dictionnaire"></label></div><p class="dim" style="margin-bottom:14px">Similar words count too: “movie” also finds “film”. British and American spelling both work.</p><div id="hits"></div></section>
-<section id="v-quiz" class="band" hidden><h2>Which level is this?</h2><p class="dim">Plus levels count as their main level: B2+ is B2.</p>
- <div class="ctl"><label>Skill<select id="qskill"></select></label></div><div id="quiz"></div></section>
-<section id="v-notes" class="band" hidden><h2 style="margin-bottom:20px">How this page sorts the CEFR</h2><div class="cols">
-<section><h3>Where the grammar and vocabulary lists come from</h3><p>They are the A1 to C1 chart in the British Council – EAQUALS Core Inventory for General English. Its authors describe it as a consensus for learners aged 16 and over, not a complete syllabus and not a test specification. It covers English only, so it does not apply to French classes. The 2nd and 3rd conditional, one line in the chart, are split here.</p></section>
-<section><h3>How Oxford Discover is matched</h3><p>Oxford’s catalogue gives OD1 and OD2 as A1, OD3 as A2, OD4 and OD5 as B1, and OD6 as B2. It does not say whether that is the level at the start or the end of the book. This page treats B1 as the level OD5 works at.</p></section>
-<section><h3>Student records</h3><p>On the website, saved profiles stay in this browser: they are not sent anywhere, and clearing the browser’s site data deletes them. If you run the tool on your own computer, they are in <code>students.db</code> next to it. Use a nickname or initials, and keep health or family details out.</p></section>
-<section><h3>The CEFR does not use four skills</h3><p>It uses four modes: reception, production, interaction and mediation. This page maps them to the four classroom skills. Speaking joins oral production, oral interaction and pronunciation. Writing joins written production, written interaction, online interaction and spelling. Watching TV and film sits under listening.</p></section>
-<section><h3>Two groups cut across the skills</h3><p>“Language quality” holds grammar, vocabulary, fluency, coherence and general strategies. “Mediation” holds relaying, summarising, translating and helping others communicate, plus plurilingual competence.</p></section>
-<section><h3>Listening also hides inside speaking</h3><p>“Understanding an interlocutor” is part of oral interaction in the CEFR, so it is under speaking here although it describes comprehension.</p></section>
-<section><h3>Expect uneven profiles</h3><p>One learner can be B2 in listening and B1 in writing. Give a level per skill, not one label per student.</p></section>
-<section><h3>Plus levels</h3><p>A2+, B1+ and B2+ mark the stronger half of a level. The short summaries use main levels only; the full checklist uses all ten steps.</p></section>
-<section><h3>Written for all ages</h3><p>Many descriptors assume adult situations such as work, tenancy or academic study. For ages 10 to 15, see the Council of Europe’s <a href="https://rm.coe.int/16808b1689">collated descriptors for ages 11–15</a> and its <a href="https://rm.coe.int/16808b1688">volume for ages 7–10</a>.</p></section>
-<section><h3>What was changed in the data</h3><p>The 499 signing-competence rows are left out. In the French sheet, 66 rows had no level; they are filled in as Pre-A1 because the matching English rows say so. A stray translator’s note, “[sa personne ??]”, was removed from French descriptor 412.</p></section>
-<section><h3>“High B2” tags</h3><p>Seven plurilingual and pluricultural descriptors carry ** in the file. The Companion Volume uses this for descriptors at the high end of B2 that may also suit the C levels.</p></section>
-<section><h3>Source and reuse</h3><p>Descriptors: Common European Framework of Reference for Languages: Learning, teaching, assessment – Companion volume, © Council of Europe, 2020. A note in the spreadsheet allows non-commercial reproduction if the source is indicated. Ask the Council of Europe before using them in paid course materials.</p></section>
-</div></section>
-</main>
-<script src="storage.js"></script>
-<script src="course.js"></script>
-<script src="synonyms.js"></script>
-<script src="search.js"></script>
-<script>
-{
-const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const LV=['Pre-A1','A1','A2','A2+','B1','B1+','B2','B2+','C1','C2'],MAIN=LV.filter(l=>!l.endsWith('+')),base=l=>l.replace('+','');
-const SK={L:'Listening',R:'Reading',S:'Speaking',W:'Writing',Q:'Language quality',M:'Mediation'};
-const ICON={L:'<path d="M4 17v-3a10 10 0 0 1 20 0v3"/><rect x="3" y="16" width="5" height="8" rx="2"/><rect x="20" y="16" width="5" height="8" rx="2"/>',R:'<path d="M14 7c-3-2-7-2-11-1v16c4-1 8-1 11 1 3-2 7-2 11-1V6c-4-1-8-1-11 1zM14 7v16"/>',S:'<path d="M4 5h20v13H13l-6 5v-5H4zM9 10h10M9 14h6"/>',W:'<path d="M5 23l1-6L19 4l5 5L11 22zM16 7l5 5"/>'};
-const LINE={'Pre-A1':['Before the first level','Recognises and says a few familiar words, with pictures, gestures and patience.'],A1:['Basic user','Very simple phrases about themselves, with a lot of help from the other person.'],A2:['Basic user','Handles short, routine exchanges and links simple sentences.'],B1:['Independent user','Gets the main point and copes with familiar topics unprepared.'],B2:['Independent user','Follows complex ideas and argues a view with reasons.'],C1:['Proficient user','Expresses complex ideas fluently and adapts to the audience.'],C2:['Proficient user','Understands virtually everything and conveys fine shades of meaning.']};
-// [can, source rows, not yet, source rows]
-const SUM={
-'Pre-A1':{L:['Short, very simple questions, familiar words, numbers, prices and dates, said slowly and clearly with visual support.','14, 15, 16','Following connected speech, even when it is very slow with long pauses.','12'],R:['Familiar words beside pictures, such as a photo menu; times and places in very simple notes.','106, 124','Working through a very short text one phrase at a time.','105'],S:['Giving name, address, family and nationality; simple questions on routines with set expressions and gestures.','233, 412','Making simple statements about other people and places.','232, 411'],W:['Name, address, family or nationality on a form or note, with a dictionary.','324, 622','Simple sentences about likes, family or pets.','322, 323']},
-A1:{L:['Very slow, careful speech with long pauses; places and times on familiar topics.','12, 13','Common phrases about shopping, the local area or jobs, even when speech is clear and slow.','11'],R:['Very short texts one phrase at a time, rereading as needed; short postcards and messages.','105, 121, 122','Short, simple letters and texts in everyday vocabulary.','104, 119'],S:['Simple, mostly isolated phrases; basic questions and answers if the other person repeats, rephrases and slows down.','232, 411','Linking phrases into a short description, or handling very short social exchanges.','231, 410'],W:['Simple isolated sentences; personal details, likes, family and pets.','322, 323, 621','Joining sentences with “and”, “but”, “because”; short formulaic notes.','321, 620']},
-A2:{L:['Phrases on immediate needs when people speak clearly and slowly; the outline of short, simple exchanges.','11, 28','The main points of clear standard speech about school, work or leisure, including short stories.','9'],R:['Short, simple texts in very common vocabulary; short personal letters and booking confirmations.','104, 119, 120','Straightforward factual texts in their field of interest; letters giving detailed accounts of events.','102, 115'],S:['A simple description as a list of linked phrases; short, routine exchanges on familiar matters.','231, 410','Keeping a conversation going on their own, or joining one unprepared.','408, 410'],W:['Sentences joined with “and”, “but”, “because”; short notes; basic opinions on personal topics.','321, 367, 620','A connected text that moves from point to point; personal letters that get the key point across.','320, 619']},
-B1:{L:['Main points of clear standard speech on familiar matters; many films where the visuals carry the story.','9, 90','Complex arguments and abstract topics; most TV news and current affairs.','6, 7, 87'],R:['Straightforward factual texts in their field of interest; letters about events, feelings and wishes.','102, 114','Reading independently across text types, adapting speed and style to the purpose.','101'],S:['Most travel situations; unprepared talk on familiar topics; a straightforward, reasonably fluent description.','230, 408','Interaction that puts no strain on either side; sustaining a view with explanations and arguments.','406'],W:['Connected texts on familiar subjects; personal letters; very brief reports in a standard format.','320, 364, 619','An essay that develops an argument, weighs options and combines several sources.','359, 360']},
-B2:{L:['Main ideas of complex speech, concrete or abstract; long arguments if the topic is fairly familiar and well signposted.','6, 7','Long speech that is loosely structured or only implies its links; a wide range of idioms and register shifts.','3, 4'],R:['Largely independent reading, adapting speed and style. May still struggle with rare idioms.','101','Long, complex texts in full detail outside their field; slang, jokes and implied attitudes.','99, 109, 110'],S:['Fairly fluent, spontaneous interaction without strain; clear, detailed presentations; views backed with reasons.','229, 406','Almost effortless expression; presentations on complex subjects that integrate sub-themes.','227, 404'],W:['Clear, detailed texts in their field of interest; essays with reasons for and against, using several sources.','319, 359, 360','Well-structured writing on complex subjects; changing tone and register for reader and genre.','317, 318']},
-C1:{L:['Long speech on abstract, complex topics, even loosely structured. May need to confirm occasional details.','2, 4','Virtually any speech at fast natural speed, with ease; the sociocultural implications of colloquial talk.','1, 17'],R:['Long, complex texts in detail, in or out of their speciality, if they can reread hard sections.','99, 100','Virtually every type of text, including highly colloquial literary writing; subtle distinctions of style.','97, 98'],S:['Fluent, almost effortless expression; clear presentations on complex subjects with a fitting conclusion.','227, 404','Precise, finer shades of meaning; rephrasing so smoothly that the listener hardly notices.','403'],W:['Clear, well-structured texts on complex subjects, with tone and register suited to the reader.','317, 318','Setting out multiple perspectives on complex topics; complex texts that flow smoothly throughout.','316, 352']},
-C2:{L:['Virtually any speech at fast natural speed, with ease, and most of its sociocultural implications.','1, 17'],R:['Virtually all types of text, with subtle distinctions of style and implicit meaning.','97, 98'],S:['Clear, smoothly flowing speech; precise shades of meaning; recovers from difficulty almost unnoticed.','226, 403'],W:['Complex texts in an effective style and logical structure; multiple perspectives kept apart from their own.','316, 352']}};
-const OVER={L:'Overall oral comprehension',R:'Overall reading comprehension',S:'Overall oral interaction',W:'Overall written interaction'};
-let D=[],EX={id:'',name:'Example',ex:1,goal:'B1',lv:{L:'B1',R:'B1',S:'A2+',W:'A2'},ok:{}},st={cur:EX,pk:'',lv:'B1',sk:'L',lang:'en',scale:'Overall oral comprehension',find:'',qs:'all',ok:0,all:0};
-try{Object.assign(st,JSON.parse(localStorage.getItem('cefr')||'{}'),{ok:0,all:0,find:''})}catch(e){}
-const save=()=>{try{localStorage.setItem('cefr',JSON.stringify(st))}catch(e){}};
-const RE=/(?<!not )\b(?:provided|as long as|though|although)\b[^.;()]*|(?<!\b(?:even|as|ask|see|know|check|asking) )\bif\b (?!not|someone asks)[^.;()]*|\bbut (?!also)[^.;()]*|\bwhen [^.;()]*\b(?:slow|slowly|clear|clearly)\b[^.;()]*|(?:, perhaps )?\bwith the (?:use|help|aid) of [^.;()]*|\b(?:totally dependent|relying) on [^.;()]*/gi;
-const RF=/(?:à condition|pourvu qu|bien qu)[^.;()]*|(?<!même |demander |savoir |vérifier )(?<![\p{L}’'])(?:si |s’il)(?! vous pla|[^.;()]*ou non)[^.;()]*|(?<![\p{L}])mais (?!aussi|également)[^.;()]*|(?:en utilisant|à l’aide d’)(?: éventuellement)? ?un dictionnaire|en comptant sur [^.;()]*/giu;
-const hl=(s,r)=>{let o='',i=0;for(const m of s.matchAll(r)){o+=esc(s.slice(i,m.index))+'<mark>'+esc(m[0])+'</mark>';i=m.index+m[0].length}return o+esc(s.slice(i))};
-const txt=d=>(st.lang!='fr'?`<span lang="en">${hl(d.e,RE)}</span>`:'')+(st.lang!='en'?`<span class="fr" lang="fr">${hl(d.f,RF)}</span>`:'')+(d.h?' <span class="no">High B2</span>':'')+` <span class="no">#${d.n}</span>`;
-const nm=d=>st.lang=='fr'?d.t:d.s,key=d=>d.s+(d.s=='Turntaking'&&d.k=='Q'?' (quality)':'');
-const seg=(id,o,cur,f)=>{$(id).innerHTML=o.map(([v,t])=>`<button data-v="${v}" aria-pressed="${v==cur}">${t}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('button');if(b){f(b.dataset.v);save();draw();$(id).querySelector(`[data-v="${b.dataset.v}"]`)?.focus()}}};
-const scales=k=>{const m=new Map;for(const d of D)if(!k||d.k==k){const s=key(d);m.has(s)||m.set(s,[]);m.get(s).push(d)}return m};
-const pick=(a,l)=>{const i=LV.indexOf(l),r=a.filter(d=>!d.x),now=r.filter(d=>d.l==l);
- const lo=LV.slice(0,i).reverse().find(x=>r.some(d=>d.l==x)),hi=LV.slice(i+1).find(x=>r.some(d=>d.l==x));
- return{now,lo,hi,low:r.filter(d=>d.l==lo),next:r.filter(d=>d.l==hi)}};
-function level(){
- const b=base(st.lv),plus=st.lv!=b;
- $('lvname').textContent=st.lv;$('lvband').textContent=LINE[b][0];$('lvline').textContent=(plus?`The stronger half of ${b}. `:'')+LINE[b][1];
- $('skills').innerHTML=['L','R','S','W'].map(k=>{const[c,cs,n,ns]=SUM[b][k],p=plus?D.filter(d=>d.s==OVER[k]&&d.l==st.lv):[];
-  return`<article class="sk" style="--c:var(--${k})"><h2><svg viewBox="0 0 28 28" aria-hidden="true">${ICON[k]}</svg>${SK[k]}</h2><div class="can"><h3>Can</h3><p>${c}</p><span class="src">#${cs.replace(/, /g,' #')}</span>${plus&&D.length?`<h3 style="margin-top:12px">Added at ${st.lv}</h3><p>${p.length?p.map(d=>esc(st.lang=='fr'?d.f:d.e)).join(' '):'No overall descriptor for this step. See the full list below.'}</p>`:''}</div><div class="not"><h3>Not yet</h3><p>${n||'Nothing. C2 is the top of the scale.'}</p>${ns?`<span class="src dim">#${ns.replace(/, /g,' #')}</span>`:''}</div></article>`}).join('');
- $('fullh').textContent=`Everything the CEFR lists at ${st.lv}: ${SK[st.sk].toLowerCase()}`;
- if(!D.length)return;
- $('full').style.setProperty('--c',`var(--${st.sk})`);$('full').className=st.lang;
- $('full').innerHTML=[...scales(st.sk).values()].map(a=>{const p=pick(a,st.lv),ul=x=>`<ul>${x.map(d=>`<li>${txt(d)}</li>`).join('')}</ul>`;
-  return`<div class="sc"><h3>${esc(nm(a[0]))}</h3><div><h4>${p.now.length?'Can, at '+st.lv:p.lo?`Nothing new at ${st.lv}. Still ${p.lo}:`:`Not described at ${st.lv}`}</h4>${p.now.length?ul(p.now):p.lo?ul(p.low):'<p class="dim">Do not expect this activity yet.</p>'}</div><div class="nx"><h4>${p.hi?'Not yet: comes at '+p.hi:'Nothing higher is described'}</h4>${p.hi?ul(p.next):''}</div></div>`}).join('')}
-function ladder(){const m=scales();if(!m.size)return;if(!m.has(st.scale))st.scale=[...m.keys()][0];
- $('scale').innerHTML=Object.keys(SK).map(k=>`<optgroup label="${SK[k]}">${[...scales(k)].map(([s,a])=>`<option value="${esc(s)}"${s==st.scale?' selected':''}>${esc(nm(a[0]))}</option>`).join('')}</optgroup>`).join('');
- const a=m.get(st.scale);$('ladder').className=st.lang;
- $('ladder').innerHTML=[...LV].reverse().map(l=>{const r=a.filter(d=>d.l==l);return`<div class="tier${l==st.lv?' on':''}"><b>${l}</b><div>${r.length?r.map(d=>`<p${d.x?' class="dim"':''}>${d.x?esc(st.lang=='fr'?d.f:d.e):txt(d)}</p>`).join(''):'<p class="dim">No separate descriptor for this step</p>'}</div></div>`}).join('')}
-const find=makeSearch(SYNONYMS);let exact=false;
-function search(){const q=st.find.trim();if(q.length<2){$('hits').innerHTML='<p class="dim">Type at least two letters. Results run from the lowest level to the highest.</p>';return}
- const langs=st.lang=='both'?['en','fr']:[st.lang],F=find(D.filter(d=>!d.x),q,{langs,exact}),r=F.hits.sort((a,b)=>LV.indexOf(a.l)-LV.indexOf(b.l));$('hits').className=st.lang;
- const note=exact?'Exact words only. <button class="act" data-exact="">Include similar words</button>':F.also.length?`Also searching for: <b>${F.also.map(esc).join('</b>, <b>')}</b>. <button class="act" data-exact="1">Only “${esc(q)}”</button>`:'';
- $('hits').innerHTML=`<p style="margin-bottom:12px" role="status">${r.length} descriptor${r.length==1?'':'s'}${r.length>80?', first 80 shown':''}${F.loose?', with these words in any order':''}${r.length?'':'. Try a shorter or more general word.'}</p>${note?`<p style="margin-bottom:12px">${note}</p>`:''}`+r.slice(0,80).map(d=>`<div class="tier"><b>${d.l}</b><div><p>${txt(d)}</p><p class="dim">${SK[d.k]} · ${esc(nm(d))}</p></div></div>`).join('')}
-let Q=null,given=null;
-const deal=()=>{const p=D.filter(d=>!d.x&&(st.qs=='all'?'LRSW'.includes(d.k):d.k==st.qs));Q=p[Math.floor(Math.random()*p.length)];given=null};
-function quiz(){if(!D.length)return;if(!Q)deal();$('qskill').innerHTML=[['all','All four skills'],...Object.entries(SK)].map(([v,t])=>`<option value="${v}"${v==st.qs?' selected':''}>${t}</option>`).join('');
- const t=base(Q.l),same=D.filter(d=>d.e==Q.e).map(d=>base(d.l));$('quiz').className=st.lang;
- $('quiz').innerHTML=`<p class="dim">${SK[Q.k]} · ${esc(nm(Q))}</p><p class="q">${st.lang!='fr'?esc(Q.e):''}${st.lang!='en'?`<span class="fr" lang="fr">${esc(Q.f)}</span>`:''}</p><div class="ans">${MAIN.map(l=>`<button data-a="${l}"${given?' disabled':''} class="${given&&same.includes(l)?'ok':given==l?'bad':''}">${l}</button>`).join('')}</div>
- <div role="status" style="margin-top:18px">${given?`<p style="font-size:19px"><b>${same.includes(given)?'Correct.':'Not quite.'}</b> This is ${Q.l} (#${Q.n}).</p><p style="margin:12px 0;display:flex;gap:8px;flex-wrap:wrap"><button class="act" id="nextq">Next question</button><button class="act" id="seeq">Compare with other levels</button></p>`:''}<p class="dim">${st.all?`${st.ok} of ${st.all} correct`:'Your score starts with the first answer.'}</p></div>`}
-// ---- language lists, student planner, Oxford Discover 5
-const li=(t,a)=>`<section><h3>${t}</h3><ul>${a.map(x=>Array.isArray(x)?`<li>${x[0]}${x[1]?`<span>${x[1]}</span>`:''}</li>`:`<li>${x}</li>`).join('')}</ul></section>`;
-const FOUR=['L','R','S','W'],ix=l=>LV.indexOf(l);
-const book=l=>({'Pre-A1':'before OD1',A1:'OD1–2',A2:'OD3',B1:'OD4–5',B2:'OD6'})[base(l)]||'beyond OD6';
-const and=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1);
-const by=t=>and(FOUR.filter(k=>t(ix(st.cur.lv[k]))).map(k=>SK[k].toLowerCase()));
-function verdict(){const A2=ix('A2'),B1=ix('B1'),B2=ix('B2'),far=by(i=>i<A2),sup=by(i=>i>=A2&&i<B1),fit=by(i=>i>=B1&&i<B2),ahead=by(i=>i>=B2),o=[];
- let t=far?'OD5 is too hard in places':sup&&!fit&&!ahead?'Not ready for OD5 without support':sup?'OD5 fits, with support':fit?'OD5 is the right book':'Ready for OD6';
- if(fit)o.push(`OD5 level in ${fit}.`);if(sup)o.push(`One level below OD5 in ${sup}: use the easier project goals and OD3–4 review.`);if(far)o.push(`Two or more levels below in ${far}: OD5 texts and tasks will need replacing, not just simplifying.`);if(ahead)o.push(`Ahead of OD5 in ${ahead}: use the harder project goals.`);
- return[t,o.join(' ')]}
-function steps(v){const on=v=='student',c=st.cur;for(const b of $('steps').children){const a=on?FOUR.filter(k=>c.lv[k]==b.dataset.l):[];b.querySelector('em').innerHTML=a.map(k=>`<b title="${SK[k]}">${k}</b>`).join('');if(on)b.setAttribute('aria-pressed',a.length>0);b.setAttribute('aria-label',b.dataset.l+(a.length?': '+a.map(k=>SK[k]).join(', '):''))}
- if(on){const i=FOUR.map(k=>ix(c.lv[k])),a=LV[Math.min(...i)],z=LV[Math.max(...i)],q=verdict();$('lvname').textContent=a==z?a:a+' to '+z;$('lvname').style.fontSize=a==z?'':'clamp(38px,5vw,62px)';$('lvband').textContent=c.name||'New student';$('lvline').textContent=q[0]+'.'}
- else $('lvname').style.fontSize=''}
-let db=null,list=[],msg='',busy=Promise.resolve(),arm=0;
-const put=()=>{save();const c=st.cur;if(!db||!c.id)return;const body={name:c.name,lv:{...c.lv},ok:{...c.ok},updated:Date.now()},id=c.id;busy=busy.then(()=>db.doc('students/'+id).set(body)).then(()=>{msg='Saved';$('smsg').textContent=msg},()=>{msg='Not saved. Check your connection and change something to try again.';$('smsg').textContent=msg})};
-const weakest=()=>FOUR.reduce((a,k)=>ix(st.cur.lv[k])<ix(st.cur.lv[a])?k:a,'S');
-function student(){const c=st.cur;
- $('roster').innerHTML=(list.length?list:[]).map(x=>`<button data-id="${esc(x.id)}" aria-pressed="${x.id==c.id}">${esc(x.name)}</button>`).join('')+`<button data-id="" aria-pressed="${!!c.ex}">Example</button>`;
- if(document.activeElement!=$('sname'))$('sname').value=c.ex?'':c.name;$('ssave').hidden=!!c.id;$('sdel').hidden=!c.id;$('sdel').textContent=arm?'Tap again to delete':'Delete';
- $('smsg').textContent=msg||(c.id?'Changes save as you make them.':c.ex?'This is a made-up student. Change the levels, type a nickname and save to keep your own.':'Not saved yet.');
- $('place').innerHTML=FOUR.map(k=>{const l=c.lv[k],s=SUM[base(l)][k];return`<div class="pl" style="--c:var(--${k})"><div><h3>${SK[k]}</h3><p>${l}, ${book(l)}</p></div><div><div class="strip" role="group" aria-label="${SK[k]} level">${LV.map((x,i)=>`<button data-k="${k}" data-l="${x}" class="${i<=ix(l)?'in':''}" aria-pressed="${x==l}">${x=='Pre-A1'?'Pre-<br>A1':x}</button>`).join('')}</div><div class="two"><p><b>Can${l!=base(l)?' (plus the stronger half of '+base(l)+')':''}</b>${s[0]}</p><p><b>Not yet</b>${s[2]||'Nothing. C2 is the top of the scale.'}</p></div></div></div>`}).join('');
- const q=verdict();$('say').innerHTML=`<b>${q[0]}</b>${q[1]}`;
- const w=weakest(),k=st.pk||w;seg('psk',FOUR.map(x=>[x,SK[x]+(x==w?' (start here)':'')]),k,x=>st.pk=x);
- $('nexthow').textContent=`${SK[w]} is the lowest skill, or joint lowest. Tick a goal when you have seen the student do it more than once. When most are ticked, move the level up.`;
- if(D.length){const g=[...scales(k).values()].map(a=>[a,pick(a,c.lv[k])]).filter(x=>x[1].hi&&ix(x[1].hi)<=ix(c.lv[k])+2),all=g.flatMap(x=>x[1].next),n=all.filter(d=>c.ok[d.n]).length;
-  $('next').style.setProperty('--c',`var(--${k})`);$('next').className=st.lang;
-  $('next').innerHTML=all.length?`<p style="margin-bottom:12px"><b>${SK[k]}, the next goals above ${c.lv[k]}:</b> ${n} of ${all.length} ticked</p><div class="grp">${g.map(([a,p])=>`<section><h3>${esc(nm(a[0]))} <span class="no">${p.hi}</span></h3>${p.next.map(d=>`<label class="tick"><input type="checkbox" id="t${d.n}" data-n="${d.n}"${c.ok[d.n]?' checked':''}><span>${txt(d)}</span></label>`).join('')}</section>`).join('')}</div>`:'<p>Nothing higher is described for this skill.</p>'}
- const lo=LV[Math.min(ix(c.lv.S),ix(c.lv.W))],b=base(lo),nx=MAIN[MAIN.indexOf(b)+1],I=COURSE.inv;
- $('langhow').textContent=`Based on the lower of speaking and writing (${lo}). English only. The tag shows the Oxford Discover unit that teaches it.`;
- $('slang').innerHTML=(I[b]?li(`Check first: ${b} grammar`,I[b].g):'')+(I[nx]?li(`Teach now: ${nx} grammar`,I[nx].g)+`<div>${li(`Teach now: ${nx} functions`,I[nx].f)}<br>${li('Linking words',I[nx].m)}<br>${li('Vocabulary',I[nx].v)}</div>`:'<p>The Core Inventory stops at C1.</p>')}
-function od5(){const all=COURSE.od5.flatMap(b=>b.u),cls=l=>l=='B1'?'b1':l=='A2–B1'?'mix':l=='Not listed'?'no1':'',n=f=>all.filter(u=>cls(u[5])==f).length;
- $('uni').innerHTML=all.map(u=>`<div class="${cls(u[5])}" title="Unit ${u[0]}: ${u[4]}">${u[0]}</div>`).join('');
- $('ukey').innerHTML=`<span><b>${n('b1')}</b> units on B1 grammar (blue)</span><span><b>${n('')}</b> on A1 to A2 grammar (pale)</span><span><b>${n('mix')}</b> mixed reviews (yellow)</span><span><b>${n('no1')}</b> not in the inventory (dashed)</span>`;
- $('gaps').innerHTML=(g=>li('Covered in OD4 or OD6',g.filter(x=>x[1]))+li('No matching unit heading in OD4 to OD6',g.filter(x=>!x[1])))(COURSE.inv.B1.g.filter(x=>!(x[1]||'').includes('OD5')));
- const f=n=>D.find(d=>d.n==n);$('bqs').className=st.lang;
- $('bqs').innerHTML=COURSE.od5.map((b,i)=>`<article class="bq"><h3>${i+1}. ${b.q}</h3><div class="un">${b.u.map(u=>`<div><h4>Unit ${u[0]}: ${u[1]}</h4><dl><dt>Grammar</dt><dd><b>${u[4]}</b> (${u[5]})</dd><dt>Speaking</dt><dd>${u[6]}</dd><dt>Reading</dt><dd>${u[2]}; ${u[3].toLowerCase()}</dd></dl></div>`).join('')}</div><h4 style="margin:0 0 8px;font-size:17px">Writing project: ${b.p.toLowerCase()}${b.loose?' <span class="no">(nearest CEFR match)</span>':''}</h4>${D.length?`<div class="tri">${b.d.map((n,j)=>{const d=f(n);return`<div class="${j==1?'on':''}"><h4>${['Easier','On level','Harder'][j]}, ${d.l}</h4>${txt(d)}</div>`}).join('')}</div>`:''}</article>`).join('');
- $('o4').innerHTML=COURSE.od4.map(x=>`<li>${x}</li>`).join('');$('o6').innerHTML=COURSE.od6.map(x=>`<li>${x}</li>`).join('')}
-function lang(){const b=base(st.lv),I=COURSE.inv[b];$('ltitle').textContent=`Language to teach at ${b}`;$('lsub').textContent=I?'From the British Council – EAQUALS Core Inventory. English only. Tags show the matching Oxford Discover unit.':`The Core Inventory covers A1 to C1, so it has no list for ${b}.`;
- $('llang').innerHTML=I?li('Grammar',I.g)+li('Functions',I.f)+`<div>${li('Linking words',I.m)}<br>${li('Vocabulary',I.v)}<br>${li('Topics',I.t)}</div>`:''}
-const fresh=()=>({id:'',name:'',lv:{L:'B1',R:'B1',S:'B1',W:'B1'},ok:{}});
-function wire(){
- $('roster').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=list.find(y=>y.id==b.dataset.id);st.cur=x?{id:x.id,name:x.name,lv:{...x.lv},ok:{...x.ok}}:JSON.parse(JSON.stringify(EX));st.pk='';msg='';arm=0;save();draw()};
- $('place').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{k,l}=b.dataset;st.cur={...st.cur,lv:{...st.cur.lv,[k]:l}};msg='';put();draw();$('place').querySelector(`[data-k=${k}][data-l="${l}"]`).focus()};
- $('next').onchange=e=>{const n=e.target.dataset.n,ok={...st.cur.ok};if(e.target.checked)ok[n]=1;else delete ok[n];st.cur={...st.cur,ok};msg='';put();student();$('t'+n)?.focus()};
- $('sname').oninput=e=>{const c=st.cur;if(c.ex){st.cur={...c,ex:0}}st.cur.name=e.target.value;save();steps('student')};
- $('sname').onchange=()=>{if(st.cur.id&&st.cur.name.trim())put()};
- $('snew').onclick=()=>{st.cur=fresh();st.pk='';msg='Set the four levels, then save.';arm=0;save();draw();$('sname').focus()};
- $('ssave').onclick=()=>{const c=st.cur,n=(c.name||'').trim();if(c.ex||!n){msg='Type a nickname first.';student();$('sname').focus();return}if(!db){msg='Saving is not available in this view.';student();return}
-  st.cur={...c,name:n,id:'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)};msg='Saving…';put();draw()};
- $('sdel').onclick=()=>{if(!arm){arm=1;student();setTimeout(()=>{arm=0;$('sdel').textContent='Delete'},4000);return}const id=st.cur.id;arm=0;busy=busy.then(()=>db.doc('students/'+id).delete()).then(()=>{st.cur=JSON.parse(JSON.stringify(EX));msg='Deleted';save();draw()},()=>{msg='Could not delete. Try again.';student()})};
- window.claude?.use?.('db').then(x=>{if(!x)return;db=x;db.collection('students').onSnapshot(s=>{list=s.docs.map(d=>({id:d.id,name:'',ok:{},...d.data()})).filter(x=>x.lv&&FOUR.every(k=>LV.includes(x.lv[k]))).sort((a,b)=>String(a.name).localeCompare(b.name));if(!$('v-student').hidden)student()},()=>{msg='Saved students could not be loaded. Reload to try again.';if(!$('v-student').hidden)student()})}).catch(()=>{})}
-const VIEWS=['student','od5','level','ladder','search','quiz','notes'];
-function draw(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v='student';
- for(const x of VIEWS)$('v-'+x).hidden=x!=v;for(const a of $('tabs').children)a.hash=='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
- seg('lang',[['en','English'],['fr','Français'],['both','Both']],st.lang,x=>st.lang=x);
- seg('skf',Object.entries(SK),st.sk,x=>st.sk=x);
- for(const b of $('steps').children)b.setAttribute('aria-pressed',b.dataset.l==st.lv);
- level();lang();steps(v);if(v=='student')student();if(v=='od5')od5();if(v=='ladder')ladder();if(v=='search')search();if(v=='quiz')quiz()}
-$('steps').innerHTML=LV.map((l,i)=>`<button data-l="${l}" aria-label="${l}" style="height:${28+i*8}%">${l=='Pre-A1'?'Pre-<br>A1':l}<em></em><i>${COURSE.books.filter(b=>b[1]==l).map(b=>b[0]).join('<br>')}</i></button>`).join('');
-$('steps').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.lv=b.dataset.l;save();if(!['#level','#ladder'].includes(location.hash))location.hash='level';draw()};
-$('scale').onchange=e=>{st.scale=e.target.value;save();ladder()};
-$('find').oninput=e=>{st.find=e.target.value;exact=false;search()};
-$('hits').onclick=e=>{const b=e.target.closest('[data-exact]');if(b){exact=!!b.dataset.exact;search();($('hits').querySelector('[data-exact]')||$('find')).focus()}};
-$('qskill').onchange=e=>{st.qs=e.target.value;save();deal();quiz()};
-$('quiz').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a){given=b.dataset.a;st.all++;if(D.some(d=>d.e==Q.e&&base(d.l)==given))st.ok++;quiz();$('nextq').focus()}else if(b.id=='nextq'){deal();quiz();$('quiz').querySelector('[data-a]').focus()}else{st.scale=key(Q);st.lv=Q.l;save();location.hash='ladder'}};
-$('copy').onclick=async()=>{const T=d=>'  - '+(st.lang=='en'?d.e:st.lang=='fr'?d.f:d.e+' / '+d.f);
- const t=`CEFR ${st.lv}: ${SK[st.sk]}\n\n`+[...scales(st.sk).values()].map(a=>{const p=pick(a,st.lv);return nm(a[0])+'\n'+(p.now.length?` Can, at ${st.lv}:\n`+p.now.map(T).join('\n'):p.lo?` Nothing new at ${st.lv}. Still ${p.lo}:\n`+p.low.map(T).join('\n'):` Not described at ${st.lv}`)+(p.hi?`\n Not yet (${p.hi}):\n`+p.next.map(T).join('\n'):'')}).join('\n\n')+'\n\nSource: CEFR Companion volume, © Council of Europe, 2020';
- try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied'}catch(e){$('copy').textContent='Copy was blocked'}setTimeout(()=>$('copy').textContent='Copy this checklist',2000)};
-addEventListener('hashchange',draw);
-wire();
-const h=window.claude?.hot,boot=d=>{if(d?.st)Object.assign(st,d.st);$('find').value=st.find;draw()};
-h?.snapshot?.(()=>({st}));h?.ready?h.ready(boot):boot(h?.data);
-fetch('descriptors.json').then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{D=j;draw()}).catch(()=>{$('full').textContent='The full descriptors did not load. Reload the page to try again.'});
-}
-</script></body></html>
+<!DOCTYPE HTML><html lang="en" data-descriptors="en">
+  <head>
+    <!-- Made from XML with XSLT 3.0. Study it, change it: https://github.com/sindoc/tools4langteachers -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CEFR levels by skill</title>
+    <meta name="description" content="A planner for English teachers. Set a student’s CEFR level in listening, reading, speaking and writing on a blue staircase, see what to teach next, tick off can-do statements and save the profile. Includes an Oxford Discover 5 unit map with easier and harder goals, grammar and vocabulary by level, all CEFR 2020 descriptors in English and French, search and a quiz. Also known as a student progress tracker or can-do checklist.">
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&amp;display=swap">
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" hidden="hidden">
+      <symbol id="icon-listening" viewBox="0 0 28 28">
+        <path d="M4 17v-3a10 10 0 0 1 20 0v3"/>
+        <rect x="3" y="16" width="5" height="8" rx="2"/>
+        <rect x="20" y="16" width="5" height="8" rx="2"/>
+      </symbol>
+      <symbol id="icon-reading" viewBox="0 0 28 28">
+        <path d="M14 7c-3-2-7-2-11-1v16c4-1 8-1 11 1 3-2 7-2 11-1V6c-4-1-8-1-11 1zM14 7v16"/>
+      </symbol>
+      <symbol id="icon-speaking" viewBox="0 0 28 28">
+        <path d="M4 5h20v13H13l-6 5v-5H4zM9 10h10M9 14h6"/>
+      </symbol>
+      <symbol id="icon-writing" viewBox="0 0 28 28">
+        <path d="M5 23l1-6L19 4l5 5L11 22zM16 7l5 5"/>
+      </symbol>
+    </svg>
+
+    <header class="band masthead">
+      <nav class="tabs" id="tabs">
+        <a href="#student">A student</a>
+        <a href="#od5">Oxford Discover 5</a>
+        <a href="#level">By level</a>
+        <a href="#ladder">One scale, all levels</a>
+        <a href="#search">Search</a>
+        <a href="#quiz">Quiz me</a>
+        <a href="#notes">Notes</a>
+      </nav>
+      <div class="hero">
+        <div class="chosen-level">
+          <h1>CEFR levels by skill</h1>
+          <b id="level-name"></b>
+          <small id="level-band"></small>
+          <p id="level-gist"></p>
+        </div>
+        <div class="staircase" id="staircase" role="group" aria-label="Choose a level">
+          <button data-level="Pre-A1" aria-label="Pre-A1" style="--step: 0">Pre-<br>A1<span class="badges"></span><span class="books"></span></button>
+          <button data-level="A1" aria-label="A1" style="--step: 1">A1<span class="badges"></span><span class="books">OD1<br>OD2</span></button>
+          <button data-level="A2" aria-label="A2" style="--step: 2">A2<span class="badges"></span><span class="books">OD3</span></button>
+          <button data-level="A2+" aria-label="A2+" style="--step: 3">A2+<span class="badges"></span><span class="books"></span></button>
+          <button data-level="B1" aria-label="B1" style="--step: 4">B1<span class="badges"></span><span class="books">OD4<br>OD5</span></button>
+          <button data-level="B1+" aria-label="B1+" style="--step: 5">B1+<span class="badges"></span><span class="books"></span></button>
+          <button data-level="B2" aria-label="B2" style="--step: 6">B2<span class="badges"></span><span class="books">OD6</span></button>
+          <button data-level="B2+" aria-label="B2+" style="--step: 7">B2+<span class="badges"></span><span class="books"></span></button>
+          <button data-level="C1" aria-label="C1" style="--step: 8">C1<span class="badges"></span><span class="books"></span></button>
+          <button data-level="C2" aria-label="C2" style="--step: 9">C2<span class="badges"></span><span class="books"></span></button>
+        </div>
+      </div>
+    </header>
+    <div class="band language-bar">
+      <span>Descriptors in</span>
+      <div class="choices" id="language">
+        <button data-value="en">English</button>
+        <button data-value="fr" lang="fr">Français</button>
+        <button data-value="both">Both</button>
+      </div>
+    </div>
+
+    <main>
+
+      <section id="page-student" class="band" hidden>
+        <h2>Where is this student, and what comes next?</h2>
+        <div class="record">
+          <div class="choices" id="roster"></div>
+        </div>
+        <div class="record">
+          <label>Nickname or initials<input id="student-name" maxlength="40" autocomplete="off"></label>
+          <button class="button" id="student-save">Save student</button>
+          <button class="button" id="student-new">Start a new one</button>
+          <button class="button" id="student-delete" hidden>Delete</button>
+        </div>
+        <p class="aside message" id="student-message" role="status"></p>
+        <p>Tap the highest level where the “Can” line is true on most days, not on the best day.</p>
+        <div id="placement">
+          <div class="placement listening" data-skill="L">
+            <div>
+              <h3>Listening</h3>
+              <p class="placed"></p>
+            </div>
+            <div>
+              <div class="strip" role="group" aria-label="Listening level">
+                <button data-level="Pre-A1">Pre-<br>A1</button>
+                <button data-level="A1">A1</button>
+                <button data-level="A2">A2</button>
+                <button data-level="A2+">A2+</button>
+                <button data-level="B1">B1</button>
+                <button data-level="B1+">B1+</button>
+                <button data-level="B2">B2</button>
+                <button data-level="B2+">B2+</button>
+                <button data-level="C1">C1</button>
+                <button data-level="C2">C2</button>
+              </div>
+              <div class="can-and-not-yet"></div>
+            </div>
+          </div>
+          <div class="placement reading" data-skill="R">
+            <div>
+              <h3>Reading</h3>
+              <p class="placed"></p>
+            </div>
+            <div>
+              <div class="strip" role="group" aria-label="Reading level">
+                <button data-level="Pre-A1">Pre-<br>A1</button>
+                <button data-level="A1">A1</button>
+                <button data-level="A2">A2</button>
+                <button data-level="A2+">A2+</button>
+                <button data-level="B1">B1</button>
+                <button data-level="B1+">B1+</button>
+                <button data-level="B2">B2</button>
+                <button data-level="B2+">B2+</button>
+                <button data-level="C1">C1</button>
+                <button data-level="C2">C2</button>
+              </div>
+              <div class="can-and-not-yet"></div>
+            </div>
+          </div>
+          <div class="placement speaking" data-skill="S">
+            <div>
+              <h3>Speaking</h3>
+              <p class="placed"></p>
+            </div>
+            <div>
+              <div class="strip" role="group" aria-label="Speaking level">
+                <button data-level="Pre-A1">Pre-<br>A1</button>
+                <button data-level="A1">A1</button>
+                <button data-level="A2">A2</button>
+                <button data-level="A2+">A2+</button>
+                <button data-level="B1">B1</button>
+                <button data-level="B1+">B1+</button>
+                <button data-level="B2">B2</button>
+                <button data-level="B2+">B2+</button>
+                <button data-level="C1">C1</button>
+                <button data-level="C2">C2</button>
+              </div>
+              <div class="can-and-not-yet"></div>
+            </div>
+          </div>
+          <div class="placement writing" data-skill="W">
+            <div>
+              <h3>Writing</h3>
+              <p class="placed"></p>
+            </div>
+            <div>
+              <div class="strip" role="group" aria-label="Writing level">
+                <button data-level="Pre-A1">Pre-<br>A1</button>
+                <button data-level="A1">A1</button>
+                <button data-level="A2">A2</button>
+                <button data-level="A2+">A2+</button>
+                <button data-level="B1">B1</button>
+                <button data-level="B1+">B1+</button>
+                <button data-level="B2">B2</button>
+                <button data-level="B2+">B2+</button>
+                <button data-level="C1">C1</button>
+                <button data-level="C2">C2</button>
+              </div>
+              <div class="can-and-not-yet"></div>
+            </div>
+          </div>
+        </div>
+        <div class="verdict" id="advice"></div>
+        <section>
+          <h2>Teach next</h2>
+          <p class="aside" id="next-goals-how"></p>
+          <div class="choices" id="next-goals-skill">
+            <button data-value="L">Listening</button>
+            <button data-value="R">Reading</button>
+            <button data-value="S">Speaking</button>
+            <button data-value="W">Writing</button>
+          </div>
+          <div id="next-goals"></div>
+        </section>
+        <section>
+          <h2>Language to go with it</h2>
+          <p class="aside" id="next-language-how"></p>
+          <div class="lists" id="next-language"></div>
+        </section>
+      </section>
+
+      <section id="page-od5" class="band" hidden>
+        <h2>Oxford Discover 5 is a B1 book</h2>
+        <p>Oxford lists OD4 and OD5 as B1 and OD6 as B2. By grammar, OD5 mixes new B1 points with A2 review, so check the review units before you spend full lessons on them.</p>
+        <div class="unit-map">
+          <div class="on-level" title="Unit 1: Present perfect and present perfect continuous">1</div>
+          <div class="mixed" title="Unit 2: Review of tenses">2</div>
+          <div class="review" title="Unit 3: Modals of ability">3</div>
+          <div class="on-level" title="Unit 4: Modals of certainty">4</div>
+          <div class="review" title="Unit 5: Future with will and going to">5</div>
+          <div class="review" title="Unit 6: Present continuous for the future">6</div>
+          <div class="on-level" title="Unit 7: Reported speech with said that">7</div>
+          <div class="on-level" title="Unit 8: Reported speech with told or asked">8</div>
+          <div class="review" title="Unit 9: Questions">9</div>
+          <div class="review" title="Unit 10: Short answers">10</div>
+          <div class="on-level" title="Unit 11: Passive">11</div>
+          <div class="on-level" title="Unit 12: Past passive">12</div>
+          <div class="on-level" title="Unit 13: Adjectives and adverbs">13</div>
+          <div class="on-level" title="Unit 14: Unreal conditional">14</div>
+          <div class="unlisted" title="Unit 15: Sense verb + adjective">15</div>
+          <div class="unlisted" title="Unit 16: Infinitive as subject">16</div>
+          <div class="review" title="Unit 17: A, an, the and no article">17</div>
+          <div class="mixed" title="Unit 18: Review of tenses and future forms">18</div>
+        </div>
+        <div class="key">
+          <span><b>8</b> units on B1 grammar (blue)</span>
+          <span><b>6</b> on A1 to A2 grammar (pale)</span>
+          <span><b>2</b> mixed reviews (yellow)</span>
+          <span><b>2</b> not in the inventory (dashed)</span>
+        </div>
+        <div class="important">
+          <p><b>Check against your book.</b> The unit list comes from a scope and sequence copy with no edition date. Four of its Big Questions match the second-edition Teacher’s Guide. The grammar levels and the project goals are matched by this page, not by Oxford.</p>
+        </div>
+        <section>
+          <h2>B1 grammar that no OD5 unit heading covers</h2>
+          <p class="aside">These points are in the Core Inventory at B1. A point may still appear inside a lesson, so look before you add it.</p>
+          <div class="lists">
+            <section>
+              <h3>Covered in OD4 or OD6</h3>
+              <ul>
+                <li>Complex question tags<span>OD4 U10</span></li>
+                <li>3rd conditional<span>OD6 U15</span></li>
+                <li>Future continuous<span>OD6 U1</span></li>
+                <li>Must/have to<span>OD4 U13</span></li>
+                <li>Past perfect<span>OD6 U4</span></li>
+                <li>Present perfect or past simple<span>OD4 U18</span></li>
+              </ul>
+            </section>
+            <section>
+              <h3>No matching unit heading in OD4 to OD6</h3>
+              <ul>
+                <li>Intensifiers such as too, enough</li>
+                <li>Comparatives and superlatives</li>
+                <li>Connecting words: cause, effect, contrast</li>
+                <li>Might, may, will, probably</li>
+                <li>Should have/might have</li>
+                <li>Past continuous</li>
+                <li>Past tense responses</li>
+              </ul>
+            </section>
+          </div>
+        </section>
+        <section>
+          <h2>Unit by unit, with an easier and a harder goal</h2>
+
+          <article class="theme">
+            <h3>1. Why do we protect animals?</h3>
+            <div class="units">
+              <div>
+                <h4>Unit 1: Dreaming of Dodos</h4>
+                <dl>
+                  <dt>Grammar</dt>
+                  <dd><b>Present perfect and present perfect continuous</b> (B1)</dd>
+                  <dt>Speaking</dt>
+                  <dd>Talking about an opinion</dd>
+                  <dt>Reading</dt>
+                  <dd>Fantasy; author’s purpose</dd>
+                </dl>
+              </div>
+              <div>
+                <h4>Unit 2: Save Our Tigers!</h4>
+                <dl>
+                  <dt>Grammar</dt>
+                  <dd><b>Review of tenses</b> (A2–B1)</dd>
+                  <dt>Speaking</dt>
+                  <dd>Giving reasons</dd>
+                  <dt>Reading</dt>
+                  <dd>Article; monitor and clarify</dd>
+                </dl>
+              </div>
+            </div>
+            <h4 class="project">Writing project: persuasive e-mail</h4>
+            <div class="goals-by-aim">
+              <div class="easier">
+                <h4>Easier, A2+</h4>
+                <span class="descriptor"><span lang="en">Can exchange information by text message, by e-mail or in short letters, responding to questions from the other person (e.g. about a new product or activity).</span><span lang="fr">Peut échanger des renseignements par textos, courriels ou dans des lettres courtes, pour répondre à la demande de quelqu’un (par ex. sur un nouveau produit ou une activité).</span> <span class="number">#642</span></span>
+              </div>
+              <div class="on-level">
+                <h4>On level, B1+</h4>
+                <span class="descriptor"><span lang="en">Can compose letters expressing different opinions and giving detailed accounts of personal feelings and experiences.</span><span lang="fr">Peut rédiger des lettres pour exprimer diverses opinions, relater des expériences et exprimer des sentiments personnels de façon détaillée.</span> <span class="number">#636</span></span>
+              </div>
+              <div class="harder">
+                <h4>Harder, B2</h4>
+                <span class="descriptor"><span lang="en">Can produce an essay or report which develops an argument, giving reasons in support of or against a particular point of view and explaining the advantages and disadvantages of various options.</span><span lang="fr">Peut produire un essai ou un rapport qui développe une argumentation en apportant des justifications pour ou contre un point de vue particulier et en expliquant les avantages et les inconvénients de différentes options.</span> <span class="number">#359</span></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="theme">
+            <h3>2. What are teeth for?</h3>
+            <div class="units">
+              <div>
+                <h4>Unit 3: The Cavity; Have You Any Idea?</h4>
+                <dl>
+                  <dt>Grammar</dt>
+                  <dd><b>Modals of ability</b> (A1–A2)</dd>
+                  <dt>Speaking</dt>
+                  <dd>Talking about teeth</dd>
+                  <dt>Reading</dt>
+                  <dd>Poems; looking for sensory details</dd>
+                </dl>
+              </div>
+              <div>
+                <h4>Unit 4: Teeth: Not Just for Eating</h4>
+                <dl>
+                  <dt>Grammar</dt>
+                  <dd><b>Modals of certainty</b> (B1)</dd>
+                  <dt>Speaking</dt>
+                  <dd>Comparing things</dd>
+                  <dt>Reading</dt>
+                  <dd>Informational; using visuals</dd>
+                </dl>
+              </div>
+            </div>
+            <h4 class="project">Writing project: report</h4>
+            <div class="goals-by-aim">
+              <div class="easier">
+                <h4>Easier, A2</h4>
+                <span class="descriptor"><span lang="en">Can produce simple texts on familiar subjects of interest, linking sentences with connectors like “and”, “because” or “then”.</span><span lang="fr">Peut produire des textes simples sur des sujets d’intérêt familiers, en liant les phrases avec des connecteurs tels que « et », « parce que », « ensuite ».</span> <span class="number">#366</span></span>
+              </div>
+              <div class="on-level">
+                <h4>On level, B1</h4>
+                <span class="descriptor"><span lang="en">Can produce very brief reports in a standard conventionalised format, which pass on routine factual information and state reasons for actions.</span><span lang="fr">Peut produire des rapports très courts de forme standard conventionnelle pour transmettre des informations factuelles courantes et justifier des actions.</span> <span class="number">#364</span></span>
+              </div>
+              <div class="harder">
+                <h4>Harder, B2</h4>
+                <span class="descriptor"><span lang="en">Can synthesise information and arguments from a number of sources.</span><span lang="fr">Peut synthétiser des informations et des arguments issus de sources diverses.</span> <span class="number">#360</span></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="theme">
+            <h3>3. Why are wheels important?</h3>
+            <div class="units">
+              <div>
+                <h4>Unit 5: A Revolution in History</h4>
+                <dl>
+                  <dt>Grammar</dt>
+                  <dd><b>Future with will and going to</b> (A2)</dd>
+                  <dt>Speaking</dt>
+                  <dd>Planning a trip</dd>
+                  <dt>Reading</dt>
+                  <dd>Informational; re-reading</dd>
+                </dl>
+              </div>
+              <div>
+                <h4>Unit 6: Planet SinRota</h4>
+                <dl>
+                  <dt>Grammar</dt>
+                  <dd><b>Present continuous for the future</b> (A2)</dd>
+                  <dt>Speaking</dt>
+                  <dd>Giving advice</dd>
+                  <dt>Reading</dt>
+                  <dd>Science fiction; drawing conclusions</dd>
+                </dl>
+              </div>
+            </div>
+            <h4 class="project">Writing project: opinion essay</h4>
+            <div class="goals-by-aim">
+              <div class="easier">
+                <h4>Easier, A2</h4>
+                <span class="descriptor"><span lang="en">Can give their impressions and opinions about topics of personal interest (e.g. lifestyles and culture, stories), using basic everyday vocabulary and expressions.</span><span lang="fr">Peut donner ses impressions et son opinion sur des sujets d’intérêt personnel (par ex. les modes de vie et la culture, les histoires) en utilisant un vocabulaire et des expressions de tous les jours.</span> <span class="number">#367</span></span>
+              </div>
+              <div class="on-level">
+                <h4>On level, B1+</h4>
+                <span class="descriptor"><span lang="en">Can produce a text on a topical subject of personal interest, using simple language to list advantages and disadvantages, and give and justify their opinion.</span><span lang="fr">Peut produire un texte sur un sujet en rapport avec son centre d’intérêt, en utilisant un langage simple pour lister les avantages et les inconvénients, donner et justifier son opinion.</span> <span class="number">#362</span></span>
+              </div>
+              <div class="harder">
+                <h4>Harder, B2</h4>
+                <span class="descriptor"><span lang="en">Can produce an essay or report which develops an argument, giving reasons in support of or against a particular point of view and explaining the advantages and disadvantages of various options.</span><span lang="fr">Peut produire un essai ou un rapport qui développe une argumentation en apportant des justifications pour ou contre un point de vue particulier et en expliquant les avantages et les inconvénients de différentes options.</span> <span class="number">#359</span></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="theme">
+            <h3>4. How do animals communicate?</h3>
+            <div class="units">
+              <div>
+                <h4>Unit 7: Magdi and the Dolphin</h4>
+                <dl>
+                  <dt>Grammar</dt>
+                  <dd><b>Reported speech with said that</b> (B1)</dd>
+                  <dt>Speaking</dt>
+                  <dd>Asking for clarification</dd>
+                  <dt>Reading</dt>
+                  <dd>Narrative fiction; character</dd>
+                </dl>
+              </div>
+              <div>
+                <h4>Unit 8: Chatterboxes</h4>
+                <dl>
+                  <dt>Grammar</dt>
+                  <dd><b>Reported speech with told or asked</b> (B1)</dd>
+                  <dt>Speaking</dt>
+                  <dd>Summarising what you have learned</dd>
+                  <dt>Reading</dt>
+                  <dd>Article; asking questions</dd>
+                </dl>
+              </div>
+            </div>
+            <h4 class="project">Writing project: descriptive essay</h4>
+            <div class="goals-by-aim">
+              <div class="easier">
+                <h4>Easier, A2+</h4>
+                <span class="descriptor"><span lang="en">Can describe everyday aspects of their environment e.g. people, places, a job or study experience in linked sentences.</span><span lang="fr">Peut décrire les aspects quotidiens de son environnement, par exemple les gens, les lieux, le travail ou les études, avec des phrases reliées entre elles.</span> <span class="number">#339</span></span>
+              </div>
+              <div class="on-level">
+                <h4>On level, B1</h4>
+                <span class="descriptor"><span lang="en">Can give straightforward, detailed descriptions on a range of familiar subjects within their field of interest.</span><span lang="fr">Peut faire des descriptions détaillées non complexes sur une gamme étendue de sujets familiers dans le cadre de son domaine d’intérêt.</span> <span class="number">#335</span></span>
+              </div>
+              <div class="harder">
+                <h4>Harder, B2</h4>
+                <span class="descriptor"><span lang="en">Can give clear, detailed descriptions on a variety of subjects related to their field of interest.</span><span lang="fr">Peut faire des descriptions claires et détaillées sur une variété de sujets en rapport avec son domaine d’intérêt.</span> <span class="number">#331</span></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="theme">
+            <h3>5. What do different cultures give to the world?</h3>
+            <div class="units">
+              <div>
+                <h4>Unit 9: Journey Back in Time</h4>
+                <dl>
+                  <dt>Grammar</dt>
+                  <dd><b>Questions</b> (A1–A2)</dd>
+                  <dt>Speaking</dt>
+                  <dd>Using question words</dd>
+                  <dt>Reading</dt>
+                  <dd>Historical narrative; main idea and details</dd>
+                </dl>
+              </div>
+              <div>
+                <h4>Unit 10: Choco Choco Boom Boom!</h4>
+                <dl>
+                  <dt>Grammar</dt>
+                  <dd><b>Short answers</b> (A1–A2)</dd>
+                  <dt>Speaking</dt>
+                  <dd>Making suggestions</dd>
+                  <dt>Reading</dt>
+                  <dd>Fantasy; visualising</dd>
+                </dl>
+              </div>
+            </div>
+            <h4 class="project">Writing project: travel brochure</h4>
+            <div class="goals-by-aim">
+              <div class="easier">
+                <h4>Easier, A2+</h4>
+                <span class="descriptor"><span lang="en">Can describe everyday aspects of their environment e.g. people, places, a job or study experience in linked sentences.</span><span lang="fr">Peut décrire les aspects quotidiens de son environnement, par exemple les gens, les lieux, le travail ou les études, avec des phrases reliées entre elles.</span> <span class="number">#339</span></span>
+              </div>
+              <div class="on-level">
+                <h4>On level, B1</h4>
+                <span class="descriptor"><span lang="en">Can present a topic in a short report or poster, using photographs and short blocks of text.</span><span lang="fr">Peut présenter un sujet dans un court rapport ou une affiche en y intégrant des illustrations, des photos ainsi que des textes courts.</span> <span class="number">#365</span></span>
+              </div>
+              <div class="harder">
+                <h4>Harder, B2</h4>
+                <span class="descriptor"><span lang="en">Can give clear, detailed descriptions on a variety of subjects related to their field of interest.</span><span lang="fr">Peut faire des descriptions claires et détaillées sur une variété de sujets en rapport avec son domaine d’intérêt.</span> <span class="number">#331</span></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="theme">
+            <h3>6. Why are mountains important?</h3>
+            <div class="units">
+              <div>
+                <h4>Unit 11: What’s So Good about Mountains?</h4>
+                <dl>
+                  <dt>Grammar</dt>
+                  <dd><b>Passive</b> (B1)</dd>
+                  <dt>Speaking</dt>
+                  <dd>Interviewing</dd>
+                  <dt>Reading</dt>
+                  <dd>Informational; cause and effect</dd>
+                </dl>
+              </div>
+              <div>
+                <h4>Unit 12: The Lost Explorer</h4>
+                <dl>
+                  <dt>Grammar</dt>
+                  <dd><b>Past passive</b> (B1)</dd>
+                  <dt>Speaking</dt>
+                  <dd>Asking for advice</dd>
+                  <dt>Reading</dt>
+                  <dd>Story; the five ws</dd>
+                </dl>
+              </div>
+            </div>
+            <h4 class="project">Writing project: story</h4>
+            <div class="goals-by-aim">
+              <div class="easier">
+                <h4>Easier, A2+</h4>
+                <span class="descriptor"><span lang="en">Can tell a simple story (e.g. about events on a holiday or about life in the distant future).</span><span lang="fr">Peut raconter une histoire simple (par ex. sur des événements lors de vacances ou sur la vie dans un avenir lointain).</span> <span class="number">#341</span></span>
+              </div>
+              <div class="on-level">
+                <h4>On level, B1</h4>
+                <span class="descriptor"><span lang="en">Can narrate a story.</span><span lang="fr">Peut raconter une histoire.</span> <span class="number">#338</span></span>
+              </div>
+              <div class="harder">
+                <h4>Harder, B2+</h4>
+                <span class="descriptor"><span lang="en">Can give clear, detailed descriptions of real or imaginary events and experiences marking the relationship between ideas in clear connected text, and following established conventions of the genre concerned.</span><span lang="fr">Peut faire des descriptions élaborées d’événements et d’expériences réels ou imaginaires en indiquant la relation entre les idées d’un texte bien structuré et en respectant les règles du genre en question.</span> <span class="number">#330</span></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="theme">
+            <h3>7. Why do we use money?</h3>
+            <div class="units">
+              <div>
+                <h4>Unit 13: The Sound of Money and the Smell of Soup</h4>
+                <dl>
+                  <dt>Grammar</dt>
+                  <dd><b>Adjectives and adverbs</b> (B1)</dd>
+                  <dt>Speaking</dt>
+                  <dd>Talking about future plans</dd>
+                  <dt>Reading</dt>
+                  <dd>Folktale; summarising</dd>
+                </dl>
+              </div>
+              <div>
+                <h4>Unit 14: The History of Money</h4>
+                <dl>
+                  <dt>Grammar</dt>
+                  <dd><b>Unreal conditional</b> (B1)</dd>
+                  <dt>Speaking</dt>
+                  <dd>Talking about money</dd>
+                  <dt>Reading</dt>
+                  <dd>Website article; compare and contrast</dd>
+                </dl>
+              </div>
+            </div>
+            <h4 class="project">Writing project: summary</h4>
+            <div class="goals-by-aim">
+              <div class="easier">
+                <h4>Easier, A2+</h4>
+                <span class="descriptor"><span lang="en">Can pick out and reproduce key words and phrases or short sentences from a short text within the learner’s limited competence and experience.</span><span lang="fr">Peut prélever et reproduire des mots et des expressions-clés ou de courts énoncés dans un texte court qui reste dans les limites de sa compétence et de son expérience.</span> <span class="number">#847</span></span>
+              </div>
+              <div class="on-level">
+                <h4>On level, B1</h4>
+                <span class="descriptor"><span lang="en">Can summarise in writing (in Language B) the main points made in straightforward, informational texts (in Language A) on subjects that are of personal or current interest, <mark>provided oral texts are clearly articulated</mark>.</span><span lang="fr">Peut résumer par écrit (en langue B), les points principaux de textes informatifs explicites (en langue A), sur des thèmes d’ordre personnel et général, <mark>à condition qu’ils soient clairement énoncés</mark>.</span> <span class="number">#844</span></span>
+              </div>
+              <div class="harder">
+                <h4>Harder, B2</h4>
+                <span class="descriptor"><span lang="en">Can summarise in writing (in Language B) the main content of complex texts (in Language A) on subjects related to their fields of interest and specialisation.</span><span lang="fr">Peut résumer par écrit, (en langue B), l’essentiel du contenu de textes complexes (en langue A), sur des sujets liés à ses domaines d’intérêt et de spécialisation.</span> <span class="number">#842</span></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="theme">
+            <h3>8. How do we express ourselves?</h3>
+            <div class="units">
+              <div>
+                <h4>Unit 15: One Man’s Self-Expression</h4>
+                <dl>
+                  <dt>Grammar</dt>
+                  <dd><b>Sense verb + adjective</b> (Not listed)</dd>
+                  <dt>Speaking</dt>
+                  <dd>Explaining your opinions</dd>
+                  <dt>Reading</dt>
+                  <dd>Informational; taking notes</dd>
+                </dl>
+              </div>
+              <div>
+                <h4>Unit 16: The Tempest</h4>
+                <dl>
+                  <dt>Grammar</dt>
+                  <dd><b>Infinitive as subject</b> (Not listed)</dd>
+                  <dt>Speaking</dt>
+                  <dd>Expressing thanks</dd>
+                  <dt>Reading</dt>
+                  <dd>Scene from a play; making connections</dd>
+                </dl>
+              </div>
+            </div>
+            <h4 class="project">Writing project: scene from a play <span class="number">(nearest CEFR match)</span></h4>
+            <div class="goals-by-aim">
+              <div class="easier">
+                <h4>Easier, A2</h4>
+                <span class="descriptor"><span lang="en">Can compose an introduction to a story or continue a story, <mark>provided they can consult a dictionary and references </mark>(e.g. tables of verb tenses in a course book).</span><span lang="fr">Peut imaginer le début d’une histoire ou en continuer une, <mark>à condition de pouvoir consulter un dictionnaire et des ouvrages de référence </mark>(par ex. les tables de conjugaisons dans un manuel scolaire).</span> <span class="number">#345</span></span>
+              </div>
+              <div class="on-level">
+                <h4>On level, B1</h4>
+                <span class="descriptor"><span lang="en">Can narrate a story.</span><span lang="fr">Peut raconter une histoire.</span> <span class="number">#338</span></span>
+              </div>
+              <div class="harder">
+                <h4>Harder, B2+</h4>
+                <span class="descriptor"><span lang="en">Can give clear, detailed descriptions of real or imaginary events and experiences marking the relationship between ideas in clear connected text, and following established conventions of the genre concerned.</span><span lang="fr">Peut faire des descriptions élaborées d’événements et d’expériences réels ou imaginaires en indiquant la relation entre les idées d’un texte bien structuré et en respectant les règles du genre en question.</span> <span class="number">#330</span></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="theme">
+            <h3>9. Why do we make buildings?</h3>
+            <div class="units">
+              <div>
+                <h4>Unit 17: The World’s Most Extraordinary Buildings</h4>
+                <dl>
+                  <dt>Grammar</dt>
+                  <dd><b>A, an, the and no article</b> (A2)</dd>
+                  <dt>Speaking</dt>
+                  <dd>Giving reasons</dd>
+                  <dt>Reading</dt>
+                  <dd>Magazine article; sequence of events</dd>
+                </dl>
+              </div>
+              <div>
+                <h4>Unit 18: The Mystery of Peril Castle</h4>
+                <dl>
+                  <dt>Grammar</dt>
+                  <dd><b>Review of tenses and future forms</b> (A2–B1)</dd>
+                  <dt>Speaking</dt>
+                  <dd>Accepting or refusing invitations</dd>
+                  <dt>Reading</dt>
+                  <dd>Mystery story; making predictions</dd>
+                </dl>
+              </div>
+            </div>
+            <h4 class="project">Writing project: magazine article <span class="number">(nearest CEFR match)</span></h4>
+            <div class="goals-by-aim">
+              <div class="easier">
+                <h4>Easier, A2</h4>
+                <span class="descriptor"><span lang="en">Can produce simple texts on familiar subjects of interest, linking sentences with connectors like “and”, “because” or “then”.</span><span lang="fr">Peut produire des textes simples sur des sujets d’intérêt familiers, en liant les phrases avec des connecteurs tels que « et », « parce que », « ensuite ».</span> <span class="number">#366</span></span>
+              </div>
+              <div class="on-level">
+                <h4>On level, B1+</h4>
+                <span class="descriptor"><span lang="en">Can produce short, simple essays on topics of interest.</span><span lang="fr">Peut produire de courts essais simples sur des sujets d’intérêt général.</span> <span class="number">#361</span></span>
+              </div>
+              <div class="harder">
+                <h4>Harder, B2</h4>
+                <span class="descriptor"><span lang="en">Can synthesise information and arguments from a number of sources.</span><span lang="fr">Peut synthétiser des informations et des arguments issus de sources diverses.</span> <span class="number">#360</span></span>
+              </div>
+            </div>
+          </article>
+          <details>
+            <summary>OD4 grammar, units 1 to 18 (what they should bring with them)</summary>
+            <p class="aside">The copy was hard to read, so the unit order here is inferred.</p>
+            <ol>
+              <li>Predictions with will</li>
+              <li>Future real conditional</li>
+              <li>Verbs followed by infinitives</li>
+              <li>Verbs followed by gerunds</li>
+              <li>Present continuous for future plans</li>
+              <li>Polite offers</li>
+              <li>Indefinite pronouns</li>
+              <li>Offers with shall and will</li>
+              <li>Negative indefinite pronouns</li>
+              <li>Tag questions</li>
+              <li>Order of adjectives</li>
+              <li>Used to</li>
+              <li>Must, mustn’t, have to, don’t have to</li>
+              <li>Present perfect</li>
+              <li>Present perfect with ever and never</li>
+              <li>Present perfect with already, just and yet</li>
+              <li>Present perfect with for and since</li>
+              <li>Present perfect and simple past</li>
+            </ol>
+          </details>
+          <details>
+            <summary>OD6 grammar, units 1 to 18 (where they go next)</summary>
+            <ol>
+              <li>Future continuous</li>
+              <li>Continuous tenses</li>
+              <li>Modals</li>
+              <li>Past perfect</li>
+              <li>Past perfect continuous</li>
+              <li>Defining relative clauses: people</li>
+              <li>Defining relative clauses: objects and places</li>
+              <li>Defining relative clauses with whose</li>
+              <li>Non-defining relative clauses</li>
+              <li>Passive: present perfect</li>
+              <li>Passive questions: present perfect</li>
+              <li>Passive: past perfect</li>
+              <li>Passive: future</li>
+              <li>Passive review</li>
+              <li>Past unreal conditional</li>
+              <li>If only and I wish</li>
+              <li>Review of present and past tenses</li>
+              <li>Review of future forms</li>
+            </ol>
+          </details>
+        </section>
+      </section>
+
+      <section id="page-level" aria-label="What a level means" hidden>
+        <div class="band part">
+          <div class="skill-cards" id="skill-cards">
+
+            <article class="skill-card listening" data-skill="L">
+              <h2><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <use href="#icon-listening"/>
+              </svg>Listening</h2>
+              <div class="can"></div>
+              <div class="not-yet"></div>
+            </article>
+
+            <article class="skill-card reading" data-skill="R">
+              <h2><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <use href="#icon-reading"/>
+              </svg>Reading</h2>
+              <div class="can"></div>
+              <div class="not-yet"></div>
+            </article>
+
+            <article class="skill-card speaking" data-skill="S">
+              <h2><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <use href="#icon-speaking"/>
+              </svg>Speaking</h2>
+              <div class="can"></div>
+              <div class="not-yet"></div>
+            </article>
+
+            <article class="skill-card writing" data-skill="W">
+              <h2><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <use href="#icon-writing"/>
+              </svg>Writing</h2>
+              <div class="can"></div>
+              <div class="not-yet"></div>
+            </article>
+          </div>
+          <p class="aside">The CEFR only says what learners can do; it has no “cannot” list. These “Not yet” boxes are summaries of the next main level up, and the full list below uses the next step up. Treat both as what you should not expect or penalise, not as something to forbid. The # numbers are the descriptor numbers in the Council of Europe’s spreadsheet.</p>
+        </div>
+        <div class="band part">
+          <h2 id="descriptor-list-title"></h2>
+          <div class="toolbar">
+            <div class="choices" id="descriptor-list-skill">
+              <button data-value="L">Listening</button>
+              <button data-value="R">Reading</button>
+              <button data-value="S">Speaking</button>
+              <button data-value="W">Writing</button>
+              <button data-value="Q">Language quality</button>
+              <button data-value="M">Mediation</button>
+            </div>
+            <button class="button" id="copy">Copy this checklist</button>
+          </div>
+          <p class="aside"><mark>Highlighted</mark> words are the conditions and limits written into a descriptor: the help a learner may still need at that level. They are picked out automatically by phrase, so read the whole sentence.</p>
+          <div id="descriptor-list"></div>
+        </div>
+        <div class="band part">
+          <h2 id="language-list-title"></h2>
+          <p class="aside" id="language-list-how"></p>
+          <div class="lists" id="language-list"></div>
+        </div>
+      </section>
+
+      <section id="page-ladder" class="band" hidden>
+        <h2>One scale, all levels</h2>
+        <p class="aside">Read upwards to see exactly what changes from one level to the next.</p>
+        <div class="fields">
+          <label>Scale<select id="scale">
+            <optgroup label="Listening">
+              <option value="overall-oral-comprehension">Overall oral comprehension</option>
+              <option value="understanding-conversation-between-other-people">Understanding conversation between other people</option>
+              <option value="understanding-as-a-member-of-a-live-audience">Understanding as a member of a live audience</option>
+              <option value="understanding-announcements-and-instructions">Understanding announcements and instructions</option>
+              <option value="understanding-audio-media-and-recordings">Understanding audio (or signed) media and recordings</option>
+              <option value="watching-tv-film-and-video">Watching TV, film and video</option>
+            </optgroup>
+            <optgroup label="Reading">
+              <option value="overall-reading-comprehension">Overall reading comprehension</option>
+              <option value="reading-correspondence">Reading correspondence</option>
+              <option value="reading-for-orientation">Reading for orientation</option>
+              <option value="reading-for-information-and-argument">Reading for information and argument</option>
+              <option value="reading-instructions">Reading instructions</option>
+              <option value="reading-as-a-leisure-activity">Reading as a leisure activity</option>
+            </optgroup>
+            <optgroup label="Speaking">
+              <option value="overall-oral-production">Overall oral production</option>
+              <option value="sustained-monologue-describing-experience">Sustained monologue: describing experience</option>
+              <option value="sustained-monologue-giving-information">Sustained monologue: giving information</option>
+              <option value="sustained-monologue-putting-a-case">Sustained monologue: putting a case (e.g. in a debate)</option>
+              <option value="public-announcements">Public announcements</option>
+              <option value="addressing-audiences">Addressing audiences</option>
+              <option value="overall-oral-interaction">Overall oral interaction</option>
+              <option value="understanding-an-interlocutor">Understanding an interlocutor</option>
+              <option value="conversation">Conversation</option>
+              <option value="informal-discussion">Informal discussion (with friends)</option>
+              <option value="formal-discussion">Formal discussion (meetings)</option>
+              <option value="goal-oriented-co-operation">Goal-oriented co-operation (cooking together, discussing a document, organising an event, etc.)</option>
+              <option value="obtaining-goods-and-services">Obtaining goods and services</option>
+              <option value="information-exchange">Information exchange</option>
+              <option value="interviewing-and-being-interviewed">Interviewing and being interviewed</option>
+              <option value="using-telecommunications">Using telecommunications</option>
+              <option value="turntaking">Turntaking</option>
+              <option value="co-operating">Co-operating</option>
+              <option value="asking-for-clarification">Asking for clarification</option>
+              <option value="overall-phonological-control">Overall phonological control</option>
+              <option value="sound-articulation">Sound articulation</option>
+              <option value="prosodic-features">Prosodic features</option>
+            </optgroup>
+            <optgroup label="Writing">
+              <option value="overall-written-production">Overall written production</option>
+              <option value="creative-writing">Creative writing</option>
+              <option value="reports-and-essays">Reports and essays</option>
+              <option value="overall-written-interaction">Overall written interaction</option>
+              <option value="correspondence">Correspondence</option>
+              <option value="notes-messages-and-forms">Notes, messages and forms</option>
+              <option value="online-conversation-and-discussion">Online conversation and discussion</option>
+              <option value="goal-oriented-online-transactions-and-collaboration">Goal-oriented online transactions and collaboration</option>
+              <option value="orthographic-control">Orthographic control</option>
+            </optgroup>
+            <optgroup label="Language quality">
+              <option value="identifying-cues-and-inferring">Identifying cues and inferring (spoken, signed and written)</option>
+              <option value="planning">Planning</option>
+              <option value="compensating">Compensating</option>
+              <option value="monitoring-and-repair">Monitoring and repair</option>
+              <option value="general-linguistic-range">General linguistic range</option>
+              <option value="vocabulary-range">Vocabulary range</option>
+              <option value="grammatical-accuracy">Grammatical accuracy</option>
+              <option value="vocabulary-control">Vocabulary control</option>
+              <option value="sociolinguistic-appropriateness">Sociolinguistic appropriateness</option>
+              <option value="flexibility">Flexibility</option>
+              <option value="turntaking-language-quality">Turntaking</option>
+              <option value="thematic-development">Thematic development</option>
+              <option value="coherence-and-cohesion">Coherence and cohesion</option>
+              <option value="propositional-precision">Propositional precision</option>
+              <option value="fluency">Fluency</option>
+            </optgroup>
+            <optgroup label="Mediation">
+              <option value="overall-mediation">Overall mediation</option>
+              <option value="relaying-specific-information-in-speech-or-sign">Relaying specific information in speech or sign</option>
+              <option value="relaying-specific-information-in-writing">Relaying specific information in writing</option>
+              <option value="explaining-data-in-speech-or-sign">Explaining data in speech or sign</option>
+              <option value="explaining-data-in-writing">Explaining data in writing</option>
+              <option value="processing-text-in-speech-or-sign">Processing text in speech or sign</option>
+              <option value="processing-text-in-writing">Processing text in writing</option>
+              <option value="translating-a-written-text-in-speech-or-sign">Translating a written text in speech or sign</option>
+              <option value="translating-a-written-text-in-writing">Translating a written text in writing</option>
+              <option value="note-taking">Note-taking (lectures, seminars, meetings, etc.)</option>
+              <option value="expressing-a-personal-response-to-creative-texts">Expressing a personal response to creative texts (including literature)</option>
+              <option value="analysis-and-criticism-of-creative-texts">Analysis and criticism of creative texts (including literature)</option>
+              <option value="facilitating-collaborative-interaction-with-peers">Facilitating collaborative interaction with peers</option>
+              <option value="collaborating-to-construct-meaning">Collaborating to construct meaning</option>
+              <option value="managing-interaction">Managing interaction</option>
+              <option value="encouraging-conceptual-talk">Encouraging conceptual talk</option>
+              <option value="facilitating-pluricultural-space">Facilitating pluricultural space</option>
+              <option value="acting-as-an-intermediary-in-informal-situations">Acting as an intermediary in informal situations (with friends and colleagues)</option>
+              <option value="facilitating-communication-in-delicate-situations-and-disagreements">Facilitating communication in delicate situations and disagreements</option>
+              <option value="linking-to-previous-knowledge">Linking to previous knowledge</option>
+              <option value="adapting-language">Adapting language</option>
+              <option value="breaking-down-complicated-information">Breaking down complicated information</option>
+              <option value="amplifying-a-dense-text">Amplifying a dense text</option>
+              <option value="streamlining-a-text">Streamlining a text</option>
+              <option value="building-on-pluricultural-repertoire">Building on pluricultural repertoire</option>
+              <option value="plurilingual-comprehension">Plurilingual comprehension</option>
+              <option value="building-on-plurilingual-repertoire">Building on plurilingual repertoire</option>
+            </optgroup>
+          </select></label>
+        </div>
+        <div id="ladder"></div>
+      </section>
+
+      <section id="page-search" class="band" hidden>
+        <h2>Search the descriptors</h2>
+        <div class="fields">
+          <label>Word or phrase, English or French<input type="search" id="find" placeholder="movie, vacation, dictionnaire"></label>
+        </div>
+        <p class="aside">Similar words count too: “movie” also finds “film”. British and American spelling both work.</p>
+        <div id="hits"></div>
+      </section>
+
+      <section id="page-quiz" class="band" hidden>
+        <h2>Which level is this?</h2>
+        <p class="aside">Plus levels count as their main level: B2+ is B2.</p>
+        <div class="fields">
+          <label>Skill<select id="quiz-skill">
+            <option value="all">All four skills</option>
+            <option value="L">Listening</option>
+            <option value="R">Reading</option>
+            <option value="S">Speaking</option>
+            <option value="W">Writing</option>
+            <option value="Q">Language quality</option>
+            <option value="M">Mediation</option>
+          </select></label>
+        </div>
+        <div id="quiz"></div>
+      </section>
+
+      <section id="page-notes" class="band" hidden>
+        <h2>How this page sorts the CEFR</h2>
+        <div class="columns">
+          <section>
+            <h3>Where the grammar and vocabulary lists come from</h3>
+            <p>They are the A1 to C1 chart in the British Council – EAQUALS Core Inventory for General English. Its authors describe it as a consensus for learners aged 16 and over, not a complete syllabus and not a test specification. It covers English only, so it does not apply to French classes. The 2nd and 3rd conditional, one line in the chart, are split here.</p>
+          </section>
+          <section>
+            <h3>How Oxford Discover is matched</h3>
+            <p>Oxford’s catalogue gives OD1 and OD2 as A1, OD3 as A2, OD4 and OD5 as B1, and OD6 as B2. It does not say whether that is the level at the start or the end of the book. This page treats B1 as the level OD5 works at.</p>
+          </section>
+          <section>
+            <h3>Student records</h3>
+            <p>On the website, saved profiles stay in this browser: they are not sent anywhere, and clearing the browser’s site data deletes them. If you run the tool on your own computer, they are in <code>students.db</code> next to it. Use a nickname or initials, and keep health or family details out.</p>
+          </section>
+          <section>
+            <h3>The CEFR does not use four skills</h3>
+            <p>It uses four modes: reception, production, interaction and mediation. This page maps them to the four classroom skills. Speaking joins oral production, oral interaction and pronunciation. Writing joins written production, written interaction, online interaction and spelling. Watching TV and film sits under listening.</p>
+          </section>
+          <section>
+            <h3>Two groups cut across the skills</h3>
+            <p>“Language quality” holds grammar, vocabulary, fluency, coherence and general strategies. “Mediation” holds relaying, summarising, translating and helping others communicate, plus plurilingual competence.</p>
+          </section>
+          <section>
+            <h3>Listening also hides inside speaking</h3>
+            <p>“Understanding an interlocutor” is part of oral interaction in the CEFR, so it is under speaking here although it describes comprehension.</p>
+          </section>
+          <section>
+            <h3>Expect uneven profiles</h3>
+            <p>One learner can be B2 in listening and B1 in writing. Give a level per skill, not one label per student.</p>
+          </section>
+          <section>
+            <h3>Plus levels</h3>
+            <p>A2+, B1+ and B2+ mark the stronger half of a level. The short summaries use main levels only; the full checklist uses all ten steps.</p>
+          </section>
+          <section>
+            <h3>Written for all ages</h3>
+            <p>Many descriptors assume adult situations such as work, tenancy or academic study. For ages 10 to 15, see the Council of Europe’s <a href="https://rm.coe.int/16808b1689">collated descriptors for ages 11–15</a> and its <a href="https://rm.coe.int/16808b1688">volume for ages 7–10</a>.</p>
+          </section>
+          <section>
+            <h3>What was changed in the data</h3>
+            <p>The 499 signing-competence rows are left out. In the French sheet, 66 rows had no level; they are filled in as Pre-A1 because the matching English rows say so. A stray translator’s note, “[sa personne ??]”, was removed from French descriptor 412.</p>
+          </section>
+          <section>
+            <h3>“High B2” tags</h3>
+            <p>Seven plurilingual and pluricultural descriptors carry ** in the file. The Companion Volume uses this for descriptors at the high end of B2 that may also suit the C levels.</p>
+          </section>
+          <section>
+            <h3>Source and reuse</h3>
+            <p>Descriptors: Common European Framework of Reference for Languages: Learning, teaching, assessment – Companion volume, © Council of Europe, 2020. A note in the spreadsheet allows non-commercial reproduction if the source is indicated. Ask the Council of Europe before using them in paid course materials.</p>
+          </section>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

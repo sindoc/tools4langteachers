@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="../../schema/planner.rnc" type="application/relax-ng-compact-syntax"?>
+<!-- Everything here comes from course/: see how xslt/course.xsl matches the units with the CEFR. -->
+<page xmlns="https://sindoc.github.io/tools4langteachers/ns/site"
+      xmlns:db="http://docbook.org/ns/docbook"
+      name="od5">
+  <db:info>
+    <db:title>Oxford Discover 5 is a B1 book</db:title>
+    <db:titleabbrev>Oxford Discover 5</db:titleabbrev>
+  </db:info>
+
+  <db:para>Oxford lists OD4 and OD5 as B1 and OD6 as B2. By grammar, OD5 mixes new B1 points with A2 review, so check the review units before you spend full lessons on them.</db:para>
+
+  <unit-map book="OD5">
+    <key for="on-level">units on B1 grammar (blue)</key>
+    <key for="review">on A1 to A2 grammar (pale)</key>
+    <key for="mixed">mixed reviews (yellow)</key>
+    <key for="unlisted">not in the inventory (dashed)</key>
+  </unit-map>
+
+  <db:important>
+    <db:para><db:emphasis role="strong">Check against your book.</db:emphasis> The unit list comes from a scope and sequence copy with no edition date. Four of its Big Questions match the second-edition Teacher’s Guide. The grammar levels and the project goals are matched by this page, not by Oxford.</db:para>
+  </db:important>
+
+  <db:section>
+    <db:title>B1 grammar that no OD5 unit heading covers</db:title>
+    <db:para role="aside">These points are in the Core Inventory at B1. A point may still appear inside a lesson, so look before you add it.</db:para>
+    <grammar-gaps book="OD5" level="B1">
+      <covered>Covered in OD4 or OD6</covered>
+      <missing>No matching unit heading in OD4 to OD6</missing>
+    </grammar-gaps>
+  </db:section>
+
+  <db:section>
+    <db:title>Unit by unit, with an easier and a harder goal</db:title>
+    <themes book="OD5"/>
+    <book-grammar book="OD4">
+      <db:title>OD4 grammar, units 1 to 18 (what they should bring with them)</db:title>
+      <db:para role="aside">The copy was hard to read, so the unit order here is inferred.</db:para>
+    </book-grammar>
+    <book-grammar book="OD6">
+      <db:title>OD6 grammar, units 1 to 18 (where they go next)</db:title>
+    </book-grammar>
+  </db:section>
+</page>

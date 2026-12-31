@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="../../schema/planner.rnc" type="application/relax-ng-compact-syntax"?>
+<!-- The three parts change with the level chosen on the staircase. -->
+<page xmlns="https://sindoc.github.io/tools4langteachers/ns/site"
+      xmlns:db="http://docbook.org/ns/docbook"
+      name="level">
+  <db:info>
+    <db:title>What a level means</db:title>
+    <db:titleabbrev>By level</db:titleabbrev>
+  </db:info>
+
+  <part>
+    <skill-summaries/>
+    <db:para role="aside">The CEFR only says what learners can do; it has no “cannot” list. These “Not yet” boxes are summaries of the next main level up, and the full list below uses the next step up. Treat both as what you should not expect or penalise, not as something to forbid. The # numbers are the descriptor numbers in the Council of Europe’s spreadsheet.</db:para>
+  </part>
+
+  <part>
+    <descriptor-list>
+      <db:para role="aside"><db:phrase role="condition">Highlighted</db:phrase> words are the conditions and limits written into a descriptor: the help a learner may still need at that level. They are picked out automatically by phrase, so read the whole sentence.</db:para>
+    </descriptor-list>
+  </part>
+
+  <part>
+    <language-list/>
+  </part>
+</page>

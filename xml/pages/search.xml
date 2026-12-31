@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="../../schema/planner.rnc" type="application/relax-ng-compact-syntax"?>
+<page xmlns="https://sindoc.github.io/tools4langteachers/ns/site"
+      xmlns:db="http://docbook.org/ns/docbook"
+      name="search">
+  <db:info>
+    <db:title>Search the descriptors</db:title>
+    <db:titleabbrev>Search</db:titleabbrev>
+  </db:info>
+
+  <descriptor-search label="Word or phrase, English or French" example="movie, vacation, dictionnaire">
+    <db:para role="aside">Similar words count too: “movie” also finds “film”. British and American spelling both work.</db:para>
+  </descriptor-search>
+</page>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="../../schema/planner.rnc" type="application/relax-ng-compact-syntax"?>
+<page xmlns="https://sindoc.github.io/tools4langteachers/ns/site"
+      xmlns:db="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
+      name="notes">
+  <db:info>
+    <db:title>How this page sorts the CEFR</db:title>
+    <db:titleabbrev>Notes</db:titleabbrev>
+  </db:info>
+
+  <db:simplesect>
+    <db:title>Where the grammar and vocabulary lists come from</db:title>
+    <db:para>They are the A1 to C1 chart in the British Council – EAQUALS Core Inventory for General English. Its authors describe it as a consensus for learners aged 16 and over, not a complete syllabus and not a test specification. It covers English only, so it does not apply to French classes. The 2nd and 3rd conditional, one line in the chart, are split here.</db:para>
+  </db:simplesect>
+
+  <db:simplesect>
+    <db:title>How Oxford Discover is matched</db:title>
+    <db:para>Oxford’s catalogue gives OD1 and OD2 as A1, OD3 as A2, OD4 and OD5 as B1, and OD6 as B2. It does not say whether that is the level at the start or the end of the book. This page treats B1 as the level OD5 works at.</db:para>
+  </db:simplesect>
+
+  <db:simplesect>
+    <db:title>Student records</db:title>
+    <db:para>On the website, saved profiles stay in this browser: they are not sent anywhere, and clearing the browser’s site data deletes them. If you run the tool on your own computer, they are in <db:filename>students.db</db:filename> next to it. Use a nickname or initials, and keep health or family details out.</db:para>
+  </db:simplesect>
+
+  <db:simplesect>
+    <db:title>The CEFR does not use four skills</db:title>
+    <db:para>It uses four modes: reception, production, interaction and mediation. This page maps them to the four classroom skills. Speaking joins oral production, oral interaction and pronunciation. Writing joins written production, written interaction, online interaction and spelling. Watching TV and film sits under listening.</db:para>
+  </db:simplesect>
+
+  <db:simplesect>
+    <db:title>Two groups cut across the skills</db:title>
+    <db:para>“Language quality” holds grammar, vocabulary, fluency, coherence and general strategies. “Mediation” holds relaying, summarising, translating and helping others communicate, plus plurilingual competence.</db:para>
+  </db:simplesect>
+
+  <db:simplesect>
+    <db:title>Listening also hides inside speaking</db:title>
+    <db:para>“Understanding an interlocutor” is part of oral interaction in the CEFR, so it is under speaking here although it describes comprehension.</db:para>
+  </db:simplesect>
+
+  <db:simplesect>
+    <db:title>Expect uneven profiles</db:title>
+    <db:para>One learner can be B2 in listening and B1 in writing. Give a level per skill, not one label per student.</db:para>
+  </db:simplesect>
+
+  <db:simplesect>
+    <db:title>Plus levels</db:title>
+    <db:para>A2+, B1+ and B2+ mark the stronger half of a level. The short summaries use main levels only; the full checklist uses all ten steps.</db:para>
+  </db:simplesect>
+
+  <db:simplesect>
+    <db:title>Written for all ages</db:title>
+    <db:para>Many descriptors assume adult situations such as work, tenancy or academic study. For ages 10 to 15, see the Council of Europe’s <db:link xlink:href="https://rm.coe.int/16808b1689">collated descriptors for ages 11–15</db:link> and its <db:link xlink:href="https://rm.coe.int/16808b1688">volume for ages 7–10</db:link>.</db:para>
+  </db:simplesect>
+
+  <db:simplesect>
+    <db:title>What was changed in the data</db:title>
+    <db:para>The 499 signing-competence rows are left out. In the French sheet, 66 rows had no level; they are filled in as Pre-A1 because the matching English rows say so. A stray translator’s note, “[sa personne ??]”, was removed from French descriptor 412.</db:para>
+  </db:simplesect>
+
+  <db:simplesect>
+    <db:title>“High B2” tags</db:title>
+    <db:para>Seven plurilingual and pluricultural descriptors carry ** in the file. The Companion Volume uses this for descriptors at the high end of B2 that may also suit the C levels.</db:para>
+  </db:simplesect>
+
+  <db:simplesect>
+    <db:title>Source and reuse</db:title>
+    <db:para>Descriptors: Common European Framework of Reference for Languages: Learning, teaching, assessment – Companion volume, © Council of Europe, 2020. A note in the spreadsheet allows non-commercial reproduction if the source is indicated. Ask the Council of Europe before using them in paid course materials.</db:para>
+  </db:simplesect>
+</page>

@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="../../schema/planner.rnc" type="application/relax-ng-compact-syntax"?>
+<!-- What to teach at each level: the chart of the British Council - EAQUALS Core Inventory for
+     General English. See NOTICE.md. <taught> says which Oxford Discover unit teaches a point: that is ours. -->
+<inventory xmlns="https://sindoc.github.io/tools4langteachers/ns/course" xml:id="core-inventory">
+  <title>British Council – EAQUALS Core Inventory for General English</title>
+
+  <language level="A1">
+    <grammar>
+      <point>Adjectives: common and demonstrative</point>
+      <point>Adverbs of frequency</point>
+      <point>Comparatives and superlatives</point>
+      <point>Going to <taught book="OD5" unit="5"/></point>
+      <point>How much/how many, very common uncountable nouns</point>
+      <point>I’d like</point>
+      <point>Imperatives (+/-)</point>
+      <point>Intensifiers: very basic</point>
+      <point>Can/can’t/could/couldn’t <taught book="OD5" unit="3"/></point>
+      <point>Past simple of “to be”</point>
+      <point>Past simple <taught book="OD5" unit="2" as="review"/></point>
+      <point>Possessive adjectives</point>
+      <point>Possessive s</point>
+      <point>Prepositions, common</point>
+      <point>Prepositions of place</point>
+      <point>Prepositions of time: in/on/at</point>
+      <point>Present continuous</point>
+      <point>Present simple</point>
+      <point>Pronouns: simple, personal</point>
+      <point>Questions <taught book="OD5" unit="9-10"/></point>
+      <point>There is/are</point>
+      <point>To be, with questions and negatives</point>
+      <point>Verb + ing: like/hate/love</point>
+    </grammar>
+    <functions>
+      <function>Directions</function>
+      <function>Describing habits and routines</function>
+      <function>Giving personal information</function>
+      <function>Greetings</function>
+      <function>Telling the time</function>
+      <function>Understanding and using numbers</function>
+      <function>Understanding and using prices</function>
+    </functions>
+    <linking>
+      <words>And, but, because</words>
+    </linking>
+    <vocabulary>
+      <area>Food and drink</area>
+      <area>Nationalities and countries</area>
+      <area>Personal information</area>
+      <area>Things in the town, shops and shopping</area>
+      <area>Basic verbs</area>
+    </vocabulary>
+    <topics>
+      <topic>Family life</topic>
+      <topic>Hobbies and pastimes</topic>
+      <topic>Holidays</topic>
+      <topic>Leisure activities</topic>
+      <topic>Shopping</topic>
+      <topic>Work and jobs</topic>
+    </topics>
+  </language>
+
+  <language level="A2">
+    <grammar>
+      <point>Comparative adjectives with than</point>
+      <point>Superlative adjectives with the</point>
+      <point>Adverbial phrases of time, place and frequency</point>
+      <point>Adverbs of frequency</point>
+      <point>Articles with countable and uncountable nouns <taught book="OD5" unit="17"/></point>
+      <point>Much/many</point>
+      <point>Future: will and going to <taught book="OD4" unit="1"/><taught book="OD5" unit="5"/></point>
+      <point>Gerunds <taught book="OD4" unit="4"/></point>
+      <point>Going to <taught book="OD5" unit="5"/></point>
+      <point>Imperatives</point>
+      <point>Can/could <taught book="OD5" unit="3"/></point>
+      <point>Have to <taught book="OD4" unit="13"/></point>
+      <point>Should</point>
+      <point>Past continuous</point>
+      <point>Past simple <taught book="OD5" unit="2" as="review"/></point>
+      <point>Common phrasal verbs</point>
+      <point>Possessives ’s and s’</point>
+      <point>Prepositional phrases: place, time, movement</point>
+      <point>Prepositions of time: on/in/at</point>
+      <point>Present continuous</point>
+      <point>Present continuous for future <taught book="OD4" unit="5"/><taught book="OD5" unit="6"/></point>
+      <point>Present perfect <taught book="OD4" unit="14-17"/><taught book="OD5" unit="1"/></point>
+      <point>Questions <taught book="OD5" unit="9-10"/></point>
+      <point>Verb + ing/infinitive: like, want, would like <taught book="OD4" unit="3-4"/></point>
+      <point>Wh- questions in the past <taught book="OD5" unit="9"/></point>
+      <point>Zero and 1st conditional <taught book="OD4" unit="2"/></point>
+    </grammar>
+    <functions>
+      <function>Describing habits and routines</function>
+      <function>Describing past experiences</function>
+      <function>Describing people</function>
+      <function>Describing places</function>
+      <function>Describing things</function>
+      <function>Obligation and necessity</function>
+      <function>Requests</function>
+      <function>Suggestions</function>
+    </functions>
+    <linking>
+      <words>Sequencing linkers for past time</words>
+    </linking>
+    <vocabulary>
+      <area>Adjectives for personality, description, feelings</area>
+      <area>Food and drink</area>
+      <area>Things in the town, shops and shopping</area>
+      <area>Travel and services</area>
+    </vocabulary>
+    <topics>
+      <topic>Education</topic>
+      <topic>Hobbies and pastimes</topic>
+      <topic>Holidays</topic>
+      <topic>Leisure activities</topic>
+      <topic>Shopping</topic>
+      <topic>Work and jobs</topic>
+    </topics>
+  </language>
+
+  <language level="B1">
+    <grammar>
+      <point>Adverbs <taught book="OD5" unit="13"/></point>
+      <point>Intensifiers such as too, enough</point>
+      <point>Comparatives and superlatives</point>
+      <point>Complex question tags <taught book="OD4" unit="10"/></point>
+      <point>2nd conditional <taught book="OD5" unit="14"/></point>
+      <point>3rd conditional <taught book="OD6" unit="15"/></point>
+      <point>Connecting words: cause, effect, contrast</point>
+      <point>Future continuous <taught book="OD6" unit="1"/></point>
+      <point>Must/can’t for deduction <taught book="OD5" unit="4"/></point>
+      <point>Might, may, will, probably</point>
+      <point>Should have/might have</point>
+      <point>Must/have to <taught book="OD4" unit="13"/></point>
+      <point>Past continuous</point>
+      <point>Past perfect <taught book="OD6" unit="4"/></point>
+      <point>Past simple <taught book="OD5" unit="2" as="review"/></point>
+      <point>Past tense responses</point>
+      <point>Extended phrasal verbs <taught book="OD5" unit="13"/><taught book="OD5" unit="17" as="word study"/></point>
+      <point>Present perfect continuous <taught book="OD5" unit="1"/></point>
+      <point>Present perfect or past simple <taught book="OD4" unit="18"/></point>
+      <point>Reported speech, range of tenses <taught book="OD5" unit="7-8"/></point>
+      <point>Simple passive <taught book="OD5" unit="11-12"/></point>
+      <point>Wh- questions in the past <taught book="OD5" unit="9"/></point>
+      <point>Will and going to for prediction <taught book="OD4" unit="1"/><taught book="OD5" unit="5"/></point>
+    </grammar>
+    <functions>
+      <function>Checking understanding</function>
+      <function>Describing experiences and events</function>
+      <function>Describing feelings and emotion</function>
+      <function>Describing places</function>
+      <function>Expressing opinions, agreeing and disagreeing</function>
+      <function>Initiating and closing conversation</function>
+      <function>Managing interaction: interrupting, changing topic, resuming</function>
+    </functions>
+    <linking>
+      <words>Connecting words: cause, effect, contrast</words>
+      <words>Sequencing linkers for past time</words>
+    </linking>
+    <vocabulary>
+      <area>Collocation</area>
+      <area>Colloquial language</area>
+      <area>Things in the town, shops and shopping</area>
+      <area>Travel and services</area>
+    </vocabulary>
+    <topics>
+      <topic>Books and literature</topic>
+      <topic>Education</topic>
+      <topic>Film</topic>
+      <topic>Leisure activities</topic>
+      <topic>Media</topic>
+      <topic>News, lifestyles and current affairs</topic>
+    </topics>
+  </language>
+
+  <language level="B2">
+    <grammar>
+      <point>Adjectives and adverbs <taught book="OD5" unit="13"/></point>
+      <point>Future continuous <taught book="OD6" unit="1"/></point>
+      <point>Future perfect</point>
+      <point>Future perfect continuous</point>
+      <point>Mixed conditionals</point>
+      <point>Can’t have, needn’t have</point>
+      <point>Modals of deduction and speculation <taught book="OD5" unit="4"/></point>
+      <point>Narrative tenses <taught book="OD6" unit="17" as="review"/></point>
+      <point>Passives <taught book="OD6" unit="10-14"/></point>
+      <point>Past perfect <taught book="OD6" unit="4"/></point>
+      <point>Past perfect continuous <taught book="OD6" unit="5"/></point>
+      <point>Extended phrasal verbs</point>
+      <point>Relative clauses <taught book="OD6" unit="6-9"/></point>
+      <point>Reported speech <taught book="OD5" unit="7-8"/></point>
+      <point>Will and going to for prediction <taught book="OD5" unit="5"/></point>
+      <point>Wish <taught book="OD6" unit="16"/></point>
+      <point>Would for past habits</point>
+    </grammar>
+    <functions>
+      <function>Critiquing and reviewing</function>
+      <function>Describing experiences</function>
+      <function>Describing feelings and emotions</function>
+      <function>Describing hopes and plans</function>
+      <function>Developing an argument</function>
+      <function>Encouraging another speaker to continue</function>
+      <function>Expressing abstract ideas</function>
+      <function>Expressing agreement and disagreement</function>
+      <function>Expressing opinions</function>
+      <function>Expressing reaction, such as indifference</function>
+      <function>Interacting informally: interest, sympathy, surprise</function>
+      <function>Justifying an opinion</function>
+      <function>Speculating</function>
+      <function>Taking the initiative in interaction</function>
+      <function>Synthesising and evaluating information</function>
+    </functions>
+    <linking>
+      <words>Connecting words: cause, effect, contrast</words>
+      <words>Markers to structure formal speech</words>
+      <words>Although, in spite of, despite</words>
+      <words>Subsequently</words>
+    </linking>
+    <vocabulary>
+      <area>Collocation</area>
+      <area>Colloquial language</area>
+    </vocabulary>
+    <topics>
+      <topic>Arts</topic>
+      <topic>Books and literature</topic>
+      <topic>Education</topic>
+      <topic>Film</topic>
+      <topic>Media</topic>
+      <topic>News, lifestyles and current affairs</topic>
+    </topics>
+  </language>
+
+  <language level="C1">
+    <grammar>
+      <point>Futures (revision)</point>
+      <point>Inversion with negative adverbials</point>
+      <point>Mixed conditionals in past, present and future</point>
+      <point>Modals in the past</point>
+      <point>Narrative tenses, including passive</point>
+      <point>All passive forms</point>
+      <point>Phrasal verbs, especially splitting</point>
+      <point>Wish/if only for regrets <taught book="OD6" unit="16"/></point>
+    </grammar>
+    <functions>
+      <function>Conceding a point</function>
+      <function>Critiquing and reviewing constructively</function>
+      <function>Defending a point of view persuasively</function>
+      <function>Developing an argument systematically</function>
+      <function>Emphasising a point, feeling or issue</function>
+      <function>Expressing attitudes and feelings precisely</function>
+      <function>Expressing certainty, probability, doubt</function>
+      <function>Hedging opinions</function>
+      <function>Expressing reaction, such as indifference</function>
+      <function>Expressing shades of opinion</function>
+      <function>Responding to counterarguments</function>
+      <function>Speculating about causes and consequences</function>
+      <function>Synthesising and evaluating information</function>
+    </functions>
+    <linking>
+      <words>Linking devices, logical markers</words>
+      <words>Markers to signpost speech and writing</words>
+    </linking>
+    <vocabulary>
+      <area>Vague language</area>
+      <area>Collocation</area>
+      <area>Colloquial language</area>
+      <area>Differentiated vocabulary</area>
+      <area>Eliminating false friends</area>
+      <area>Formal and informal registers</area>
+      <area>Idiomatic expressions</area>
+    </vocabulary>
+    <topics>
+      <topic>Arts</topic>
+      <topic>Books and literature</topic>
+      <topic>Film</topic>
+      <topic>Media</topic>
+      <topic>News, lifestyles and current affairs</topic>
+      <topic>Scientific developments</topic>
+      <topic>Technical and legal language</topic>
+    </topics>
+  </language>
+
+</inventory>

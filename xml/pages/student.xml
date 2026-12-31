@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="../../schema/planner.rnc" type="application/relax-ng-compact-syntax"?>
+<page xmlns="https://sindoc.github.io/tools4langteachers/ns/site"
+      xmlns:db="http://docbook.org/ns/docbook"
+      name="student">
+  <db:info>
+    <db:title>Where is this student, and what comes next?</db:title>
+    <db:titleabbrev>A student</db:titleabbrev>
+  </db:info>
+
+  <student-record/>
+  <db:para>Tap the highest level where the “Can” line is true on most days, not on the best day.</db:para>
+  <placement/>
+  <advice book="OD5"/>
+
+  <db:section>
+    <db:title>Teach next</db:title>
+    <next-goals/>
+  </db:section>
+
+  <db:section>
+    <db:title>Language to go with it</db:title>
+    <next-language/>
+  </db:section>
+</page>

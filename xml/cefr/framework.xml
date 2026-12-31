@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="../../schema/planner.rnc" type="application/relax-ng-compact-syntax"?>
+<!-- The CEFR as this planner uses it: ten levels, six skills, and the scales of each skill. -->
+<framework xmlns="https://sindoc.github.io/tools4langteachers/ns/cefr"
+           xmlns:svg="http://www.w3.org/2000/svg"
+           xmlns:xi="http://www.w3.org/2001/XInclude">
+
+  <levels>
+    <level code="Pre-A1">
+      <band>Before the first level</band>
+      <gist>Recognises and says a few familiar words, with pictures, gestures and patience.</gist>
+    </level>
+    <level code="A1">
+      <band>Basic user</band>
+      <gist>Very simple phrases about themselves, with a lot of help from the other person.</gist>
+    </level>
+    <level code="A2">
+      <band>Basic user</band>
+      <gist>Handles short, routine exchanges and links simple sentences.</gist>
+    </level>
+    <level code="A2+" stronger-half-of="A2"/>
+    <level code="B1">
+      <band>Independent user</band>
+      <gist>Gets the main point and copes with familiar topics unprepared.</gist>
+    </level>
+    <level code="B1+" stronger-half-of="B1"/>
+    <level code="B2">
+      <band>Independent user</band>
+      <gist>Follows complex ideas and argues a view with reasons.</gist>
+    </level>
+    <level code="B2+" stronger-half-of="B2"/>
+    <level code="C1">
+      <band>Proficient user</band>
+      <gist>Expresses complex ideas fluently and adapts to the audience.</gist>
+    </level>
+    <level code="C2">
+      <band>Proficient user</band>
+      <gist>Understands virtually everything and conveys fine shades of meaning.</gist>
+    </level>
+  </levels>
+
+  <!-- letter: the badge on the staircase. classroom: one of the four skills a student is placed in. -->
+  <skills>
+    <skill name="listening" letter="L" classroom="true" overall="overall-oral-comprehension">
+      <title>Listening</title>
+      <svg:svg viewBox="0 0 28 28"><svg:path d="M4 17v-3a10 10 0 0 1 20 0v3"/><svg:rect x="3" y="16" width="5" height="8" rx="2"/><svg:rect x="20" y="16" width="5" height="8" rx="2"/></svg:svg>
+    </skill>
+    <skill name="reading" letter="R" classroom="true" overall="overall-reading-comprehension">
+      <title>Reading</title>
+      <svg:svg viewBox="0 0 28 28"><svg:path d="M14 7c-3-2-7-2-11-1v16c4-1 8-1 11 1 3-2 7-2 11-1V6c-4-1-8-1-11 1zM14 7v16"/></svg:svg>
+    </skill>
+    <skill name="speaking" letter="S" classroom="true" overall="overall-oral-interaction">
+      <title>Speaking</title>
+      <svg:svg viewBox="0 0 28 28"><svg:path d="M4 5h20v13H13l-6 5v-5H4zM9 10h10M9 14h6"/></svg:svg>
+    </skill>
+    <skill name="writing" letter="W" classroom="true" overall="overall-written-interaction">
+      <title>Writing</title>
+      <svg:svg viewBox="0 0 28 28"><svg:path d="M5 23l1-6L19 4l5 5L11 22zM16 7l5 5"/></svg:svg>
+    </skill>
+    <skill name="language-quality" letter="Q">
+      <title>Language quality</title>
+    </skill>
+    <skill name="mediation" letter="M">
+      <title>Mediation</title>
+    </skill>
+  </skills>
+
+  <xi:include href="summaries.xml"/>
+
+  <xi:include href="listening.xml"/>
+  <xi:include href="reading.xml"/>
+  <xi:include href="speaking.xml"/>
+  <xi:include href="writing.xml"/>
+  <xi:include href="language-quality.xml"/>
+  <xi:include href="mediation.xml"/>
+
+</framework>

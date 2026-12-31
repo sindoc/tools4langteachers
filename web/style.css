@@ -1,0 +1,937 @@
+/* Colours are pairs: light-dark(in daylight, in the dark). --c is the colour of the skill at hand. */
+
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fff, #0c1330);
+  --ink: light-dark(#10183a, #eef1ff);
+  --dim: light-dark(#4d5676, #b3bbdc);
+  --line: light-dark(#cdd3e8, #36406b);
+  --field: light-dark(#1747c9, #12329a);
+  --sun: #ffd83d;
+  --soft: light-dark(#eef2ff, #171f45);
+  --mark: light-dark(#fff0a8, #5b4c00);
+  --listening: light-dark(#00706b, #5fd6cd);
+  --reading: light-dark(#6a35a8, #c9a5f7);
+  --speaking: light-dark(#b53a08, #ffa27a);
+  --writing: light-dark(#a8175c, #ff94c2);
+  --other-skill: light-dark(#10183a, #eef1ff);
+}
+
+:root[data-theme=light] {
+  color-scheme: light;
+}
+
+:root[data-theme=dark] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.5 "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", Verdana, sans-serif;
+  overflow-x: clip;
+}
+
+.band {
+  padding: clamp(22px, 3vw, 40px) max(16px, calc((100vw - 1240px)/2), 3vw);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h2 {
+  font-size: clamp(25px, 3vw, 34px);
+  line-height: 1.1;
+  font-weight: 800;
+}
+
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #10183a;
+}
+
+/* ── Buttons and fields ──────────────────────────────────────────────── */
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.choices button,
+.button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  background: none;
+  font-weight: 600;
+}
+
+.choices button[aria-pressed=true] {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+select,
+input[type=search],
+#student-name {
+  min-height: 44px;
+  width: 100%;
+  padding: 8px 12px;
+  border: 1.5px solid var(--dim);
+  border-radius: 6px;
+  background: var(--bg);
+  font-size: 16px;
+}
+
+.aside {
+  color: var(--dim);
+}
+
+mark {
+  background: var(--mark);
+  color: inherit;
+  padding: 0 2px;
+  border-radius: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ── The masthead: tabs, the level, and the staircase ────────────────── */
+
+.masthead {
+  background: var(--field);
+  color: #fff;
+  padding-bottom: 0;
+}
+
+.masthead h1 {
+  font-size: clamp(32px, 4vw, 46px);
+  line-height: 1.05;
+  font-weight: 800;
+}
+
+.tabs {
+  margin-bottom: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+}
+
+.tabs a {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 10px 0;
+  border-bottom: 3px solid transparent;
+}
+
+.tabs a[aria-current=page] {
+  border-color: var(--sun);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  gap: 28px;
+  align-items: end;
+}
+
+.chosen-level {
+  padding-bottom: 26px;
+}
+
+.chosen-level b {
+  white-space: nowrap;
+  display: block;
+  font-size: clamp(56px, 8vw, 104px);
+  line-height: 1;
+  margin-top: 14px;
+  color: var(--sun);
+}
+
+.chosen-level .range {
+  font-size: clamp(38px, 5vw, 62px);
+}
+
+.chosen-level p {
+  font-size: 18px;
+  max-width: 34ch;
+}
+
+.chosen-level small {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.staircase {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  align-items: end;
+  height: clamp(210px, 28vw, 330px);
+}
+
+.staircase button {
+  height: calc(28% + var(--step) * 8%);
+  flex-direction: column;
+  border: 0;
+  border-top: 4px solid #fff;
+  background: rgb(255 255 255/0.13);
+  color: #fff;
+  font-weight: 800;
+  font-size: clamp(14px, 1.7vw, 21px);
+  padding: 8px 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 5px;
+  line-height: 1.05;
+  transition: background 0.15s;
+}
+
+.staircase .books {
+  margin-top: auto;
+  font-weight: 800;
+  font-size: 13px;
+  line-height: 1.15;
+}
+
+.staircase .badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px;
+}
+
+.staircase .badges b {
+  background: #10183a;
+  color: #fff;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  font-size: 14px;
+  display: grid;
+  place-items: center;
+}
+
+.staircase button:nth-child(even) {
+  background: rgb(255 255 255/0.2);
+}
+
+.staircase button:hover {
+  background: rgb(255 255 255/0.36);
+}
+
+.staircase button[aria-pressed=true] {
+  background: var(--sun);
+  color: #10183a;
+  border-color: var(--sun);
+}
+
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .chosen-level {
+    padding-bottom: 12px;
+  }
+  .chosen-level b {
+    font-size: 52px;
+    margin-top: 8px;
+  }
+  .staircase {
+    height: 255px;
+  }
+  .staircase .badges b {
+    width: 15px;
+    height: 15px;
+    font-size: 13px;
+  }
+  .staircase button {
+    gap: 2px;
+    padding: 6px 0 4px;
+  }
+  .tabs {
+    margin-bottom: 10px;
+  }
+}
+
+/* ── By level: four cards, then the scales ───────────────────────────── */
+
+.skill-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 26px 24px;
+}
+
+@media (max-width: 1000px) {
+  .skill-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .skill-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.skill-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.skill-card h2 {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 25px;
+  color: var(--c);
+}
+
+.skill-card svg {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.can,
+.not-yet {
+  padding: 14px 16px;
+  border-radius: 6px;
+}
+
+.can {
+  background: var(--c);
+  color: var(--bg);
+  flex: 1;
+}
+
+.not-yet {
+  border: 2px dashed var(--c);
+  flex: 1;
+}
+
+.can h3,
+.not-yet h3 {
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.source {
+  display: block;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: end;
+  justify-content: space-between;
+  margin: 16px 0 8px;
+}
+
+.scale-row {
+  border-top: 1.5px solid var(--line);
+  padding: 18px 0;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 5fr);
+  gap: 10px 26px;
+}
+
+.scale-row h3 {
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+.scale-row h4 {
+  margin: 0 0 4px;
+  font-size: 14px;
+}
+
+.scale-row ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.scale-row li {
+  margin-bottom: 8px;
+}
+
+.scale-row li::marker {
+  color: var(--c);
+}
+
+.next {
+  color: var(--dim);
+}
+
+.next mark {
+  color: var(--ink);
+}
+
+.number {
+  font-size: 13px;
+  color: var(--dim);
+  white-space: nowrap;
+}
+
+@media (max-width: 800px) {
+  .scale-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .next {
+    border-left: 2px dashed var(--c);
+    padding-left: 12px;
+  }
+}
+
+/* ── One scale, and search results: a rung for each level ────────────── */
+
+.rung {
+  display: grid;
+  grid-template-columns: 86px minmax(0, 1fr);
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1.5px solid var(--line);
+}
+
+.rung > b {
+  font-size: 24px;
+  line-height: 1.1;
+}
+
+.rung.here > b {
+  background: var(--sun);
+  color: #10183a;
+  padding: 6px 8px;
+  border-radius: 4px;
+  align-self: start;
+}
+
+.rung p {
+  max-width: 80ch;
+  margin-bottom: 8px;
+}
+
+/* ── Quiz ────────────────────────────────────────────────────────────── */
+
+.quiz-question {
+  font-size: clamp(20px, 2.4vw, 27px);
+  line-height: 1.35;
+  max-width: 46ch;
+  margin: 18px 0;
+}
+
+.answers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.answers button {
+  min-width: 84px;
+  min-height: 52px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: none;
+  font-weight: 800;
+  font-size: 18px;
+}
+
+.answers .right {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.answers .wrong {
+  text-decoration: line-through;
+  border-style: dashed;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+
+/* ── Notes ───────────────────────────────────────────────────────────── */
+
+.columns {
+  columns: 2 340px;
+  column-gap: 40px;
+}
+
+.columns section {
+  break-inside: avoid;
+  margin-bottom: 20px;
+}
+
+.columns h3 {
+  font-size: 19px;
+}
+
+/* ── The language of the descriptors ─────────────────────────────────── */
+
+.language-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  background: var(--soft);
+  padding-block: 10px;
+}
+
+a {
+  color: inherit;
+}
+
+/* ── A student: record, placement, advice, goals ─────────────────────── */
+
+.record {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: end;
+  margin: 14px 0 20px;
+}
+
+.record label {
+  flex: 1 1 200px;
+  max-width: 300px;
+}
+
+.placement {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 8px 22px;
+  padding: 18px 0;
+  border-top: 1.5px solid var(--line);
+}
+
+.placement h3 {
+  color: var(--c);
+  font-size: 21px;
+}
+
+.placement h3+p {
+  font-size: 14px;
+}
+
+.strip {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.strip button {
+  min-height: 46px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--soft);
+  font-weight: 600;
+  font-size: clamp(13px, 1.6vw, 16px);
+  padding: 0;
+  line-height: 1.05;
+}
+
+.strip .reached {
+  background: var(--c);
+  color: var(--bg);
+}
+
+.strip [aria-pressed=true] {
+  outline: 3px solid var(--ink);
+  outline-offset: 1px;
+  font-weight: 800;
+}
+
+.can-and-not-yet {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 24px;
+  margin-top: 10px;
+}
+
+.can-and-not-yet b {
+  display: block;
+  font-size: 14px;
+}
+
+.verdict {
+  background: var(--sun);
+  color: #10183a;
+  padding: 18px 20px;
+  border-radius: 6px;
+  font-size: 19px;
+  line-height: 1.4;
+  margin: 6px 0 34px;
+}
+
+.verdict b {
+  font-size: 22px;
+  display: block;
+}
+
+.goal {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 10px;
+  padding: 8px 0;
+  cursor: pointer;
+}
+
+.goal input {
+  width: 22px;
+  height: 22px;
+  margin: 2px 0;
+  accent-color: #1747c9;
+}
+
+.goals {
+  columns: 2 380px;
+  column-gap: 36px;
+}
+
+.goals section {
+  break-inside: avoid;
+  margin-bottom: 16px;
+}
+
+.goals h3 {
+  font-size: 17px;
+}
+
+/* ── Lists of language to teach ──────────────────────────────────────── */
+
+.lists {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 22px 36px;
+  margin-top: 16px;
+}
+
+.lists h3 {
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+
+.lists ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lists li {
+  border-top: 1px solid var(--line);
+  padding: 6px 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lists li span {
+  font-size: 14px;
+  text-align: right;
+  font-weight: 600;
+  flex: none;
+  max-width: 48%;
+}
+
+/* ── Oxford Discover: the map of units, and the themes ───────────────── */
+
+.unit-map {
+  display: grid;
+  grid-template-columns: repeat(18, minmax(0, 1fr));
+  gap: 3px;
+  margin: 18px 0 10px;
+}
+
+.unit-map div {
+  background: var(--soft);
+  padding: 10px 2px;
+  text-align: center;
+  font-weight: 800;
+  border-radius: 3px;
+  font-size: 15px;
+}
+
+.unit-map .on-level {
+  background: var(--field);
+  color: #fff;
+}
+
+.unit-map .mixed {
+  background: var(--sun);
+  color: #10183a;
+}
+
+.unit-map .unlisted {
+  background: none;
+  border: 1.5px dashed var(--dim);
+}
+
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  margin-bottom: 26px;
+}
+
+.key b {
+  font-size: 19px;
+}
+
+@media (max-width: 700px) {
+  .unit-map {
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+  }
+  .placement {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .can-and-not-yet {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.theme {
+  border-top: 3px solid var(--ink);
+  padding: 18px 0 30px;
+}
+
+.theme h3 {
+  font-size: 24px;
+  line-height: 1.15;
+}
+
+.units {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 30px;
+  margin: 14px 0;
+}
+
+.units h4,
+.goals-by-aim h4 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.units dl {
+  margin: 6px 0 0;
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 3px 10px;
+}
+
+.units dt {
+  color: var(--dim);
+  font-size: 15px;
+}
+
+.units dd {
+  margin: 0;
+}
+
+.goals-by-aim {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.goals-by-aim div {
+  border-radius: 6px;
+  padding: 12px 14px;
+  background: var(--soft);
+}
+
+.goals-by-aim .on-level {
+  background: var(--writing);
+  color: var(--bg);
+}
+
+.goals-by-aim .on-level .number {
+  color: inherit;
+}
+
+.goals-by-aim .on-level mark {
+  background: none;
+  text-decoration: underline;
+}
+
+@media (max-width: 700px) {
+  .units,
+  .goals-by-aim {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.important {
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  padding: 12px 16px;
+  margin: 18px 0;
+  max-width: 90ch;
+}
+
+details summary {
+  min-height: 44px;
+  padding: 10px 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+details ol {
+  columns: 2 260px;
+  margin: 0 0 16px;
+}
+
+/* ── Space between the parts of a page ─────────────────────────────── */
+
+main p {
+  max-width: 80ch;
+}
+
+.important p {
+  max-width: none;
+}
+
+h2 + p {
+  margin-top: 6px;
+}
+
+.band > section {
+  margin-top: 34px;
+}
+
+.part + .part {
+  border-top: 1.5px solid var(--line);
+}
+
+.skill-cards + p {
+  margin-top: 20px;
+}
+
+h2 + .theme,
+p + .choices,
+#placement,
+#next-goals,
+#descriptor-list {
+  margin-top: 14px;
+}
+
+.columns {
+  margin-top: 20px;
+}
+
+.message {
+  margin: -8px 0 18px;
+}
+
+.status,
+.fields + p {
+  margin-bottom: 12px;
+}
+
+.stack > section + section {
+  margin-top: 24px;
+}
+
+.can h3 ~ h3 {
+  margin-top: 12px;
+}
+
+.theme .project {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+
+.quiz-feedback {
+  margin-top: 18px;
+}
+
+.quiz-feedback .result {
+  font-size: 19px;
+}
+
+.quiz-feedback .buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+/* ── The colour of each skill ──────────────────────────────────────── */
+
+.listening { --c: var(--listening); }
+.reading { --c: var(--reading); }
+.speaking { --c: var(--speaking); }
+.writing { --c: var(--writing); }
+.language-quality,
+.mediation { --c: var(--other-skill); }
+
+/* ── English, French or both ───────────────────────────────────────── */
+
+/* Descriptors and names of scales are on the page in both languages; <html data-descriptors> says
+   which to show. With "both", a name (.one-language) is shown in English only. */
+
+[data-descriptors=en] :is(.descriptor, .one-language) > [lang=fr],
+[data-descriptors=fr] :is(.descriptor, .one-language) > [lang=en],
+[data-descriptors=both] .one-language > [lang=fr] {
+  display: none;
+}
+
+.descriptor > [lang=fr] {
+  display: block;
+}
+
+[data-descriptors=both] .descriptor > [lang=fr] {
+  margin-top: 3px;
+  font-style: italic;
+}

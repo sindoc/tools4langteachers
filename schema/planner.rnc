@@ -1,0 +1,257 @@
+# The planner's XML: four small vocabularies, and the little DocBook 5 that its pages use.
+# RELAX NG, compact syntax. Each file under xml/ is valid on its own, before XInclude.
+
+default namespace site = "https://sindoc.github.io/tools4langteachers/ns/site"
+namespace cefr    = "https://sindoc.github.io/tools4langteachers/ns/cefr"
+namespace course  = "https://sindoc.github.io/tools4langteachers/ns/course"
+namespace lexicon = "https://sindoc.github.io/tools4langteachers/ns/lexicon"
+namespace db      = "http://docbook.org/ns/docbook"
+namespace svg     = "http://www.w3.org/2000/svg"
+namespace xi      = "http://www.w3.org/2001/XInclude"
+namespace xlink   = "http://www.w3.org/1999/xlink"
+datatypes xsd = "http://www.w3.org/2001/XMLSchema-datatypes"
+
+start = planner | page | framework | summaries | scales | course | inventory | synonyms
+
+# ── shared ────────────────────────────────────────────────────────────
+
+words    = xsd:token { minLength = "1" }
+number   = xsd:positiveInteger
+language = attribute xml:lang { "en" | "fr" }
+xinclude = element xi:include { attribute href { xsd:anyURI } }
+
+main-level = "Pre-A1" | "A1" | "A2" | "B1" | "B2" | "C1" | "C2"
+plus-level = "A2+" | "B1+" | "B2+"
+level      = main-level | plus-level
+
+classroom-skill = "listening" | "reading" | "speaking" | "writing"
+skill           = classroom-skill | "language-quality" | "mediation"
+
+# ── site: the planner and its pages ───────────────────────────────────
+
+planner =
+  element planner {
+    attribute xml:lang { "en" },
+    element db:info { title, element db:abstract { para } },
+    element pages { (page | xinclude)+ },
+    element content { xinclude+ }
+  }
+
+# A page is one tab. Its prose is DocBook; an element such as <placement/> is an interactive
+# part, and xslt/page.xsl or xslt/course.xsl says what it looks like.
+page =
+  element page {
+    attribute name { xsd:NCName },
+    element db:info { title, element db:titleabbrev { text } },
+    (block+ | element part { block+ }+ | simplesect+)
+  }
+
+block = para | important | section | widget
+
+widget =
+  element student-record { empty }          # name, save, delete
+  | element placement { empty }             # a level for each skill
+  | element advice { book-ref }             # which book suits the student
+  | element next-goals { empty }
+  | element next-language { empty }
+  | element skill-summaries { empty }
+  | element descriptor-list { para* }
+  | element language-list { empty }
+  | element scale-ladder { label }
+  | element descriptor-search { label, attribute example { words }, para* }
+  | element level-quiz { label }
+  | element unit-map { book-ref, element key { attribute for { fit }, text }+ }
+  | element grammar-gaps {
+      book-ref, attribute level { main-level },
+      element covered { text }, element missing { text }
+    }
+  | element themes { book-ref }
+  | element book-grammar { book-ref, title, para* }
+
+label    = attribute label { words }
+book-ref = attribute book { xsd:NCName }
+fit      = "on-level" | "review" | "mixed" | "unlisted"
+
+# ── DocBook 5: a subset; every document here is also good DocBook ─────
+
+title      = element db:title { inline }
+para       = element db:para { attribute role { "aside" }?, inline }
+important  = element db:important { para+ }
+section    = element db:section { title, block+ }
+simplesect = element db:simplesect { title, para+ }
+
+inline =
+  mixed {
+    ( element db:emphasis { attribute role { "strong" }, text }
+    | element db:phrase { attribute role { "condition" }, text }
+    | element db:filename { text }
+    | element db:link { attribute xlink:href { xsd:anyURI }, text } )*
+  }
+
+# ── cefr: levels, skills, scales and descriptors ──────────────────────
+
+framework =
+  element cefr:framework {
+    element cefr:levels {
+      ( element cefr:level {
+          attribute code { main-level },
+          element cefr:band { text },
+          element cefr:gist { text }
+        }
+      | element cefr:level {
+          attribute code { plus-level },
+          attribute stronger-half-of { main-level }
+        } )+
+    },
+    element cefr:skills {
+      element cefr:skill {
+        attribute name { skill },
+        attribute letter { xsd:token { pattern = "[A-Z]" } },
+        (attribute classroom { "true" }, attribute overall { xsd:NCName })?,
+        element cefr:title { text },
+        icon?
+      }+
+    },
+    xinclude+
+  }
+
+icon = element svg:svg { attribute viewBox { text }, element svg:* { attribute * { text }* }+ }
+
+scales =
+  element cefr:scales {
+    attribute skill { skill },
+    element cefr:activity {
+      element cefr:title { language, text },
+      element cefr:scale {
+        attribute xml:id { xsd:ID },
+        element cefr:title { attribute xml:lang { "en" }, text },
+        element cefr:title { attribute xml:lang { "fr" }, text },
+        (descriptor | no-descriptor)+
+      }+
+    }+
+  }
+
+# @n is the number of the descriptor in the Council of Europe's spreadsheet.
+descriptor =
+  element cefr:descriptor {
+    attribute n { number },
+    attribute level { level },
+    attribute high { "true" }?,             # at the high end of B2
+    element cefr:can { attribute xml:lang { "en" }, sentence },
+    element cefr:can { attribute xml:lang { "fr" }, sentence }
+  }
+
+# The help or the limit that a descriptor sets: "provided people speak clearly"
+sentence = mixed { element cefr:condition { text }* }
+
+# The CEFR says that it has nothing here.
+no-descriptor =
+  element cefr:no-descriptor {
+    attribute n { number },
+    attribute level { level },
+    element cefr:note { attribute xml:lang { "en" }, text },
+    element cefr:note { attribute xml:lang { "fr" }, text }
+  }
+
+summaries =
+  element cefr:summaries {
+    element cefr:summary {
+      attribute level { main-level },
+      element cefr:in {
+        attribute skill { classroom-skill },
+        element cefr:can { source, text },
+        element cefr:not-yet { source, text }?
+      }+
+    }+
+  }
+
+source = attribute source { list { number+ } }     # descriptors it was written from
+
+# ── course: books, and the language to teach ──────────────────────────
+
+course =
+  element course:course {
+    attribute xml:id { xsd:ID },
+    element course:title { text },
+    element course:publisher { text },
+    book+,
+    advice
+  }
+
+book =
+  element course:book {
+    attribute code { xsd:NCName },
+    attribute level { main-level },
+    attribute unit-order { "inferred" }?,
+    (theme+ | element course:unit { attribute n { number }, element course:grammar { text } }+)?
+  }
+
+theme =
+  element course:theme {
+    attribute n { number },
+    element course:question { text },
+    element course:unit {
+      attribute n { number },
+      element course:title { text },
+      element course:grammar { attribute level { list { main-level+ } }?, text },   # none: not in the inventory
+      element course:speaking { text },
+      element course:reading { attribute genre { words }, text }
+    }+,
+    element course:project {
+      attribute match { "nearest" }?,
+      element course:title { text },
+      goal-for-easier, goal-for-on-level, goal-for-harder
+    }
+  }
+
+goal-for-easier   = element course:goal { attribute aim { "easier" }, attribute descriptor { number } }
+goal-for-on-level = element course:goal { attribute aim { "on-level" }, attribute descriptor { number } }
+goal-for-harder   = element course:goal { attribute aim { "harder" }, attribute descriptor { number } }
+
+advice =
+  element course:advice {
+    book-ref,
+    element course:verdict { attribute when { distance | "partly-below" }, text }+,
+    element course:reason { attribute when { distance }, mixed { element course:skills { empty } } }+
+  }
+
+distance = "far-below" | "below" | "at" | "above"
+
+inventory =
+  element course:inventory {
+    attribute xml:id { xsd:ID },
+    element course:title { text },
+    element course:language {
+      attribute level { main-level },
+      element course:grammar { point+ },
+      element course:functions { element course:function { text }+ },
+      element course:linking { element course:words { text }+ },
+      element course:vocabulary { element course:area { text }+ },
+      element course:topics { element course:topic { text }+ }
+    }+
+  }
+
+point =
+  element course:point {
+    mixed {
+      element course:taught {
+        book-ref,
+        attribute unit { xsd:token { pattern = "\d+(-\d+)?" } },
+        attribute as { words }?
+      }*
+    }
+  }
+
+# ── lexicon: words the search treats as the same ──────────────────────
+
+synonyms =
+  element lexicon:synonyms {
+    element lexicon:topic {
+      language,
+      element lexicon:title { language, text },
+      ( element lexicon:same { element lexicon:word { word }, element lexicon:word { word }+ }
+      | element lexicon:hint { element lexicon:typed { word }+, element lexicon:finds { word }+ } )+
+    }+
+  }
+
+word = attribute ending { "any" }?, text

@@ -89,28 +89,82 @@ FROM students LEFT JOIN goals ON goals.student = students.id
 GROUP BY students.id ORDER BY ticked DESC;
 ```
 
-`goals.descriptor` is the number shown as `#320` on the page, and `n` in `site/descriptors.json`.
+`goals.descriptor` is the number shown as `#320` on the page, and `n` in `xml/cefr/`.
 
 </details>
 
-## Change it
+## How it is made
 
-| File | What it is |
-|---|---|
-| `site/course.js` | The course data. **Teaching another book? Start here.** |
-| `site/synonyms.js` | Words the search treats as the same. **Easy to add to**: one line per idea |
-| `site/search.js` | The search |
-| `site/descriptors.json` | The CEFR descriptors, English and French |
-| `site/index.html` | The page |
-| `site/storage.js` | Chooses between the browser and `students.db` |
-| `langlearning.py` | The local server |
+The content is **XML that says what things are**: a scale, a descriptor, the condition inside a descriptor, a unit,
+a writing goal. **XSLT 3.0** makes the page from it, and the data for the scripts.
 
-```bash
-python -m unittest tests.test_langlearning
-node --test tests/search.test.mjs        # needs Node.js; the tool itself does not
+```mermaid
+flowchart LR
+  P["xml/pages<br>DocBook 5 prose<br>+ interactive parts"] --> X
+  C["xml/cefr<br>levels, scales,<br>descriptors"] --> X
+  O["xml/course<br>books, units,<br>inventory"] --> X
+  L["xml/synonyms.xml"] --> X
+  X{{"xslt/planner.xsl<br>Saxon-HE 12"}} --> H["site/index.html"]
+  X --> J["site/data/*.json"]
+  W["web/<br>style.css, js/"] --> S["site/"]
+  H --> S
+  J --> S
 ```
 
-A push to `main` is tested, then published to GitHub Pages.
+This is how the XML looks:
+
+```xml
+<descriptor n="9" level="B1">
+  <can xml:lang="en">Can understand the main points made in clear standard language or a familiar variety ...</can>
+  <can xml:lang="fr">Peut comprendre les points principaux d’une intervention sur des sujets familiers ...</can>
+</descriptor>
+
+<unit n="4">
+  <title>Teeth: Not Just for Eating</title>
+  <grammar level="B1">Modals of certainty</grammar>
+  <speaking>Comparing things</speaking>
+  <reading genre="Informational">Using visuals</reading>
+</unit>
+```
+
+| Vocabulary | For | Namespace |
+|---|---|---|
+| `cefr` | Levels, skills, scales, descriptors, summaries | `https://sindoc.github.io/tools4langteachers/ns/cefr` |
+| `course` | Books, units, projects, advice, language to teach | `https://sindoc.github.io/tools4langteachers/ns/course` |
+| `lexicon` | Synonyms for the search | `https://sindoc.github.io/tools4langteachers/ns/lexicon` |
+| `site` | Pages and their interactive parts | `https://sindoc.github.io/tools4langteachers/ns/site` |
+| DocBook 5 | All prose: titles, paragraphs, links | `http://docbook.org/ns/docbook` |
+
+[`schema/planner.rnc`](schema/planner.rnc) defines them all, in RELAX NG.
+
+## Review it or change it
+
+| To change | Edit |
+|---|---|
+| What the summaries say a learner can do, and not yet | `xml/cefr/summaries.xml` |
+| Which words of a descriptor are a condition (highlighted) | `<condition>` in `xml/cefr/listening.xml`, `reading.xml` ... |
+| The level of a unit, or its easier and harder goals | `xml/course/oxford-discover.xml` |
+| The advice about a student | `<advice>` in the same file |
+| What to teach at each level | `xml/course/core-inventory.xml` |
+| Words the search treats as the same | `xml/synonyms.xml` |
+| The text of a page | `xml/pages/` |
+| How it all looks in HTML | `xslt/`, `web/style.css` |
+
+**Teachers:** you can edit these on GitHub with the pencil button, or
+[open an issue](https://github.com/sindoc/tools4langteachers/issues) and quote the number of the descriptor, such as #320.
+
+Then make the site:
+
+```bash
+python build.py                                # needs Java 8 or newer; downloads Saxon-HE and Jing once
+python -m unittest tests.test_langlearning
+node --test tests/search.test.mjs              # needs Node.js; the tool itself does not
+```
+
+`build.py` validates every file, then [`xslt/check.xsl`](xslt/check.xsl) checks what a schema cannot: that every goal
+exists, that the three goals of a project go up in level, that every unit named in the inventory is in its book.
+Do not edit `site/`: it is made by the build, and kept here so that the tool runs without Java.
+A push to `main` is tested, built again and published to GitHub Pages.
 
 ## Licence and sources
 

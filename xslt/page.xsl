@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet version="3.0"
+                xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+                xmlns:xs="http://www.w3.org/2001/XMLSchema"
+                xmlns:db="http://docbook.org/ns/docbook"
+                xmlns:site="https://sindoc.github.io/tools4langteachers/ns/site"
+                xmlns:cefr="https://sindoc.github.io/tools4langteachers/ns/cefr"
+                xmlns:course="https://sindoc.github.io/tools4langteachers/ns/course"
+                xmlns:lexicon="https://sindoc.github.io/tools4langteachers/ns/lexicon"
+                exclude-result-prefixes="#all"
+                expand-text="yes">
+
+  <!-- The page: its frame, and one template for each interactive part.
+       A part is written here complete with its labels and buttons. The scripts only fill in
+       what depends on the student, the level or the search: elements with an id. -->
+
+  <xsl:param name="font" as="xs:string"
+             select="'https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&amp;display=swap'"/>
+
+  <xsl:variable name="framework" as="element(cefr:framework)" select="/site:planner/site:content/cefr:framework"/>
+  <xsl:variable name="levels" as="element(cefr:level)+" select="$framework/cefr:levels/cefr:level"/>
+  <xsl:variable name="skills" as="element(cefr:skill)+" select="$framework/cefr:skills/cefr:skill"/>
+  <xsl:variable name="classroom-skills" as="element(cefr:skill)+" select="$skills[@classroom = 'true']"/>
+
+  <!-- ── the frame ─────────────────────────────────────────────────────── -->
+
+  <xsl:template match="site:planner">
+    <html lang="{@xml:lang}" data-descriptors="en">
+      <head>
+        <xsl:comment> Made from XML with XSLT 3.0. Study it, change it: https://github.com/sindoc/tools4langteachers </xsl:comment>
+        <meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1"/>
+        <title>{db:info/db:title}</title>
+        <meta name="description" content="{normalize-space(db:info/db:abstract)}"/>
+        <link rel="icon" href="data:,"/>
+        <link rel="stylesheet" href="{$font}"/>
+        <link rel="stylesheet" href="style.css"/>
+        <script type="module" src="js/main.js"/>
+      </head>
+      <body>
+        <xsl:call-template name="icons"/>
+        <xsl:call-template name="masthead"/>
+        <xsl:call-template name="language-bar"/>
+        <main>
+          <xsl:apply-templates select="site:pages/site:page"/>
+        </main>
+      </body>
+    </html>
+  </xsl:template>
+
+  <xsl:template name="masthead">
+    <header class="band masthead">
+      <nav class="tabs" id="tabs">
+        <xsl:for-each select="site:pages/site:page">
+          <a href="#{@name}">{db:info/db:titleabbrev}</a>
+        </xsl:for-each>
+      </nav>
+      <div class="hero">
+        <div class="chosen-level">
+          <h1>{db:info/db:title}</h1>
+          <b id="level-name"/>
+          <small id="level-band"/>
+          <p id="level-gist"/>
+        </div>
+        <xsl:call-template name="staircase"/>
+      </div>
+    </header>
+  </xsl:template>
+
+  <!-- One step for each level, with the books that Oxford puts there. -->
+  <xsl:template name="staircase">
+    <xsl:variable name="books" select="site:content/course:course/course:book"/>
+    <div class="staircase" id="staircase" role="group" aria-label="Choose a level">
+      <xsl:for-each select="$levels">
+        <button data-level="{@code}" aria-label="{@code}" style="--step: {position() - 1}">
+          <xsl:sequence select="cefr:breakable(@code)"/>
+          <span class="badges"/>
+          <span class="books">
+            <xsl:for-each select="$books[@level = current()/@code]">
+              <xsl:if test="position() gt 1"><br/></xsl:if>
+              <xsl:text>{@code}</xsl:text>
+            </xsl:for-each>
+          </span>
+        </button>
+      </xsl:for-each>
+    </div>
+  </xsl:template>
+
+  <!-- Every descriptor is on the page in both languages; style.css hides one. -->
+  <xsl:template name="language-bar">
+    <div class="band language-bar">
+      <span>Descriptors in</span>
+      <div class="choices" id="language">
+        <button data-value="en">English</button>
+        <button data-value="fr" lang="fr">Français</button>
+        <button data-value="both">Both</button>
+      </div>
+    </div>
+  </xsl:template>
+
+  <!-- The icons, once; <use href="#icon-listening"/> shows one. -->
+  <xsl:template name="icons">
+    <svg xmlns="http://www.w3.org/2000/svg" hidden="hidden">
+      <xsl:for-each select="$classroom-skills">
+        <symbol id="icon-{@name}" viewBox="{*:svg/@viewBox}">
+          <xsl:apply-templates select="*:svg/*" mode="icon"/>
+        </symbol>
+      </xsl:for-each>
+    </svg>
+  </xsl:template>
+
+  <xsl:mode name="icon" on-no-match="fail"/>
+  <xsl:template match="*" mode="icon">
+    <xsl:element name="{local-name()}" namespace="http://www.w3.org/2000/svg">
+      <xsl:copy-of select="@*"/>
+    </xsl:element>
+  </xsl:template>
+
+  <!-- ── pages ─────────────────────────────────────────────────────────── -->
+
+  <xsl:template match="site:page">
+    <section id="page-{@name}" class="band" hidden="hidden">
+      <xsl:apply-templates/>
+    </section>
+  </xsl:template>
+
+  <!-- A page in parts has a band for each part, and shows no title of its own:
+       the staircase says which level it is about. -->
+  <xsl:template match="site:page[site:part]">
+    <section id="page-{@name}" aria-label="{db:info/db:title}" hidden="hidden">
+      <xsl:apply-templates select="site:part"/>
+    </section>
+  </xsl:template>
+
+  <xsl:template match="site:page[db:simplesect]">
+    <section id="page-{@name}" class="band" hidden="hidden">
+      <xsl:apply-templates select="db:info"/>
+      <div class="columns">
+        <xsl:apply-templates select="db:simplesect"/>
+      </div>
+    </section>
+  </xsl:template>
+
+  <xsl:template match="site:part">
+    <div class="band part">
+      <xsl:apply-templates/>
+    </div>
+  </xsl:template>
+
+  <!-- ── a student ─────────────────────────────────────────────────────── -->
+
+  <xsl:template match="site:student-record">
+    <div class="record">
+      <div class="choices" id="roster"/>
+    </div>
+    <div class="record">
+      <label>Nickname or initials<input id="student-name" maxlength="40" autocomplete="off"/></label>
+      <button class="button" id="student-save">Save student</button>
+      <button class="button" id="student-new">Start a new one</button>
+      <button class="button" id="student-delete" hidden="hidden">Delete</button>
+    </div>
+    <p class="aside message" id="student-message" role="status"/>
+  </xsl:template>
+
+  <!-- For each classroom skill: the ten levels to choose from, and what the chosen one means. -->
+  <xsl:template match="site:placement">
+    <div id="placement">
+      <xsl:for-each select="$classroom-skills">
+        <div class="placement {@name}" data-skill="{@letter}">
+          <div>
+            <h3>{cefr:title}</h3>
+            <p class="placed"/>
+          </div>
+          <div>
+            <div class="strip" role="group" aria-label="{cefr:title} level">
+              <xsl:for-each select="$levels">
+                <button data-level="{@code}">
+                  <xsl:sequence select="cefr:breakable(@code)"/>
+                </button>
+              </xsl:for-each>
+            </div>
+            <div class="can-and-not-yet"/>
+          </div>
+        </div>
+      </xsl:for-each>
+    </div>
+  </xsl:template>
+
+  <xsl:template match="site:advice">
+    <div class="verdict" id="advice"/>
+  </xsl:template>
+
+  <xsl:template match="site:next-goals">
+    <p class="aside" id="next-goals-how"/>
+    <div class="choices" id="next-goals-skill">
+      <xsl:for-each select="$classroom-skills">
+        <button data-value="{@letter}">{cefr:title}</button>
+      </xsl:for-each>
+    </div>
+    <div id="next-goals"/>
+  </xsl:template>
+
+  <xsl:template match="site:next-language">
+    <p class="aside" id="next-language-how"/>
+    <div class="lists" id="next-language"/>
+  </xsl:template>
+
+  <!-- ── a level ───────────────────────────────────────────────────────── -->
+
+  <xsl:template match="site:skill-summaries">
+    <div class="skill-cards" id="skill-cards">
+      <xsl:for-each select="$classroom-skills">
+        <article class="skill-card {@name}" data-skill="{@letter}">
+          <h2><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#icon-{@name}"/></svg>{cefr:title}</h2>
+          <div class="can"/>
+          <div class="not-yet"/>
+        </article>
+      </xsl:for-each>
+    </div>
+  </xsl:template>
+
+  <xsl:template match="site:descriptor-list">
+    <h2 id="descriptor-list-title"/>
+    <div class="toolbar">
+      <div class="choices" id="descriptor-list-skill">
+        <xsl:for-each select="$skills">
+          <button data-value="{@letter}">{cefr:title}</button>
+        </xsl:for-each>
+      </div>
+      <button class="button" id="copy">Copy this checklist</button>
+    </div>
+    <xsl:apply-templates/>
+    <div id="descriptor-list"/>
+  </xsl:template>
+
+  <xsl:template match="site:language-list">
+    <h2 id="language-list-title"/>
+    <p class="aside" id="language-list-how"/>
+    <div class="lists" id="language-list"/>
+  </xsl:template>
+
+  <!-- ── one scale, search, quiz ───────────────────────────────────────── -->
+
+  <xsl:template match="site:scale-ladder">
+    <div class="fields">
+      <label>
+        <xsl:text>{@label}</xsl:text>
+        <select id="scale">
+          <xsl:for-each select="$skills">
+            <optgroup label="{cefr:title}">
+              <xsl:for-each select="cefr:scales-of(.)">
+                <option value="{@xml:id}">{cefr:title[@xml:lang = 'en']}</option>
+              </xsl:for-each>
+            </optgroup>
+          </xsl:for-each>
+        </select>
+      </label>
+    </div>
+    <div id="ladder"/>
+  </xsl:template>
+
+  <xsl:template match="site:descriptor-search">
+    <div class="fields">
+      <label>{@label}<input type="search" id="find" placeholder="{@example}"/></label>
+    </div>
+    <xsl:apply-templates/>
+    <div id="hits"/>
+  </xsl:template>
+
+  <xsl:template match="site:level-quiz">
+    <div class="fields">
+      <label>
+        <xsl:text>{@label}</xsl:text>
+        <select id="quiz-skill">
+          <option value="all">All four skills</option>
+          <xsl:for-each select="$skills">
+            <option value="{@letter}">{cefr:title}</option>
+          </xsl:for-each>
+        </select>
+      </label>
+    </div>
+    <div id="quiz"/>
+  </xsl:template>
+
+</xsl:stylesheet>
