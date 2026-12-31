@@ -38,6 +38,7 @@
         <main>
           <xsl:apply-templates select="site:pages/site:page"/>
         </main>
+        <xsl:call-template name="companion"/>
         <xsl:apply-templates select="site:colophon"/>
       </body>
     </html>
@@ -54,6 +55,7 @@
       <title>{db:info/db:title}</title>
       <meta name="description" content="{normalize-space(db:info/db:abstract)}"/>
       <link rel="icon" href="data:,"/>
+      <link rel="alternate" type="application/rss+xml" title="{/site:planner/site:changes/db:title}" href="feed.xml"/>
       <link rel="stylesheet" href="{$font}"/>
       <xsl:for-each select="$style">
         <link rel="stylesheet" href="{.}"/>
@@ -125,6 +127,37 @@
     </div>
   </xsl:template>
 
+  <!-- The audio companion, at the foot of the window. js/companion.js says what is playing. -->
+  <xsl:template name="companion">
+    <aside class="companion" id="companion" aria-label="Audio walkthrough" hidden="hidden">
+      <div id="companion-text" hidden="hidden">
+        <div class="companion-head">
+          <p class="aside" id="companion-where"/>
+          <button class="button" id="companion-close">Close</button>
+        </div>
+        <p id="companion-words"/>
+      </div>
+      <div class="companion-controls">
+        <button class="companion-play" id="companion-play" aria-label="Play">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path class="play" d="M7 4l13 8-13 8z"/>
+            <path class="pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/>
+          </svg>
+        </button>
+        <p id="companion-title"><b/> <small/></p>
+        <div class="choices" id="companion-steps" hidden="hidden">
+          <button data-by="-1">Back</button>
+          <button data-by="1">Next</button>
+        </div>
+        <div class="choices" id="companion-rate" role="group" aria-label="Speed">
+          <button data-rate="1">1×</button>
+          <button data-rate="1.5">1.5×</button>
+          <button data-rate="2">2×</button>
+        </div>
+      </div>
+    </aside>
+  </xsl:template>
+
   <!-- Every descriptor is on the page in both languages; style.css hides one. -->
   <xsl:template name="language-bar">
     <div class="band language-bar">
@@ -192,7 +225,7 @@
     <div class="record">
       <div class="choices" id="roster"/>
     </div>
-    <div class="record">
+    <div class="record" id="student-record">
       <label>Nickname or initials<input id="student-name" maxlength="40" autocomplete="off"/></label>
       <button class="button" id="student-save">Save student</button>
       <button class="button" id="student-new">Start a new one</button>
@@ -205,7 +238,7 @@
   <xsl:template match="site:placement">
     <div id="placement">
       <xsl:for-each select="$classroom-skills">
-        <div class="placement {@name}" data-skill="{@letter}">
+        <div class="placement {@name}" id="placement-{@name}" data-skill="{@letter}">
           <div>
             <h3>{cefr:title}</h3>
             <p class="placed"/>
@@ -249,7 +282,7 @@
   <xsl:template match="site:skill-summaries">
     <div class="skill-cards" id="skill-cards">
       <xsl:for-each select="$classroom-skills">
-        <article class="skill-card {@name}" data-skill="{@letter}">
+        <article class="skill-card {@name}" id="card-{@name}" data-skill="{@letter}">
           <h2><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#icon-{@name}"/></svg>{cefr:title}</h2>
           <div class="can"/>
           <div class="not-yet"/>

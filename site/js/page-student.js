@@ -15,7 +15,7 @@ let askedToDelete = false;  // Delete was tapped once
 const isStudent = s => s.lv && CLASSROOM.every(skill => LEVELS.includes(s.lv[skill.letter]));
 
 /** Ties go to speaking, then to the order listening, reading, writing. */
-const weakestSkill = levels =>
+export const weakestSkill = levels =>
   CLASSROOM.reduce((low, { letter }) => rank(levels[letter]) < rank(levels[low]) ? letter : low, 'S');
 
 /** Keep the student in this browser and, once saved, in the store. */

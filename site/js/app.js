@@ -7,6 +7,7 @@ import * as level from './page-level.js';
 import * as ladder from './page-ladder.js';
 import * as search from './page-search.js';
 import * as quiz from './page-quiz.js';
+import * as companion from './companion.js';
 
 // The other pages (Oxford Discover, notes) are complete in index.html.
 const scripted = { student, level, ladder, search, quiz };
@@ -22,6 +23,7 @@ const draw = () => {
   press($('language'), button => button.dataset.value === state.lang);
   if (name !== 'student') staircase.drawLevel();
   scripted[name]?.draw();
+  companion.open(name);
 };
 
 export const start = async () => {
@@ -29,6 +31,7 @@ export const start = async () => {
   onButton($('language'), button => { state.lang = button.dataset.value; keep(); draw(); });
   staircase.wire(draw);
   for (const page of Object.values(scripted)) page.wire();
+  await companion.wire();
   addEventListener('hashchange', draw);
   draw();
 };

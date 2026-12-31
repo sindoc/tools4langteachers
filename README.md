@@ -4,7 +4,7 @@
 
 **See where a student is on the CEFR, and what to teach next.**
 
-[**Open the planner**](https://sindoc.github.io/tools4langteachers/) &nbsp;·&nbsp; [Run it on your computer](#run-it-on-your-computer) &nbsp;·&nbsp; [Privacy](#where-your-students-are-kept)
+[**Open the planner**](https://sindoc.github.io/tools4langteachers/) &nbsp;·&nbsp; [Run it on your computer](#run-it-on-your-computer) &nbsp;·&nbsp; [Privacy](#where-your-students-are-kept) &nbsp;·&nbsp; [What is new (RSS)](https://sindoc.github.io/tools4langteachers/feed.xml)
 
 [![site](https://github.com/sindoc/tools4langteachers/actions/workflows/site.yml/badge.svg)](https://github.com/sindoc/tools4langteachers/actions/workflows/site.yml)
 [![Code: GPL v3](https://img.shields.io/badge/code-GPLv3-1747c9)](LICENSE)
@@ -22,6 +22,17 @@
 3. **Read "Teach next".** It starts with the weakest skill and lists the next can-do goals.
 4. **Tick a goal** when you have seen the student do it more than once.
 5. **Move the level up** when most goals are ticked.
+
+## Let it guide you
+
+Press play at the foot of any tab for an **audio walkthrough**: a calm voice, a short text to read along, and a
+frame around the part of the page it is talking about. Play it at 1×, 1.5× or 2×, pause to do a step, then go on.
+
+- On **A student** it follows the levels you set: how to check them, how to teach the weakest skill, which language
+  to teach, and how to shape the lesson. Change a level and it changes what it says.
+- On **By level** it explains how to teach each skill at the level you choose on the staircase.
+
+It never says or sends the name of a student. The teaching advice was written for this tool: please review it.
 
 ## What is inside
 
@@ -104,8 +115,10 @@ flowchart LR
   C["xml/cefr<br>levels, scales,<br>descriptors"] --> X
   O["xml/course<br>books, units,<br>inventory"] --> X
   L["xml/synonyms.xml"] --> X
+  N["xml/changes.xml"] --> X
   X{{"xslt/planner.xsl<br>Saxon-HE 12"}} --> H["site/index.html"]
   X --> J["site/data/*.json"]
+  X --> F["site/feed.xml<br>RSS 2.0"]
   W["web/<br>style.css, js/"] --> S["site/"]
   H --> S
   J --> S
@@ -146,6 +159,8 @@ This is how the XML looks:
 | The level of a unit, or its easier and harder goals | `xml/course/oxford-discover.xml` |
 | The advice about a student | `<advice>` in the same file |
 | What to teach at each level | `xml/course/core-inventory.xml` |
+| What the audio companion says | `xml/companion.xml`, then [record it](#record-the-audio-companion) |
+| What is new, in the [RSS feed](https://sindoc.github.io/tools4langteachers/feed.xml) | `xml/changes.xml`: add a change on top for every release |
 | Words the search treats as the same | `xml/synonyms.xml` |
 | The text of a page | `xml/pages/` |
 | How it all looks in HTML | `xslt/`, `web/style.css` |
@@ -158,14 +173,26 @@ Then make the site:
 
 ```bash
 python build.py                                # needs Java 8 or newer; downloads Saxon-HE and Jing once
-python -m unittest tests.test_langlearning
+python -m unittest tests.test_langlearning tests.test_feed
 node --test tests/search.test.mjs              # needs Node.js; the tool itself does not
+node --test tests/walkthrough.test.mjs
 ```
 
 `build.py` validates every file, then [`xslt/check.xsl`](xslt/check.xsl) checks what a schema cannot: that every goal
 exists, that the three goals of a project go up in level, that every unit named in the inventory is in its book.
 Do not edit `site/`: it is made by the build, and kept here so that the tool runs without Java.
 A push to `main` is tested, built again and published to GitHub Pages.
+
+### Record the audio companion
+
+```bash
+python -m pip install kokoro-onnx soundfile    # Python 3.11 or newer; only to record
+python build.py && python narrate.py && python build.py
+```
+
+Only new and changed lines are recorded, on your own computer. The voice and its speed are at the top of
+[`narrate.py`](narrate.py). You can also leave it: a line that is not recorded yet is read by the voice of the browser,
+which sounds less natural and, in some browsers, comes from an online service.
 
 ## More from SinDoc
 
@@ -178,7 +205,7 @@ A push to `main` is tested, built again and published to GitHub Pages.
 | [Singine](https://github.com/sindoc/singine) | A command line that runs agents and local tools |
 | [SilkPage](https://github.com/sindoc/silkpage) | Websites from XML |
 
-[GitHub](https://github.com/sindoc) · [LinkedIn](https://www.linkedin.com/in/sinaheshmati) · [YouTube](https://youtube.com/@sindoc42) · [Mastodon](https://mastodon.social/@sindoc) · [Bluesky](https://bsky.app/profile/sindoc.bsky.social) · [X](https://x.com/sindoc) · [Reddit](https://www.reddit.com/user/sindoc) · [Strava](https://www.strava.com/athletes/sina_heshmati)
+[GitHub](https://github.com/sindoc) · [LinkedIn](https://www.linkedin.com/in/sinaheshmati) · [YouTube](https://youtube.com/@sindoc42) · [Mastodon](https://mastodon.social/@sindoc) · [Bluesky](https://bsky.app/profile/sindoc.bsky.social) · [X](https://x.com/sindoc) · [Reddit](https://www.reddit.com/user/sindoc) · [Strava](https://www.strava.com/athletes/72432385)
 
 ## Licence and sources
 

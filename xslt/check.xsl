@@ -64,6 +64,16 @@
     </xsl:if>
   </xsl:template>
 
+  <!-- Feed readers know a change by its id, and expect the newest first. -->
+  <xsl:template match="site:change">
+    <xsl:if test="@id = preceding-sibling::site:change/@id">
+      <xsl:sequence select="'There is more than one change ' || @id || '.'"/>
+    </xsl:if>
+    <xsl:if test="preceding-sibling::site:change[1]/xs:dateTime(@date) le xs:dateTime(@date)">
+      <xsl:sequence select="'Change ' || @id || ' is not older than the one above it.'"/>
+    </xsl:if>
+  </xsl:template>
+
   <xsl:template match="*[@book]">
     <xsl:if test="empty(key('book', @book))">
       <xsl:sequence select="'There is no book ' || @book || ', in ' || name() || '.'"/>

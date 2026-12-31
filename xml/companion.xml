@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="../schema/planner.rnc" type="application/relax-ng-compact-syntax"?>
+<!-- The audio companion: a spoken walkthrough for each tab.
+     <guidance> is what it says about a level; the walkthroughs ask for it with <about>, so that the
+     words follow the student, or the level on the staircase. The advice is ours: please review it.
+     After a change: python build.py, python narrate.py (records what changed), python build.py -->
+<companion xmlns="https://sindoc.github.io/tools4langteachers/ns/site">
+
+  <!-- ── how to check that a level is right ─────────────────────────────── -->
+
+  <check skill="listening">To check, play a short recording once or twice, then ask what it was about. If they catch the gist without your help, the level is about right.</check>
+  <check skill="reading">To check, give a short new text and ask for the main point in their own words. Reading aloud well is not the same as understanding.</check>
+  <check skill="speaking">To check, chat for three minutes about something they know. Listen for how long they keep going alone, not for how many mistakes they make.</check>
+  <check skill="writing">To check, look at something they wrote without help. Are the sentences single, joined with simple words, or built into a connected text?</check>
+
+  <!-- ── how the course book fits: the same cases as in course/oxford-discover.xml ── -->
+
+  <fit when="far-below">The yellow box says the book is too hard in places. Don’t push through it. Keep the topics if the student likes them, but replace the texts and tasks with easier ones.</fit>
+  <fit when="below">The yellow box says the book needs support. Teach the key words before each text, do the first task together, and use the easier project goals.</fit>
+  <fit when="partly-below">The yellow box says the book fits, with support. Use it as it is in the stronger skills, and prepare the way in the weaker ones: key words first, then a model to follow.</fit>
+  <fit when="at">The yellow box says the book is right for this student. Follow it, and put your energy into the skill that is lagging behind.</fit>
+  <fit when="above">The yellow box says the student is ready for the next book. If you stay with this one, choose the harder project goals and ask for reasons, not just answers.</fit>
+
+  <plus>This is a plus level, the stronger half. The student does the same things, for longer and with less help. Teach as you would here, and borrow a little from the level above.</plus>
+
+  <goals>These are the next goals. Choose one or two for this week, not all of them. Teach towards them, and tick a goal once you have seen the student do it more than once.</goals>
+  <goals-reached>There is no higher goal for this skill. Keep it alive with real books, real films and real conversations, and give your time to the other skills.</goals-reached>
+
+  <!-- ── what to say about each level ───────────────────────────────────── -->
+
+  <guidance level="Pre-A1">
+    <who>Pre-A1 comes before the first level. This learner knows a few familiar words. Your job is to make English feel safe, with pictures, gestures, routines and patience.</who>
+    <teach skill="listening">For listening, speak slowly and show what you mean. Say a word, point to its picture, and let them point before they have to speak. Use the same few words every lesson.</teach>
+    <teach skill="reading">For reading, put words beside pictures. Match labels to things, read a photo menu, find a time or a place in a very short note. Words first, sentences later.</teach>
+    <teach skill="speaking">For speaking, teach a few whole phrases about name, family and home. Say them, say them together, then let the student try. A gesture counts as an answer.</teach>
+    <teach skill="writing">For writing, begin with copying. Fill in a simple form with name, address and family, with a model beside it. Praise the finished form, not the perfect letters.</teach>
+    <language>There is no grammar list this early. Teach words and set phrases: greetings, names, numbers and family. Grammar can wait until they have something to say.</language>
+    <lesson>Keep the lesson short and predictable. Greet in the same way each time, teach four to six words, play a matching game, and end with something they already know.</lesson>
+  </guidance>
+
+  <guidance level="A1">
+    <who>At A1, the learner uses very simple phrases about themselves, and needs you to repeat and slow down. Your job is to give them small sentences that work at once.</who>
+    <teach skill="listening">For listening, use very short recordings with clear pauses. Ask for one thing only, a place or a time. Play it again as often as they like. Hearing it twice is not cheating.</teach>
+    <teach skill="reading">For reading, choose postcards and short messages. Go one phrase at a time, and let them reread. Ask who, where and when, and accept one word as an answer.</teach>
+    <teach skill="speaking">For speaking, practise basic questions and answers in pairs. Give the start of the sentence, and wait. Count slowly to five before you help. Silence is thinking time.</teach>
+    <teach skill="writing">For writing, ask for three simple sentences about a pet, a friend or a favourite thing. Show a model, change the details together, then let them write their own.</teach>
+    <language>For A1, teach the small patterns that carry everything else: to be, there is, the present simple, and can. Take one pattern per lesson, and use it to say something true.</language>
+    <lesson>One way to shape the lesson: warm up with last week’s words, show one new pattern in a picture or a story, practise it together, then let the student use it about their own life.</lesson>
+  </guidance>
+
+  <guidance level="A2">
+    <who>At A2, the learner handles short, routine exchanges and links simple sentences. They can start, but they can’t keep going alone yet. Your job is to help them say one thing more.</who>
+    <teach skill="listening">For listening, use short everyday talks: shopping, plans, directions. Before you play, ask what they expect to hear. Then listen for the outline, and only after that for details.</teach>
+    <teach skill="reading">For reading, use short letters and simple stories in common words. Teach them to guess a new word from the sentence around it, and to read on instead of stopping.</teach>
+    <teach skill="speaking">For speaking, ask one more question after every answer: why, when, who with? Give them phrases for joining in, and let them prepare for a minute before they talk.</teach>
+    <teach skill="writing">For writing, work on joining sentences with and, but and because. Start from a list of ideas, then connect them. Correct one kind of mistake at a time.</teach>
+    <language>For A2, teach the past simple, going to and will, comparing things, and should and have to. Practise them by describing people, places, and what happened yesterday.</language>
+    <lesson>One way to shape the lesson: start with a real situation, collect the words they need, practise the exchange twice with different partners or roles, and finish by writing a short note about it.</lesson>
+  </guidance>
+
+  <guidance level="B1">
+    <who>At B1, the learner gets the main point and copes with familiar topics unprepared. This is where independence begins. Your job is to help less, and ask for more.</who>
+    <teach skill="listening">For listening, use clear talks and films where the pictures help. First listen for the main points, then ask how they know. Move gently towards news, and opinions they haven’t heard before.</teach>
+    <teach skill="reading">For reading, use factual texts on things they care about. Ask for the main idea first, then the detail. Show that we read a recipe, a story and an article in different ways.</teach>
+    <teach skill="speaking">For speaking, go from describing to explaining. Ask for an opinion, and then for a reason and an example. Let small mistakes pass while they talk, and come back to them after.</teach>
+    <teach skill="writing">For writing, move from sentences to paragraphs. One paragraph, one idea. Plan together, write alone, then read it aloud and ask: does each sentence lead to the next?</teach>
+    <language>For B1, teach the present perfect continuous, the second conditional, reported speech and the simple passive. Add words for cause, effect and contrast, and use them to give opinions.</language>
+    <lesson>One way to shape the lesson: open with a big question, read or listen for ideas, notice one piece of language in the text, then use it to talk or write an answer to the question.</lesson>
+  </guidance>
+
+  <guidance level="B2">
+    <who>At B2, the learner follows complex ideas and argues a view with reasons. They are fluent enough to hide their gaps. Your job is to stretch them: more precise, more organised, more natural.</who>
+    <teach skill="listening">For listening, use longer talks and real interviews. Ask them to follow the argument: what is claimed, and what supports it? Then notice idioms, and what is meant but not said.</teach>
+    <teach skill="reading">For reading, let them choose longer texts, and read for a purpose. Ask what the writer thinks, and which words give it away. Look up less, and infer more.</teach>
+    <teach skill="speaking">For speaking, set up discussions and short presentations. Ask them to answer the other side, not only to give their own view. Make a recording, and let them hear one thing to improve.</teach>
+    <teach skill="writing">For writing, work on essays that weigh two sides and use more than one source. Spend real time on the plan. Then ask who the reader is, and adjust the tone.</teach>
+    <language>For B2, teach relative clauses, the passive in more tenses, the past perfect and mixed conditionals. Put them to work in justifying an opinion, speculating, and reviewing something.</language>
+    <lesson>One way to shape the lesson: begin with a claim they can disagree with, gather evidence from two sources, debate it, and then write the strongest paragraph from what was said.</lesson>
+  </guidance>
+
+  <guidance level="C1">
+    <who>At C1, the learner expresses themselves fluently, almost without effort, on complex subjects. Your job changes: less teaching of rules, more feedback on choice, tone and structure.</who>
+    <teach skill="listening">For listening, use lectures, podcasts and lively conversation at natural speed. Ask about attitude and humour, and what a listener from that culture would understand between the lines.</teach>
+    <teach skill="reading">For reading, use demanding texts from outside their field, and some fiction. Compare two writers on one subject. How does each one build trust, or irony, or doubt?</teach>
+    <teach skill="speaking">For speaking, ask for presentations with a clear thread and a proper ending. Practise saying the same thing in three ways, and rephrasing smoothly when a word won’t come.</teach>
+    <teach skill="writing">For writing, take one text and rewrite it for another reader: a friend, a manager, a newspaper. Comment on the flow and the register before you comment on grammar.</teach>
+    <language>For C1, teach inversion for emphasis, mixed conditionals, and modals in the past. Work on hedging, conceding a point, and moving between formal and informal registers.</language>
+    <lesson>One way to shape the lesson: study a strong example, name what makes it work, try the same moves on a new subject, and give feedback on just two choices that would lift it.</lesson>
+  </guidance>
+
+  <guidance level="C2">
+    <who>At C2, the learner understands virtually everything and expresses fine shades of meaning. Your job is to be a good reader, a good listener, and an honest editor.</who>
+    <teach skill="listening">For listening, use fast, natural talk of every kind: comedy, debate, regional accents. Discuss what was implied, and why it was funny, rude or kind.</teach>
+    <teach skill="reading">For reading, enjoy literature, essays and satire together. Look closely at a single paragraph, and ask what would be lost if one word were changed.</teach>
+    <teach skill="speaking">For speaking, talk as equals. Take on subtle subjects, and ask for the exact word. Notice how they recover when a sentence goes wrong, and praise it.</teach>
+    <teach skill="writing">For writing, edit as a colleague would. Ask for several points of view, each presented fairly, and kept apart from the student’s own. Then cut everything that does no work.</teach>
+    <language>The inventory stops at C1, so there is no list to follow here. Collect language from what the student reads and hears: idioms, collocations and fine differences in tone.</language>
+    <lesson>One way to shape the lesson: let the student bring the text or the subject, discuss it in depth, and end with a short piece of writing that you edit together, line by line.</lesson>
+  </guidance>
+
+  <!-- ── the walkthroughs: one for each tab; @at is the id of the part to look at ── -->
+
+  <walkthrough page="student" title="Plan for this student">
+    <step at="student-record"><say>Welcome. Let’s plan the next lessons for one student, step by step. Start a new student with a nickname or initials, or stay with the one on the screen. Pause me whenever you need time.</say></step>
+    <step at="placement"><say>Here are the four skills. For each one, tap the highest level that is true on most days, not on the best day. It is normal for the four to be different. Let’s take them one by one.</say></step>
+    <step at="placement-listening"><about topic="placed" skill="listening"/><about topic="check" skill="listening"/></step>
+    <step at="placement-reading"><about topic="placed" skill="reading"/><about topic="check" skill="reading"/></step>
+    <step at="placement-speaking"><about topic="placed" skill="speaking"/><about topic="check" skill="speaking"/></step>
+    <step at="placement-writing"><about topic="placed" skill="writing"/><about topic="check" skill="writing"/></step>
+    <step at="advice"><about topic="fit"/></step>
+    <step at="next-goals-skill"><say>Now, how to teach. The skill marked “start here” is the lowest one, and the best place to begin.</say><about topic="teach"/></step>
+    <step at="next-goals"><about topic="goals"/></step>
+    <step at="next-language"><say>Next, what language to teach. Check what the student already has before you teach anything new.</say><about topic="language"/></step>
+    <step at="next-goals-skill"><about topic="lesson"/></step>
+    <step at="placement"><say>After a few lessons, come back and tick what you have seen. When most goals are ticked, move that level up one step, and listen again: the advice will have changed. Place, choose, teach, notice. That is the whole cycle.</say></step>
+  </walkthrough>
+
+  <walkthrough page="od5" title="Use Oxford Discover 5">
+    <step at="od5-map"><say>This page is about the course book. Each number is a unit. Blue units teach grammar at B1, pale ones review earlier levels, and yellow ones mix the two. Spend your time on blue, and move quickly through pale if the student already knows it.</say></step>
+    <step at="od5-gaps"><say>Here is B1 grammar that no unit heading in this book covers. Look inside the lessons first. If a point really is missing, add it yourself, in a lesson where the topic calls for it.</say></step>
+    <step at="od5-themes"><say>Below, the units come in pairs, with one big question and one writing project. Start from the question, and let the student answer it before reading, and again at the end. The difference is what they learned.</say></step>
+    <step at="od5-themes"><say>Each project has three goals: easier, on level, and harder. Choose one for each student. Everyone does the same project, and you simply expect different things from it.</say></step>
+  </walkthrough>
+
+  <walkthrough page="level" title="Teach at this level">
+    <step at="staircase"><about topic="who"/><about topic="plus"/><say>Tap another step at any time, and I’ll follow you.</say></step>
+    <step at="card-listening"><about topic="teach" skill="listening"/></step>
+    <step at="card-reading"><about topic="teach" skill="reading"/></step>
+    <step at="card-speaking"><about topic="teach" skill="speaking"/></step>
+    <step at="card-writing"><about topic="teach" skill="writing"/></step>
+    <step at="descriptor-list-skill"><say>This is the full list for the level, one skill at a time. On the left is what to expect now, and on the right, what comes next. The highlighted words are the help a learner may still need, so give that help.</say></step>
+    <step at="language-list-title"><say>And here is the language side of the level.</say><about topic="language"/></step>
+    <step at="skill-cards"><about topic="lesson"/><say>When you are ready, go to the student tab, and use this with someone you teach.</say></step>
+  </walkthrough>
+
+  <walkthrough page="ladder" title="See how one ability grows">
+    <step at="scale"><say>Here you follow one ability from the first level to the last. Choose something you’re teaching this week, such as conversation or reading for information.</say></step>
+    <step at="ladder"><say>Read from the bottom up. Find your student’s level, then look one step above it. The words that change between the two are what to teach next: a longer text, a less familiar topic, or less help from you.</say></step>
+  </walkthrough>
+
+  <walkthrough page="search" title="Find a goal for your lesson">
+    <step at="find"><say>Already have a lesson in mind? Type its topic or activity here, such as film, letter or phone. You’ll see what learners can do with it, from the lowest level to the highest.</say></step>
+    <step at="find"><say>Pick the statement at your student’s level, or one step above, and make it the aim of the lesson. If you can say what the student will be able to do at the end, the lesson almost plans itself.</say></step>
+  </walkthrough>
+
+  <walkthrough page="quiz" title="Train your eye for levels">
+    <step at="quiz"><say>This quiz helps you recognise a level when you meet it. Read the statement, and look for clues. How long, how familiar, how much help? Words like simple, slow and familiar belong to the lower levels. Complex, abstract and implied belong higher up.</say></step>
+    <step at="quiz"><say>After you answer, compare it with the other levels to see why. A few questions a day is enough. Soon you’ll hear a student speak, and have a good idea of where they are.</say></step>
+  </walkthrough>
+
+  <walkthrough page="notes" title="Know the limits">
+    <step at="page-notes"><say>These notes say where everything comes from, and what to be careful with. The one to remember is this: expect uneven profiles. A student does not have one level. They have one for each skill, and it’s your eyes and ears that decide, not this page.</say></step>
+  </walkthrough>
+
+</companion>

@@ -16,6 +16,7 @@ export const state = {
   lang: 'en',         // descriptors in: en, fr, both
   scale: '',          // id of the scale shown
   qs: 'all',          // skill of the quiz
+  rate: 1,            // speed of the audio companion
 };
 
 try {
@@ -23,6 +24,12 @@ try {
   for (const name in state) if (name in kept) state[name] = kept[name];
 } catch { /* start afresh */ }
 
+const watchers = [];
+
+/** Call `f` after each change. */
+export const onChange = f => watchers.push(f);
+
 export const keep = () => {
   try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* the page still works */ }
+  watchers.forEach(f => f());
 };

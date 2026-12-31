@@ -6,8 +6,8 @@ const load = async name => {
   return answer.json();
 };
 
-export const [planner, { scales }, synonyms] =
-  await Promise.all([load('planner'), load('descriptors'), load('synonyms')]);
+export const [planner, { scales }, synonyms, companion] =
+  await Promise.all([load('planner'), load('descriptors'), load('synonyms'), load('companion')]);
 
 // Every descriptor knows its scale. One with `none` only says that the CEFR has nothing at that level.
 for (const scale of scales) for (const descriptor of scale.descriptors) descriptor.scale = scale;

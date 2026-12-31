@@ -3,3 +3,4 @@
 site/** linguist-generated
 *.cmd text eol=crlf
 *.png binary
+*.mp3 binary

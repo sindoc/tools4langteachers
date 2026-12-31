@@ -50,7 +50,7 @@
 
   <xsl:template match="site:unit-map">
     <xsl:variable name="units" select="key('book', @book)//course:unit"/>
-    <div class="unit-map">
+    <div class="unit-map" id="{lower-case(@book)}-map">
       <xsl:for-each select="$units">
         <div class="{course:fit(.)}" title="Unit {@n}: {course:grammar}">{@n}</div>
       </xsl:for-each>
@@ -68,7 +68,7 @@
     <xsl:variable name="points" select="/site:planner/site:content/course:inventory
                                         /course:language[@level = current()/@level]
                                         /course:grammar/course:point[not(course:taught/@book = current()/@book)]"/>
-    <div class="lists">
+    <div class="lists" id="{lower-case(@book)}-gaps">
       <section>
         <h3>{site:covered}</h3>
         <ul>
@@ -87,7 +87,9 @@
   <!-- ── themes: two units and a writing project ───────────────────────── -->
 
   <xsl:template match="site:themes">
-    <xsl:apply-templates select="key('book', @book)/course:theme"/>
+    <div id="{lower-case(@book)}-themes">
+      <xsl:apply-templates select="key('book', @book)/course:theme"/>
+    </div>
   </xsl:template>
 
   <xsl:template match="course:theme">

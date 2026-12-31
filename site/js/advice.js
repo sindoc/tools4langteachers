@@ -17,6 +17,7 @@ export const verdict = levels => {
     : some('below') ? (some('at') || some('above') ? 'partly-below' : 'below')
     : some('at') ? 'at' : 'above';
   return {
+    fit: overall,
     title: verdicts[overall],
     reasons: reasons.filter(r => some(r.when)).map(r => r.before + listed(skills[r.when]) + r.after).join(' '),
   };

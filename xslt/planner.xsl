@@ -15,6 +15,7 @@
          index.html              the page: page.xsl, docbook.xsl, cefr.xsl, course.xsl;
                                  layout.xsl breaks its lines
          review.html             the page for reviewers: review.xsl
+         feed.xml                the changes, as RSS 2.0: feed.xsl
          data/*.json             the same content for the scripts: json.xsl
 
        XSLT 3.0; tested with Saxon-HE 12. Run it with: python build.py -->
@@ -25,6 +26,8 @@
   <xsl:include href="course.xsl"/>
   <xsl:include href="review.xsl"/>
   <xsl:include href="json.xsl"/>
+  <xsl:include href="companion.xsl"/>
+  <xsl:include href="feed.xsl"/>
   <xsl:include href="layout.xsl"/>
 
   <!-- An element nobody wrote a template for is a mistake, not something to skip. -->
@@ -32,6 +35,7 @@
   <xsl:template match="text()">{.}</xsl:template>
 
   <xsl:output method="html" html-version="5.0" encoding="UTF-8" indent="no" include-content-type="no"/>
+  <xsl:output name="feed" method="xml" encoding="UTF-8" indent="yes"/>
   <xsl:output name="json" method="text" encoding="UTF-8"/>
 
   <xsl:strip-space elements="*"/>
@@ -53,6 +57,10 @@
       <xsl:apply-templates select="$review" mode="layout"/>
     </xsl:result-document>
 
+    <xsl:result-document href="feed.xml" format="feed">
+      <xsl:apply-templates select="site:planner/site:changes"/>
+    </xsl:result-document>
+
     <xsl:variable name="content" select="site:planner/site:content"/>
     <xsl:result-document href="data/descriptors.json" format="json">
       <xsl:call-template name="descriptors-json">
@@ -62,6 +70,11 @@
     <xsl:result-document href="data/planner.json" format="json">
       <xsl:call-template name="planner-json">
         <xsl:with-param name="content" select="$content"/>
+      </xsl:call-template>
+    </xsl:result-document>
+    <xsl:result-document href="data/companion.json" format="json">
+      <xsl:call-template name="companion-json">
+        <xsl:with-param name="companion" select="site:planner/site:companion"/>
       </xsl:call-template>
     </xsl:result-document>
     <xsl:result-document href="data/synonyms.json" format="json">

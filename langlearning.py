@@ -119,7 +119,7 @@ class Handler(SimpleHTTPRequestHandler):
     timeout = 30
     # Windows takes these from the registry, which may say text/plain
     extensions_map = {**SimpleHTTPRequestHandler.extensions_map, ".js": "text/javascript",
-                      ".json": "application/json", ".css": "text/css", ".html": "text/html; charset=utf-8"}
+                      ".json": "application/json", ".css": "text/css", ".mp3": "audio/mpeg", ".xml": "application/xml", ".html": "text/html; charset=utf-8"}
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(args[2].site), **kwargs)

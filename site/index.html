@@ -6,6 +6,7 @@
     <title>CEFR levels by skill</title>
     <meta name="description" content="A planner for English teachers. Set a student’s CEFR level in listening, reading, speaking and writing on a blue staircase, see what to teach next, tick off can-do statements and save the profile. Includes an Oxford Discover 5 unit map with easier and harder goals, grammar and vocabulary by level, all CEFR 2020 descriptors in English and French, search and a quiz. Also known as a student progress tracker or can-do checklist.">
     <link rel="icon" href="data:,">
+    <link rel="alternate" type="application/rss+xml" title="Tools for language teachers: changes" href="feed.xml">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&amp;display=swap">
     <link rel="stylesheet" href="style.css">
     <script type="module" src="js/main.js"></script>
@@ -75,7 +76,7 @@
         <div class="record">
           <div class="choices" id="roster"></div>
         </div>
-        <div class="record">
+        <div class="record" id="student-record">
           <label>Nickname or initials<input id="student-name" maxlength="40" autocomplete="off"></label>
           <button class="button" id="student-save">Save student</button>
           <button class="button" id="student-new">Start a new one</button>
@@ -84,7 +85,7 @@
         <p class="aside message" id="student-message" role="status"></p>
         <p>Tap the highest level where the “Can” line is true on most days, not on the best day.</p>
         <div id="placement">
-          <div class="placement listening" data-skill="L">
+          <div class="placement listening" id="placement-listening" data-skill="L">
             <div>
               <h3>Listening</h3>
               <p class="placed"></p>
@@ -105,7 +106,7 @@
               <div class="can-and-not-yet"></div>
             </div>
           </div>
-          <div class="placement reading" data-skill="R">
+          <div class="placement reading" id="placement-reading" data-skill="R">
             <div>
               <h3>Reading</h3>
               <p class="placed"></p>
@@ -126,7 +127,7 @@
               <div class="can-and-not-yet"></div>
             </div>
           </div>
-          <div class="placement speaking" data-skill="S">
+          <div class="placement speaking" id="placement-speaking" data-skill="S">
             <div>
               <h3>Speaking</h3>
               <p class="placed"></p>
@@ -147,7 +148,7 @@
               <div class="can-and-not-yet"></div>
             </div>
           </div>
-          <div class="placement writing" data-skill="W">
+          <div class="placement writing" id="placement-writing" data-skill="W">
             <div>
               <h3>Writing</h3>
               <p class="placed"></p>
@@ -191,7 +192,7 @@
       <section id="page-od5" class="band" hidden>
         <h2>Oxford Discover 5 is a B1 book</h2>
         <p>Oxford lists OD4 and OD5 as B1 and OD6 as B2. By grammar, OD5 mixes new B1 points with A2 review, so check the review units before you spend full lessons on them.</p>
-        <div class="unit-map">
+        <div class="unit-map" id="od5-map">
           <div class="on-level" title="Unit 1: Present perfect and present perfect continuous">1</div>
           <div class="mixed" title="Unit 2: Review of tenses">2</div>
           <div class="review" title="Unit 3: Modals of ability">3</div>
@@ -223,7 +224,7 @@
         <section>
           <h2>B1 grammar that no OD5 unit heading covers</h2>
           <p class="aside">These points are in the Core Inventory at B1. A point may still appear inside a lesson, so look before you add it.</p>
-          <div class="lists">
+          <div class="lists" id="od5-gaps">
             <section>
               <h3>Covered in OD4 or OD6</h3>
               <ul>
@@ -251,393 +252,395 @@
         </section>
         <section>
           <h2>Unit by unit, with an easier and a harder goal</h2>
+          <div id="od5-themes">
 
-          <article class="theme">
-            <h3>1. Why do we protect animals?</h3>
-            <div class="units">
-              <div>
-                <h4>Unit 1: Dreaming of Dodos</h4>
-                <dl>
-                  <dt>Grammar</dt>
-                  <dd><b>Present perfect and present perfect continuous</b> (B1)</dd>
-                  <dt>Speaking</dt>
-                  <dd>Talking about an opinion</dd>
-                  <dt>Reading</dt>
-                  <dd>Fantasy; author’s purpose</dd>
-                </dl>
+            <article class="theme">
+              <h3>1. Why do we protect animals?</h3>
+              <div class="units">
+                <div>
+                  <h4>Unit 1: Dreaming of Dodos</h4>
+                  <dl>
+                    <dt>Grammar</dt>
+                    <dd><b>Present perfect and present perfect continuous</b> (B1)</dd>
+                    <dt>Speaking</dt>
+                    <dd>Talking about an opinion</dd>
+                    <dt>Reading</dt>
+                    <dd>Fantasy; author’s purpose</dd>
+                  </dl>
+                </div>
+                <div>
+                  <h4>Unit 2: Save Our Tigers!</h4>
+                  <dl>
+                    <dt>Grammar</dt>
+                    <dd><b>Review of tenses</b> (A2–B1)</dd>
+                    <dt>Speaking</dt>
+                    <dd>Giving reasons</dd>
+                    <dt>Reading</dt>
+                    <dd>Article; monitor and clarify</dd>
+                  </dl>
+                </div>
               </div>
-              <div>
-                <h4>Unit 2: Save Our Tigers!</h4>
-                <dl>
-                  <dt>Grammar</dt>
-                  <dd><b>Review of tenses</b> (A2–B1)</dd>
-                  <dt>Speaking</dt>
-                  <dd>Giving reasons</dd>
-                  <dt>Reading</dt>
-                  <dd>Article; monitor and clarify</dd>
-                </dl>
+              <h4 class="project">Writing project: persuasive e-mail</h4>
+              <div class="goals-by-aim">
+                <div class="easier">
+                  <h4>Easier, A2+</h4>
+                  <span class="descriptor"><span lang="en">Can exchange information by text message, by e-mail or in short letters, responding to questions from the other person (e.g. about a new product or activity).</span><span lang="fr">Peut échanger des renseignements par textos, courriels ou dans des lettres courtes, pour répondre à la demande de quelqu’un (par ex. sur un nouveau produit ou une activité).</span> <span class="number">#642</span></span>
+                </div>
+                <div class="on-level">
+                  <h4>On level, B1+</h4>
+                  <span class="descriptor"><span lang="en">Can compose letters expressing different opinions and giving detailed accounts of personal feelings and experiences.</span><span lang="fr">Peut rédiger des lettres pour exprimer diverses opinions, relater des expériences et exprimer des sentiments personnels de façon détaillée.</span> <span class="number">#636</span></span>
+                </div>
+                <div class="harder">
+                  <h4>Harder, B2</h4>
+                  <span class="descriptor"><span lang="en">Can produce an essay or report which develops an argument, giving reasons in support of or against a particular point of view and explaining the advantages and disadvantages of various options.</span><span lang="fr">Peut produire un essai ou un rapport qui développe une argumentation en apportant des justifications pour ou contre un point de vue particulier et en expliquant les avantages et les inconvénients de différentes options.</span> <span class="number">#359</span></span>
+                </div>
               </div>
-            </div>
-            <h4 class="project">Writing project: persuasive e-mail</h4>
-            <div class="goals-by-aim">
-              <div class="easier">
-                <h4>Easier, A2+</h4>
-                <span class="descriptor"><span lang="en">Can exchange information by text message, by e-mail or in short letters, responding to questions from the other person (e.g. about a new product or activity).</span><span lang="fr">Peut échanger des renseignements par textos, courriels ou dans des lettres courtes, pour répondre à la demande de quelqu’un (par ex. sur un nouveau produit ou une activité).</span> <span class="number">#642</span></span>
-              </div>
-              <div class="on-level">
-                <h4>On level, B1+</h4>
-                <span class="descriptor"><span lang="en">Can compose letters expressing different opinions and giving detailed accounts of personal feelings and experiences.</span><span lang="fr">Peut rédiger des lettres pour exprimer diverses opinions, relater des expériences et exprimer des sentiments personnels de façon détaillée.</span> <span class="number">#636</span></span>
-              </div>
-              <div class="harder">
-                <h4>Harder, B2</h4>
-                <span class="descriptor"><span lang="en">Can produce an essay or report which develops an argument, giving reasons in support of or against a particular point of view and explaining the advantages and disadvantages of various options.</span><span lang="fr">Peut produire un essai ou un rapport qui développe une argumentation en apportant des justifications pour ou contre un point de vue particulier et en expliquant les avantages et les inconvénients de différentes options.</span> <span class="number">#359</span></span>
-              </div>
-            </div>
-          </article>
+            </article>
 
-          <article class="theme">
-            <h3>2. What are teeth for?</h3>
-            <div class="units">
-              <div>
-                <h4>Unit 3: The Cavity; Have You Any Idea?</h4>
-                <dl>
-                  <dt>Grammar</dt>
-                  <dd><b>Modals of ability</b> (A1–A2)</dd>
-                  <dt>Speaking</dt>
-                  <dd>Talking about teeth</dd>
-                  <dt>Reading</dt>
-                  <dd>Poems; looking for sensory details</dd>
-                </dl>
+            <article class="theme">
+              <h3>2. What are teeth for?</h3>
+              <div class="units">
+                <div>
+                  <h4>Unit 3: The Cavity; Have You Any Idea?</h4>
+                  <dl>
+                    <dt>Grammar</dt>
+                    <dd><b>Modals of ability</b> (A1–A2)</dd>
+                    <dt>Speaking</dt>
+                    <dd>Talking about teeth</dd>
+                    <dt>Reading</dt>
+                    <dd>Poems; looking for sensory details</dd>
+                  </dl>
+                </div>
+                <div>
+                  <h4>Unit 4: Teeth: Not Just for Eating</h4>
+                  <dl>
+                    <dt>Grammar</dt>
+                    <dd><b>Modals of certainty</b> (B1)</dd>
+                    <dt>Speaking</dt>
+                    <dd>Comparing things</dd>
+                    <dt>Reading</dt>
+                    <dd>Informational; using visuals</dd>
+                  </dl>
+                </div>
               </div>
-              <div>
-                <h4>Unit 4: Teeth: Not Just for Eating</h4>
-                <dl>
-                  <dt>Grammar</dt>
-                  <dd><b>Modals of certainty</b> (B1)</dd>
-                  <dt>Speaking</dt>
-                  <dd>Comparing things</dd>
-                  <dt>Reading</dt>
-                  <dd>Informational; using visuals</dd>
-                </dl>
+              <h4 class="project">Writing project: report</h4>
+              <div class="goals-by-aim">
+                <div class="easier">
+                  <h4>Easier, A2</h4>
+                  <span class="descriptor"><span lang="en">Can produce simple texts on familiar subjects of interest, linking sentences with connectors like “and”, “because” or “then”.</span><span lang="fr">Peut produire des textes simples sur des sujets d’intérêt familiers, en liant les phrases avec des connecteurs tels que « et », « parce que », « ensuite ».</span> <span class="number">#366</span></span>
+                </div>
+                <div class="on-level">
+                  <h4>On level, B1</h4>
+                  <span class="descriptor"><span lang="en">Can produce very brief reports in a standard conventionalised format, which pass on routine factual information and state reasons for actions.</span><span lang="fr">Peut produire des rapports très courts de forme standard conventionnelle pour transmettre des informations factuelles courantes et justifier des actions.</span> <span class="number">#364</span></span>
+                </div>
+                <div class="harder">
+                  <h4>Harder, B2</h4>
+                  <span class="descriptor"><span lang="en">Can synthesise information and arguments from a number of sources.</span><span lang="fr">Peut synthétiser des informations et des arguments issus de sources diverses.</span> <span class="number">#360</span></span>
+                </div>
               </div>
-            </div>
-            <h4 class="project">Writing project: report</h4>
-            <div class="goals-by-aim">
-              <div class="easier">
-                <h4>Easier, A2</h4>
-                <span class="descriptor"><span lang="en">Can produce simple texts on familiar subjects of interest, linking sentences with connectors like “and”, “because” or “then”.</span><span lang="fr">Peut produire des textes simples sur des sujets d’intérêt familiers, en liant les phrases avec des connecteurs tels que « et », « parce que », « ensuite ».</span> <span class="number">#366</span></span>
-              </div>
-              <div class="on-level">
-                <h4>On level, B1</h4>
-                <span class="descriptor"><span lang="en">Can produce very brief reports in a standard conventionalised format, which pass on routine factual information and state reasons for actions.</span><span lang="fr">Peut produire des rapports très courts de forme standard conventionnelle pour transmettre des informations factuelles courantes et justifier des actions.</span> <span class="number">#364</span></span>
-              </div>
-              <div class="harder">
-                <h4>Harder, B2</h4>
-                <span class="descriptor"><span lang="en">Can synthesise information and arguments from a number of sources.</span><span lang="fr">Peut synthétiser des informations et des arguments issus de sources diverses.</span> <span class="number">#360</span></span>
-              </div>
-            </div>
-          </article>
+            </article>
 
-          <article class="theme">
-            <h3>3. Why are wheels important?</h3>
-            <div class="units">
-              <div>
-                <h4>Unit 5: A Revolution in History</h4>
-                <dl>
-                  <dt>Grammar</dt>
-                  <dd><b>Future with will and going to</b> (A2)</dd>
-                  <dt>Speaking</dt>
-                  <dd>Planning a trip</dd>
-                  <dt>Reading</dt>
-                  <dd>Informational; re-reading</dd>
-                </dl>
+            <article class="theme">
+              <h3>3. Why are wheels important?</h3>
+              <div class="units">
+                <div>
+                  <h4>Unit 5: A Revolution in History</h4>
+                  <dl>
+                    <dt>Grammar</dt>
+                    <dd><b>Future with will and going to</b> (A2)</dd>
+                    <dt>Speaking</dt>
+                    <dd>Planning a trip</dd>
+                    <dt>Reading</dt>
+                    <dd>Informational; re-reading</dd>
+                  </dl>
+                </div>
+                <div>
+                  <h4>Unit 6: Planet SinRota</h4>
+                  <dl>
+                    <dt>Grammar</dt>
+                    <dd><b>Present continuous for the future</b> (A2)</dd>
+                    <dt>Speaking</dt>
+                    <dd>Giving advice</dd>
+                    <dt>Reading</dt>
+                    <dd>Science fiction; drawing conclusions</dd>
+                  </dl>
+                </div>
               </div>
-              <div>
-                <h4>Unit 6: Planet SinRota</h4>
-                <dl>
-                  <dt>Grammar</dt>
-                  <dd><b>Present continuous for the future</b> (A2)</dd>
-                  <dt>Speaking</dt>
-                  <dd>Giving advice</dd>
-                  <dt>Reading</dt>
-                  <dd>Science fiction; drawing conclusions</dd>
-                </dl>
+              <h4 class="project">Writing project: opinion essay</h4>
+              <div class="goals-by-aim">
+                <div class="easier">
+                  <h4>Easier, A2</h4>
+                  <span class="descriptor"><span lang="en">Can give their impressions and opinions about topics of personal interest (e.g. lifestyles and culture, stories), using basic everyday vocabulary and expressions.</span><span lang="fr">Peut donner ses impressions et son opinion sur des sujets d’intérêt personnel (par ex. les modes de vie et la culture, les histoires) en utilisant un vocabulaire et des expressions de tous les jours.</span> <span class="number">#367</span></span>
+                </div>
+                <div class="on-level">
+                  <h4>On level, B1+</h4>
+                  <span class="descriptor"><span lang="en">Can produce a text on a topical subject of personal interest, using simple language to list advantages and disadvantages, and give and justify their opinion.</span><span lang="fr">Peut produire un texte sur un sujet en rapport avec son centre d’intérêt, en utilisant un langage simple pour lister les avantages et les inconvénients, donner et justifier son opinion.</span> <span class="number">#362</span></span>
+                </div>
+                <div class="harder">
+                  <h4>Harder, B2</h4>
+                  <span class="descriptor"><span lang="en">Can produce an essay or report which develops an argument, giving reasons in support of or against a particular point of view and explaining the advantages and disadvantages of various options.</span><span lang="fr">Peut produire un essai ou un rapport qui développe une argumentation en apportant des justifications pour ou contre un point de vue particulier et en expliquant les avantages et les inconvénients de différentes options.</span> <span class="number">#359</span></span>
+                </div>
               </div>
-            </div>
-            <h4 class="project">Writing project: opinion essay</h4>
-            <div class="goals-by-aim">
-              <div class="easier">
-                <h4>Easier, A2</h4>
-                <span class="descriptor"><span lang="en">Can give their impressions and opinions about topics of personal interest (e.g. lifestyles and culture, stories), using basic everyday vocabulary and expressions.</span><span lang="fr">Peut donner ses impressions et son opinion sur des sujets d’intérêt personnel (par ex. les modes de vie et la culture, les histoires) en utilisant un vocabulaire et des expressions de tous les jours.</span> <span class="number">#367</span></span>
-              </div>
-              <div class="on-level">
-                <h4>On level, B1+</h4>
-                <span class="descriptor"><span lang="en">Can produce a text on a topical subject of personal interest, using simple language to list advantages and disadvantages, and give and justify their opinion.</span><span lang="fr">Peut produire un texte sur un sujet en rapport avec son centre d’intérêt, en utilisant un langage simple pour lister les avantages et les inconvénients, donner et justifier son opinion.</span> <span class="number">#362</span></span>
-              </div>
-              <div class="harder">
-                <h4>Harder, B2</h4>
-                <span class="descriptor"><span lang="en">Can produce an essay or report which develops an argument, giving reasons in support of or against a particular point of view and explaining the advantages and disadvantages of various options.</span><span lang="fr">Peut produire un essai ou un rapport qui développe une argumentation en apportant des justifications pour ou contre un point de vue particulier et en expliquant les avantages et les inconvénients de différentes options.</span> <span class="number">#359</span></span>
-              </div>
-            </div>
-          </article>
+            </article>
 
-          <article class="theme">
-            <h3>4. How do animals communicate?</h3>
-            <div class="units">
-              <div>
-                <h4>Unit 7: Magdi and the Dolphin</h4>
-                <dl>
-                  <dt>Grammar</dt>
-                  <dd><b>Reported speech with said that</b> (B1)</dd>
-                  <dt>Speaking</dt>
-                  <dd>Asking for clarification</dd>
-                  <dt>Reading</dt>
-                  <dd>Narrative fiction; character</dd>
-                </dl>
+            <article class="theme">
+              <h3>4. How do animals communicate?</h3>
+              <div class="units">
+                <div>
+                  <h4>Unit 7: Magdi and the Dolphin</h4>
+                  <dl>
+                    <dt>Grammar</dt>
+                    <dd><b>Reported speech with said that</b> (B1)</dd>
+                    <dt>Speaking</dt>
+                    <dd>Asking for clarification</dd>
+                    <dt>Reading</dt>
+                    <dd>Narrative fiction; character</dd>
+                  </dl>
+                </div>
+                <div>
+                  <h4>Unit 8: Chatterboxes</h4>
+                  <dl>
+                    <dt>Grammar</dt>
+                    <dd><b>Reported speech with told or asked</b> (B1)</dd>
+                    <dt>Speaking</dt>
+                    <dd>Summarising what you have learned</dd>
+                    <dt>Reading</dt>
+                    <dd>Article; asking questions</dd>
+                  </dl>
+                </div>
               </div>
-              <div>
-                <h4>Unit 8: Chatterboxes</h4>
-                <dl>
-                  <dt>Grammar</dt>
-                  <dd><b>Reported speech with told or asked</b> (B1)</dd>
-                  <dt>Speaking</dt>
-                  <dd>Summarising what you have learned</dd>
-                  <dt>Reading</dt>
-                  <dd>Article; asking questions</dd>
-                </dl>
+              <h4 class="project">Writing project: descriptive essay</h4>
+              <div class="goals-by-aim">
+                <div class="easier">
+                  <h4>Easier, A2+</h4>
+                  <span class="descriptor"><span lang="en">Can describe everyday aspects of their environment e.g. people, places, a job or study experience in linked sentences.</span><span lang="fr">Peut décrire les aspects quotidiens de son environnement, par exemple les gens, les lieux, le travail ou les études, avec des phrases reliées entre elles.</span> <span class="number">#339</span></span>
+                </div>
+                <div class="on-level">
+                  <h4>On level, B1</h4>
+                  <span class="descriptor"><span lang="en">Can give straightforward, detailed descriptions on a range of familiar subjects within their field of interest.</span><span lang="fr">Peut faire des descriptions détaillées non complexes sur une gamme étendue de sujets familiers dans le cadre de son domaine d’intérêt.</span> <span class="number">#335</span></span>
+                </div>
+                <div class="harder">
+                  <h4>Harder, B2</h4>
+                  <span class="descriptor"><span lang="en">Can give clear, detailed descriptions on a variety of subjects related to their field of interest.</span><span lang="fr">Peut faire des descriptions claires et détaillées sur une variété de sujets en rapport avec son domaine d’intérêt.</span> <span class="number">#331</span></span>
+                </div>
               </div>
-            </div>
-            <h4 class="project">Writing project: descriptive essay</h4>
-            <div class="goals-by-aim">
-              <div class="easier">
-                <h4>Easier, A2+</h4>
-                <span class="descriptor"><span lang="en">Can describe everyday aspects of their environment e.g. people, places, a job or study experience in linked sentences.</span><span lang="fr">Peut décrire les aspects quotidiens de son environnement, par exemple les gens, les lieux, le travail ou les études, avec des phrases reliées entre elles.</span> <span class="number">#339</span></span>
-              </div>
-              <div class="on-level">
-                <h4>On level, B1</h4>
-                <span class="descriptor"><span lang="en">Can give straightforward, detailed descriptions on a range of familiar subjects within their field of interest.</span><span lang="fr">Peut faire des descriptions détaillées non complexes sur une gamme étendue de sujets familiers dans le cadre de son domaine d’intérêt.</span> <span class="number">#335</span></span>
-              </div>
-              <div class="harder">
-                <h4>Harder, B2</h4>
-                <span class="descriptor"><span lang="en">Can give clear, detailed descriptions on a variety of subjects related to their field of interest.</span><span lang="fr">Peut faire des descriptions claires et détaillées sur une variété de sujets en rapport avec son domaine d’intérêt.</span> <span class="number">#331</span></span>
-              </div>
-            </div>
-          </article>
+            </article>
 
-          <article class="theme">
-            <h3>5. What do different cultures give to the world?</h3>
-            <div class="units">
-              <div>
-                <h4>Unit 9: Journey Back in Time</h4>
-                <dl>
-                  <dt>Grammar</dt>
-                  <dd><b>Questions</b> (A1–A2)</dd>
-                  <dt>Speaking</dt>
-                  <dd>Using question words</dd>
-                  <dt>Reading</dt>
-                  <dd>Historical narrative; main idea and details</dd>
-                </dl>
+            <article class="theme">
+              <h3>5. What do different cultures give to the world?</h3>
+              <div class="units">
+                <div>
+                  <h4>Unit 9: Journey Back in Time</h4>
+                  <dl>
+                    <dt>Grammar</dt>
+                    <dd><b>Questions</b> (A1–A2)</dd>
+                    <dt>Speaking</dt>
+                    <dd>Using question words</dd>
+                    <dt>Reading</dt>
+                    <dd>Historical narrative; main idea and details</dd>
+                  </dl>
+                </div>
+                <div>
+                  <h4>Unit 10: Choco Choco Boom Boom!</h4>
+                  <dl>
+                    <dt>Grammar</dt>
+                    <dd><b>Short answers</b> (A1–A2)</dd>
+                    <dt>Speaking</dt>
+                    <dd>Making suggestions</dd>
+                    <dt>Reading</dt>
+                    <dd>Fantasy; visualising</dd>
+                  </dl>
+                </div>
               </div>
-              <div>
-                <h4>Unit 10: Choco Choco Boom Boom!</h4>
-                <dl>
-                  <dt>Grammar</dt>
-                  <dd><b>Short answers</b> (A1–A2)</dd>
-                  <dt>Speaking</dt>
-                  <dd>Making suggestions</dd>
-                  <dt>Reading</dt>
-                  <dd>Fantasy; visualising</dd>
-                </dl>
+              <h4 class="project">Writing project: travel brochure</h4>
+              <div class="goals-by-aim">
+                <div class="easier">
+                  <h4>Easier, A2+</h4>
+                  <span class="descriptor"><span lang="en">Can describe everyday aspects of their environment e.g. people, places, a job or study experience in linked sentences.</span><span lang="fr">Peut décrire les aspects quotidiens de son environnement, par exemple les gens, les lieux, le travail ou les études, avec des phrases reliées entre elles.</span> <span class="number">#339</span></span>
+                </div>
+                <div class="on-level">
+                  <h4>On level, B1</h4>
+                  <span class="descriptor"><span lang="en">Can present a topic in a short report or poster, using photographs and short blocks of text.</span><span lang="fr">Peut présenter un sujet dans un court rapport ou une affiche en y intégrant des illustrations, des photos ainsi que des textes courts.</span> <span class="number">#365</span></span>
+                </div>
+                <div class="harder">
+                  <h4>Harder, B2</h4>
+                  <span class="descriptor"><span lang="en">Can give clear, detailed descriptions on a variety of subjects related to their field of interest.</span><span lang="fr">Peut faire des descriptions claires et détaillées sur une variété de sujets en rapport avec son domaine d’intérêt.</span> <span class="number">#331</span></span>
+                </div>
               </div>
-            </div>
-            <h4 class="project">Writing project: travel brochure</h4>
-            <div class="goals-by-aim">
-              <div class="easier">
-                <h4>Easier, A2+</h4>
-                <span class="descriptor"><span lang="en">Can describe everyday aspects of their environment e.g. people, places, a job or study experience in linked sentences.</span><span lang="fr">Peut décrire les aspects quotidiens de son environnement, par exemple les gens, les lieux, le travail ou les études, avec des phrases reliées entre elles.</span> <span class="number">#339</span></span>
-              </div>
-              <div class="on-level">
-                <h4>On level, B1</h4>
-                <span class="descriptor"><span lang="en">Can present a topic in a short report or poster, using photographs and short blocks of text.</span><span lang="fr">Peut présenter un sujet dans un court rapport ou une affiche en y intégrant des illustrations, des photos ainsi que des textes courts.</span> <span class="number">#365</span></span>
-              </div>
-              <div class="harder">
-                <h4>Harder, B2</h4>
-                <span class="descriptor"><span lang="en">Can give clear, detailed descriptions on a variety of subjects related to their field of interest.</span><span lang="fr">Peut faire des descriptions claires et détaillées sur une variété de sujets en rapport avec son domaine d’intérêt.</span> <span class="number">#331</span></span>
-              </div>
-            </div>
-          </article>
+            </article>
 
-          <article class="theme">
-            <h3>6. Why are mountains important?</h3>
-            <div class="units">
-              <div>
-                <h4>Unit 11: What’s So Good about Mountains?</h4>
-                <dl>
-                  <dt>Grammar</dt>
-                  <dd><b>Passive</b> (B1)</dd>
-                  <dt>Speaking</dt>
-                  <dd>Interviewing</dd>
-                  <dt>Reading</dt>
-                  <dd>Informational; cause and effect</dd>
-                </dl>
+            <article class="theme">
+              <h3>6. Why are mountains important?</h3>
+              <div class="units">
+                <div>
+                  <h4>Unit 11: What’s So Good about Mountains?</h4>
+                  <dl>
+                    <dt>Grammar</dt>
+                    <dd><b>Passive</b> (B1)</dd>
+                    <dt>Speaking</dt>
+                    <dd>Interviewing</dd>
+                    <dt>Reading</dt>
+                    <dd>Informational; cause and effect</dd>
+                  </dl>
+                </div>
+                <div>
+                  <h4>Unit 12: The Lost Explorer</h4>
+                  <dl>
+                    <dt>Grammar</dt>
+                    <dd><b>Past passive</b> (B1)</dd>
+                    <dt>Speaking</dt>
+                    <dd>Asking for advice</dd>
+                    <dt>Reading</dt>
+                    <dd>Story; the five ws</dd>
+                  </dl>
+                </div>
               </div>
-              <div>
-                <h4>Unit 12: The Lost Explorer</h4>
-                <dl>
-                  <dt>Grammar</dt>
-                  <dd><b>Past passive</b> (B1)</dd>
-                  <dt>Speaking</dt>
-                  <dd>Asking for advice</dd>
-                  <dt>Reading</dt>
-                  <dd>Story; the five ws</dd>
-                </dl>
+              <h4 class="project">Writing project: story</h4>
+              <div class="goals-by-aim">
+                <div class="easier">
+                  <h4>Easier, A2+</h4>
+                  <span class="descriptor"><span lang="en">Can tell a simple story (e.g. about events on a holiday or about life in the distant future).</span><span lang="fr">Peut raconter une histoire simple (par ex. sur des événements lors de vacances ou sur la vie dans un avenir lointain).</span> <span class="number">#341</span></span>
+                </div>
+                <div class="on-level">
+                  <h4>On level, B1</h4>
+                  <span class="descriptor"><span lang="en">Can narrate a story.</span><span lang="fr">Peut raconter une histoire.</span> <span class="number">#338</span></span>
+                </div>
+                <div class="harder">
+                  <h4>Harder, B2+</h4>
+                  <span class="descriptor"><span lang="en">Can give clear, detailed descriptions of real or imaginary events and experiences marking the relationship between ideas in clear connected text, and following established conventions of the genre concerned.</span><span lang="fr">Peut faire des descriptions élaborées d’événements et d’expériences réels ou imaginaires en indiquant la relation entre les idées d’un texte bien structuré et en respectant les règles du genre en question.</span> <span class="number">#330</span></span>
+                </div>
               </div>
-            </div>
-            <h4 class="project">Writing project: story</h4>
-            <div class="goals-by-aim">
-              <div class="easier">
-                <h4>Easier, A2+</h4>
-                <span class="descriptor"><span lang="en">Can tell a simple story (e.g. about events on a holiday or about life in the distant future).</span><span lang="fr">Peut raconter une histoire simple (par ex. sur des événements lors de vacances ou sur la vie dans un avenir lointain).</span> <span class="number">#341</span></span>
-              </div>
-              <div class="on-level">
-                <h4>On level, B1</h4>
-                <span class="descriptor"><span lang="en">Can narrate a story.</span><span lang="fr">Peut raconter une histoire.</span> <span class="number">#338</span></span>
-              </div>
-              <div class="harder">
-                <h4>Harder, B2+</h4>
-                <span class="descriptor"><span lang="en">Can give clear, detailed descriptions of real or imaginary events and experiences marking the relationship between ideas in clear connected text, and following established conventions of the genre concerned.</span><span lang="fr">Peut faire des descriptions élaborées d’événements et d’expériences réels ou imaginaires en indiquant la relation entre les idées d’un texte bien structuré et en respectant les règles du genre en question.</span> <span class="number">#330</span></span>
-              </div>
-            </div>
-          </article>
+            </article>
 
-          <article class="theme">
-            <h3>7. Why do we use money?</h3>
-            <div class="units">
-              <div>
-                <h4>Unit 13: The Sound of Money and the Smell of Soup</h4>
-                <dl>
-                  <dt>Grammar</dt>
-                  <dd><b>Adjectives and adverbs</b> (B1)</dd>
-                  <dt>Speaking</dt>
-                  <dd>Talking about future plans</dd>
-                  <dt>Reading</dt>
-                  <dd>Folktale; summarising</dd>
-                </dl>
+            <article class="theme">
+              <h3>7. Why do we use money?</h3>
+              <div class="units">
+                <div>
+                  <h4>Unit 13: The Sound of Money and the Smell of Soup</h4>
+                  <dl>
+                    <dt>Grammar</dt>
+                    <dd><b>Adjectives and adverbs</b> (B1)</dd>
+                    <dt>Speaking</dt>
+                    <dd>Talking about future plans</dd>
+                    <dt>Reading</dt>
+                    <dd>Folktale; summarising</dd>
+                  </dl>
+                </div>
+                <div>
+                  <h4>Unit 14: The History of Money</h4>
+                  <dl>
+                    <dt>Grammar</dt>
+                    <dd><b>Unreal conditional</b> (B1)</dd>
+                    <dt>Speaking</dt>
+                    <dd>Talking about money</dd>
+                    <dt>Reading</dt>
+                    <dd>Website article; compare and contrast</dd>
+                  </dl>
+                </div>
               </div>
-              <div>
-                <h4>Unit 14: The History of Money</h4>
-                <dl>
-                  <dt>Grammar</dt>
-                  <dd><b>Unreal conditional</b> (B1)</dd>
-                  <dt>Speaking</dt>
-                  <dd>Talking about money</dd>
-                  <dt>Reading</dt>
-                  <dd>Website article; compare and contrast</dd>
-                </dl>
+              <h4 class="project">Writing project: summary</h4>
+              <div class="goals-by-aim">
+                <div class="easier">
+                  <h4>Easier, A2+</h4>
+                  <span class="descriptor"><span lang="en">Can pick out and reproduce key words and phrases or short sentences from a short text within the learner’s limited competence and experience.</span><span lang="fr">Peut prélever et reproduire des mots et des expressions-clés ou de courts énoncés dans un texte court qui reste dans les limites de sa compétence et de son expérience.</span> <span class="number">#847</span></span>
+                </div>
+                <div class="on-level">
+                  <h4>On level, B1</h4>
+                  <span class="descriptor"><span lang="en">Can summarise in writing (in Language B) the main points made in straightforward, informational texts (in Language A) on subjects that are of personal or current interest, <mark>provided oral texts are clearly articulated</mark>.</span><span lang="fr">Peut résumer par écrit (en langue B), les points principaux de textes informatifs explicites (en langue A), sur des thèmes d’ordre personnel et général, <mark>à condition qu’ils soient clairement énoncés</mark>.</span> <span class="number">#844</span></span>
+                </div>
+                <div class="harder">
+                  <h4>Harder, B2</h4>
+                  <span class="descriptor"><span lang="en">Can summarise in writing (in Language B) the main content of complex texts (in Language A) on subjects related to their fields of interest and specialisation.</span><span lang="fr">Peut résumer par écrit, (en langue B), l’essentiel du contenu de textes complexes (en langue A), sur des sujets liés à ses domaines d’intérêt et de spécialisation.</span> <span class="number">#842</span></span>
+                </div>
               </div>
-            </div>
-            <h4 class="project">Writing project: summary</h4>
-            <div class="goals-by-aim">
-              <div class="easier">
-                <h4>Easier, A2+</h4>
-                <span class="descriptor"><span lang="en">Can pick out and reproduce key words and phrases or short sentences from a short text within the learner’s limited competence and experience.</span><span lang="fr">Peut prélever et reproduire des mots et des expressions-clés ou de courts énoncés dans un texte court qui reste dans les limites de sa compétence et de son expérience.</span> <span class="number">#847</span></span>
-              </div>
-              <div class="on-level">
-                <h4>On level, B1</h4>
-                <span class="descriptor"><span lang="en">Can summarise in writing (in Language B) the main points made in straightforward, informational texts (in Language A) on subjects that are of personal or current interest, <mark>provided oral texts are clearly articulated</mark>.</span><span lang="fr">Peut résumer par écrit (en langue B), les points principaux de textes informatifs explicites (en langue A), sur des thèmes d’ordre personnel et général, <mark>à condition qu’ils soient clairement énoncés</mark>.</span> <span class="number">#844</span></span>
-              </div>
-              <div class="harder">
-                <h4>Harder, B2</h4>
-                <span class="descriptor"><span lang="en">Can summarise in writing (in Language B) the main content of complex texts (in Language A) on subjects related to their fields of interest and specialisation.</span><span lang="fr">Peut résumer par écrit, (en langue B), l’essentiel du contenu de textes complexes (en langue A), sur des sujets liés à ses domaines d’intérêt et de spécialisation.</span> <span class="number">#842</span></span>
-              </div>
-            </div>
-          </article>
+            </article>
 
-          <article class="theme">
-            <h3>8. How do we express ourselves?</h3>
-            <div class="units">
-              <div>
-                <h4>Unit 15: One Man’s Self-Expression</h4>
-                <dl>
-                  <dt>Grammar</dt>
-                  <dd><b>Sense verb + adjective</b> (Not listed)</dd>
-                  <dt>Speaking</dt>
-                  <dd>Explaining your opinions</dd>
-                  <dt>Reading</dt>
-                  <dd>Informational; taking notes</dd>
-                </dl>
+            <article class="theme">
+              <h3>8. How do we express ourselves?</h3>
+              <div class="units">
+                <div>
+                  <h4>Unit 15: One Man’s Self-Expression</h4>
+                  <dl>
+                    <dt>Grammar</dt>
+                    <dd><b>Sense verb + adjective</b> (Not listed)</dd>
+                    <dt>Speaking</dt>
+                    <dd>Explaining your opinions</dd>
+                    <dt>Reading</dt>
+                    <dd>Informational; taking notes</dd>
+                  </dl>
+                </div>
+                <div>
+                  <h4>Unit 16: The Tempest</h4>
+                  <dl>
+                    <dt>Grammar</dt>
+                    <dd><b>Infinitive as subject</b> (Not listed)</dd>
+                    <dt>Speaking</dt>
+                    <dd>Expressing thanks</dd>
+                    <dt>Reading</dt>
+                    <dd>Scene from a play; making connections</dd>
+                  </dl>
+                </div>
               </div>
-              <div>
-                <h4>Unit 16: The Tempest</h4>
-                <dl>
-                  <dt>Grammar</dt>
-                  <dd><b>Infinitive as subject</b> (Not listed)</dd>
-                  <dt>Speaking</dt>
-                  <dd>Expressing thanks</dd>
-                  <dt>Reading</dt>
-                  <dd>Scene from a play; making connections</dd>
-                </dl>
+              <h4 class="project">Writing project: scene from a play <span class="number">(nearest CEFR match)</span></h4>
+              <div class="goals-by-aim">
+                <div class="easier">
+                  <h4>Easier, A2</h4>
+                  <span class="descriptor"><span lang="en">Can compose an introduction to a story or continue a story, <mark>provided they can consult a dictionary and references </mark>(e.g. tables of verb tenses in a course book).</span><span lang="fr">Peut imaginer le début d’une histoire ou en continuer une, <mark>à condition de pouvoir consulter un dictionnaire et des ouvrages de référence </mark>(par ex. les tables de conjugaisons dans un manuel scolaire).</span> <span class="number">#345</span></span>
+                </div>
+                <div class="on-level">
+                  <h4>On level, B1</h4>
+                  <span class="descriptor"><span lang="en">Can narrate a story.</span><span lang="fr">Peut raconter une histoire.</span> <span class="number">#338</span></span>
+                </div>
+                <div class="harder">
+                  <h4>Harder, B2+</h4>
+                  <span class="descriptor"><span lang="en">Can give clear, detailed descriptions of real or imaginary events and experiences marking the relationship between ideas in clear connected text, and following established conventions of the genre concerned.</span><span lang="fr">Peut faire des descriptions élaborées d’événements et d’expériences réels ou imaginaires en indiquant la relation entre les idées d’un texte bien structuré et en respectant les règles du genre en question.</span> <span class="number">#330</span></span>
+                </div>
               </div>
-            </div>
-            <h4 class="project">Writing project: scene from a play <span class="number">(nearest CEFR match)</span></h4>
-            <div class="goals-by-aim">
-              <div class="easier">
-                <h4>Easier, A2</h4>
-                <span class="descriptor"><span lang="en">Can compose an introduction to a story or continue a story, <mark>provided they can consult a dictionary and references </mark>(e.g. tables of verb tenses in a course book).</span><span lang="fr">Peut imaginer le début d’une histoire ou en continuer une, <mark>à condition de pouvoir consulter un dictionnaire et des ouvrages de référence </mark>(par ex. les tables de conjugaisons dans un manuel scolaire).</span> <span class="number">#345</span></span>
-              </div>
-              <div class="on-level">
-                <h4>On level, B1</h4>
-                <span class="descriptor"><span lang="en">Can narrate a story.</span><span lang="fr">Peut raconter une histoire.</span> <span class="number">#338</span></span>
-              </div>
-              <div class="harder">
-                <h4>Harder, B2+</h4>
-                <span class="descriptor"><span lang="en">Can give clear, detailed descriptions of real or imaginary events and experiences marking the relationship between ideas in clear connected text, and following established conventions of the genre concerned.</span><span lang="fr">Peut faire des descriptions élaborées d’événements et d’expériences réels ou imaginaires en indiquant la relation entre les idées d’un texte bien structuré et en respectant les règles du genre en question.</span> <span class="number">#330</span></span>
-              </div>
-            </div>
-          </article>
+            </article>
 
-          <article class="theme">
-            <h3>9. Why do we make buildings?</h3>
-            <div class="units">
-              <div>
-                <h4>Unit 17: The World’s Most Extraordinary Buildings</h4>
-                <dl>
-                  <dt>Grammar</dt>
-                  <dd><b>A, an, the and no article</b> (A2)</dd>
-                  <dt>Speaking</dt>
-                  <dd>Giving reasons</dd>
-                  <dt>Reading</dt>
-                  <dd>Magazine article; sequence of events</dd>
-                </dl>
+            <article class="theme">
+              <h3>9. Why do we make buildings?</h3>
+              <div class="units">
+                <div>
+                  <h4>Unit 17: The World’s Most Extraordinary Buildings</h4>
+                  <dl>
+                    <dt>Grammar</dt>
+                    <dd><b>A, an, the and no article</b> (A2)</dd>
+                    <dt>Speaking</dt>
+                    <dd>Giving reasons</dd>
+                    <dt>Reading</dt>
+                    <dd>Magazine article; sequence of events</dd>
+                  </dl>
+                </div>
+                <div>
+                  <h4>Unit 18: The Mystery of Peril Castle</h4>
+                  <dl>
+                    <dt>Grammar</dt>
+                    <dd><b>Review of tenses and future forms</b> (A2–B1)</dd>
+                    <dt>Speaking</dt>
+                    <dd>Accepting or refusing invitations</dd>
+                    <dt>Reading</dt>
+                    <dd>Mystery story; making predictions</dd>
+                  </dl>
+                </div>
               </div>
-              <div>
-                <h4>Unit 18: The Mystery of Peril Castle</h4>
-                <dl>
-                  <dt>Grammar</dt>
-                  <dd><b>Review of tenses and future forms</b> (A2–B1)</dd>
-                  <dt>Speaking</dt>
-                  <dd>Accepting or refusing invitations</dd>
-                  <dt>Reading</dt>
-                  <dd>Mystery story; making predictions</dd>
-                </dl>
+              <h4 class="project">Writing project: magazine article <span class="number">(nearest CEFR match)</span></h4>
+              <div class="goals-by-aim">
+                <div class="easier">
+                  <h4>Easier, A2</h4>
+                  <span class="descriptor"><span lang="en">Can produce simple texts on familiar subjects of interest, linking sentences with connectors like “and”, “because” or “then”.</span><span lang="fr">Peut produire des textes simples sur des sujets d’intérêt familiers, en liant les phrases avec des connecteurs tels que « et », « parce que », « ensuite ».</span> <span class="number">#366</span></span>
+                </div>
+                <div class="on-level">
+                  <h4>On level, B1+</h4>
+                  <span class="descriptor"><span lang="en">Can produce short, simple essays on topics of interest.</span><span lang="fr">Peut produire de courts essais simples sur des sujets d’intérêt général.</span> <span class="number">#361</span></span>
+                </div>
+                <div class="harder">
+                  <h4>Harder, B2</h4>
+                  <span class="descriptor"><span lang="en">Can synthesise information and arguments from a number of sources.</span><span lang="fr">Peut synthétiser des informations et des arguments issus de sources diverses.</span> <span class="number">#360</span></span>
+                </div>
               </div>
-            </div>
-            <h4 class="project">Writing project: magazine article <span class="number">(nearest CEFR match)</span></h4>
-            <div class="goals-by-aim">
-              <div class="easier">
-                <h4>Easier, A2</h4>
-                <span class="descriptor"><span lang="en">Can produce simple texts on familiar subjects of interest, linking sentences with connectors like “and”, “because” or “then”.</span><span lang="fr">Peut produire des textes simples sur des sujets d’intérêt familiers, en liant les phrases avec des connecteurs tels que « et », « parce que », « ensuite ».</span> <span class="number">#366</span></span>
-              </div>
-              <div class="on-level">
-                <h4>On level, B1+</h4>
-                <span class="descriptor"><span lang="en">Can produce short, simple essays on topics of interest.</span><span lang="fr">Peut produire de courts essais simples sur des sujets d’intérêt général.</span> <span class="number">#361</span></span>
-              </div>
-              <div class="harder">
-                <h4>Harder, B2</h4>
-                <span class="descriptor"><span lang="en">Can synthesise information and arguments from a number of sources.</span><span lang="fr">Peut synthétiser des informations et des arguments issus de sources diverses.</span> <span class="number">#360</span></span>
-              </div>
-            </div>
-          </article>
+            </article>
+          </div>
           <details>
             <summary>OD4 grammar, units 1 to 18 (what they should bring with them)</summary>
             <p class="aside">The copy was hard to read, so the unit order here is inferred.</p>
@@ -692,7 +695,7 @@
         <div class="band part">
           <div class="skill-cards" id="skill-cards">
 
-            <article class="skill-card listening" data-skill="L">
+            <article class="skill-card listening" id="card-listening" data-skill="L">
               <h2><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <use href="#icon-listening"/>
               </svg>Listening</h2>
@@ -700,7 +703,7 @@
               <div class="not-yet"></div>
             </article>
 
-            <article class="skill-card reading" data-skill="R">
+            <article class="skill-card reading" id="card-reading" data-skill="R">
               <h2><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <use href="#icon-reading"/>
               </svg>Reading</h2>
@@ -708,7 +711,7 @@
               <div class="not-yet"></div>
             </article>
 
-            <article class="skill-card speaking" data-skill="S">
+            <article class="skill-card speaking" id="card-speaking" data-skill="S">
               <h2><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <use href="#icon-speaking"/>
               </svg>Speaking</h2>
@@ -716,7 +719,7 @@
               <div class="not-yet"></div>
             </article>
 
-            <article class="skill-card writing" data-skill="W">
+            <article class="skill-card writing" id="card-writing" data-skill="W">
               <h2><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <use href="#icon-writing"/>
               </svg>Writing</h2>
@@ -936,6 +939,34 @@
         </div>
       </section>
     </main>
+    <aside class="companion" id="companion" aria-label="Audio walkthrough" hidden>
+      <div id="companion-text" hidden>
+        <div class="companion-head">
+          <p class="aside" id="companion-where"></p>
+          <button class="button" id="companion-close">Close</button>
+        </div>
+        <p id="companion-words"></p>
+      </div>
+      <div class="companion-controls">
+        <button class="companion-play" id="companion-play" aria-label="Play"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+          <path class="play" d="M7 4l13 8-13 8z"/>
+          <path class="pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/>
+        </svg></button>
+        <p id="companion-title">
+          <b></b>
+          <small></small>
+        </p>
+        <div class="choices" id="companion-steps" hidden>
+          <button data-by="-1">Back</button>
+          <button data-by="1">Next</button>
+        </div>
+        <div class="choices" id="companion-rate" role="group" aria-label="Speed">
+          <button data-rate="1">1×</button>
+          <button data-rate="1.5">1.5×</button>
+          <button data-rate="2">2×</button>
+        </div>
+      </div>
+    </aside>
     <footer class="band colophon">
       <div class="link-groups">
         <section>
@@ -1068,14 +1099,14 @@
                 <path d="M15.387 17.944l-2.089-4.116h-3.065L15.387 24l5.15-10.172h-3.066m-7.008-5.599l2.836 5.598h4.172L10.463 0l-7 13.828h4.169"/>
               </svg>
               <p>
-                <a href="https://www.strava.com/athletes/sina_heshmati">Strava</a>
-                <small>sina_heshmati</small>
+                <a href="https://www.strava.com/athletes/72432385">Strava</a>
+                <small>Sina K. Heshmati</small>
               </p>
             </li>
           </ul>
         </section>
       </div>
-      <p>Made with ♥ by <a href="https://github.com/sindoc">Sina K. Heshmati aka. SinDoc</a> as <a href="https://github.com/sindoc/tools4langteachers#licence-and-sources">Free Software</a></p>
+      <p>Made with ♥ by <a href="https://github.com/sindoc">Sina K. Heshmati aka. SinDoc</a> as <a href="https://github.com/sindoc/tools4langteachers#licence-and-sources">Free Software</a> · <a href="feed.xml">What is new (RSS)</a></p>
     </footer>
   </body>
 </html>

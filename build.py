@@ -8,6 +8,7 @@ Needs Python 3.9 and Java 8 or newer. The first run downloads Saxon-HE and Jing 
 
 import filecmp
 import hashlib
+import json
 import os
 import shutil
 import subprocess
@@ -61,6 +62,14 @@ def files(folder: Path) -> set:
     return {f.relative_to(folder) for f in folder.rglob("*") if f.is_file()}
 
 
+def unrecorded(site: Path) -> list:
+    """Lines of the audio companion without a recording of these words. The browser reads them."""
+    lines = json.loads((site / "data" / "companion.json").read_text(encoding="utf-8"))["lines"]
+    recorded = site / "audio" / "clips.json"
+    clips = json.loads(recorded.read_text(encoding="utf-8")) if recorded.exists() else {}
+    return [name for name, text in lines.items() if clips.get(name, {}).get("text") != text]
+
+
 def main() -> int:
     if sys.argv[1:] not in ([], ["--check"]):
         sys.exit(__doc__)
@@ -78,6 +87,10 @@ def main() -> int:
         print("Making      xslt/planner.xsl")
         java(jars, *saxon, "-xsl:xslt/planner.xsl", f"-o:{made / 'index.html'}")
         shutil.copytree(HERE / "web", made, dirs_exist_ok=True)
+
+        silent = unrecorded(made)
+        if silent:
+            print(f"Not recorded: {len(silent)} lines of the audio companion, such as {silent[0]}. Run narrate.py")
 
         new, old = files(made), files(SITE)
         changed = sorted(f for f in new | old

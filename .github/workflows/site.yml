@@ -22,8 +22,9 @@ jobs:
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: "21"}
       - run: python build.py
-      - run: python -m unittest tests.test_langlearning
+      - run: python -m unittest tests.test_langlearning tests.test_feed
       - run: node --test tests/search.test.mjs
+      - run: node --test tests/walkthrough.test.mjs
   deploy:
     needs: test
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

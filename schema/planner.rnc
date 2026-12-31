@@ -11,7 +11,7 @@ namespace xi      = "http://www.w3.org/2001/XInclude"
 namespace xlink   = "http://www.w3.org/1999/xlink"
 datatypes xsd = "http://www.w3.org/2001/XMLSchema-datatypes"
 
-start = planner | page | review | colophon | framework | summaries | scales | course | inventory | synonyms
+start = planner | page | review | companion | changes | colophon | framework | summaries | scales | course | inventory | synonyms
 
 # ── shared ────────────────────────────────────────────────────────────
 
@@ -35,6 +35,8 @@ planner =
     element db:info { title, element db:abstract { para } },
     element pages { (page | xinclude)+ },
     (review | xinclude),
+    (companion | xinclude),
+    (changes | xinclude),
     (colophon | xinclude),
     element content { xinclude+ }
   }
@@ -61,7 +63,53 @@ review =
     }+
   }
 
+# The audio companion: what it can say about a level, and a walkthrough for each tab.
+companion =
+  element companion {
+    element check { classroom, spoken }+,
+    element fit { attribute when { distance | "partly-below" }, spoken }+,
+    element plus { spoken },
+    element goals { spoken },
+    element goals-reached { spoken },
+    element guidance {
+      attribute level { main-level },
+      element who { spoken },
+      element teach { classroom, spoken }+,
+      element language { spoken },
+      element lesson { spoken }
+    }+,
+    element walkthrough {
+      attribute page { xsd:NCName },
+      attribute title { words },
+      element step {
+        attribute at { xsd:NCName },          # id of a part of the page
+        ( element say { spoken }
+        | element about {
+            attribute topic { "who" | "plus" | "fit" | "goals" | "language" | "lesson" }
+          }
+        | element about { attribute topic { "teach" }, classroom? }     # none: the skill to work on
+        | element about { attribute topic { "placed" | "check" }, classroom } )+
+      }+
+    }+
+  }
+
+classroom = attribute skill { classroom-skill }
+spoken    = xsd:token { minLength = "1" maxLength = "300" }             # short enough to read along
+
 # The foot of every page: links in groups, then who made it.
+# What changed, the newest first; for the RSS feed.
+changes =
+  element changes {
+    title, para,
+    element change {
+      attribute id { xsd:NCName },
+      attribute date { xsd:dateTime { pattern = ".*Z" } },
+      attribute version { xsd:token { pattern = "\d+\.\d+\.\d+" } }?,
+      attribute xlink:href { xsd:anyURI },
+      title, para+
+    }+
+  }
+
 colophon =
   element colophon {
     element links {

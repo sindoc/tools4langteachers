@@ -26,6 +26,12 @@
   <!-- a page of its own, for teachers who review the content -->
   <xi:include href="review.xml"/>
 
+  <!-- the spoken walkthrough of each tab -->
+  <xi:include href="companion.xml"/>
+
+  <!-- what changed, for the RSS feed -->
+  <xi:include href="changes.xml"/>
+
   <!-- the foot of every page -->
   <xi:include href="colophon.xml"/>
 

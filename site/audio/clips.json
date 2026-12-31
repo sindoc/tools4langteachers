@@ -1,0 +1,486 @@
+{
+ "placed-listening-pre-a1": {
+  "text": "Listening is set at Pre-A1.",
+  "seconds": 2.4
+ },
+ "placed-listening-a1": {
+  "text": "Listening is set at A1.",
+  "seconds": 2.3
+ },
+ "placed-listening-a2": {
+  "text": "Listening is set at A2.",
+  "seconds": 2.3
+ },
+ "placed-listening-a2plus": {
+  "text": "Listening is set at A2+.",
+  "seconds": 2.6
+ },
+ "placed-listening-b1": {
+  "text": "Listening is set at B1.",
+  "seconds": 2.3
+ },
+ "placed-listening-b1plus": {
+  "text": "Listening is set at B1+.",
+  "seconds": 2.6
+ },
+ "placed-listening-b2": {
+  "text": "Listening is set at B2.",
+  "seconds": 2.3
+ },
+ "placed-listening-b2plus": {
+  "text": "Listening is set at B2+.",
+  "seconds": 2.6
+ },
+ "placed-listening-c1": {
+  "text": "Listening is set at C1.",
+  "seconds": 2.2
+ },
+ "placed-listening-c2": {
+  "text": "Listening is set at C2.",
+  "seconds": 2.3
+ },
+ "placed-reading-pre-a1": {
+  "text": "Reading is set at Pre-A1.",
+  "seconds": 2.3
+ },
+ "placed-reading-a1": {
+  "text": "Reading is set at A1.",
+  "seconds": 2.2
+ },
+ "placed-reading-a2": {
+  "text": "Reading is set at A2.",
+  "seconds": 2.2
+ },
+ "placed-reading-a2plus": {
+  "text": "Reading is set at A2+.",
+  "seconds": 2.5
+ },
+ "placed-reading-b1": {
+  "text": "Reading is set at B1.",
+  "seconds": 2.2
+ },
+ "placed-reading-b1plus": {
+  "text": "Reading is set at B1+.",
+  "seconds": 2.5
+ },
+ "placed-reading-b2": {
+  "text": "Reading is set at B2.",
+  "seconds": 2.2
+ },
+ "placed-reading-b2plus": {
+  "text": "Reading is set at B2+.",
+  "seconds": 2.5
+ },
+ "placed-reading-c1": {
+  "text": "Reading is set at C1.",
+  "seconds": 2.1
+ },
+ "placed-reading-c2": {
+  "text": "Reading is set at C2.",
+  "seconds": 2.2
+ },
+ "placed-speaking-pre-a1": {
+  "text": "Speaking is set at Pre-A1.",
+  "seconds": 2.4
+ },
+ "placed-speaking-a1": {
+  "text": "Speaking is set at A1.",
+  "seconds": 2.3
+ },
+ "placed-speaking-a2": {
+  "text": "Speaking is set at A2.",
+  "seconds": 2.3
+ },
+ "placed-speaking-a2plus": {
+  "text": "Speaking is set at A2+.",
+  "seconds": 2.6
+ },
+ "placed-speaking-b1": {
+  "text": "Speaking is set at B1.",
+  "seconds": 2.3
+ },
+ "placed-speaking-b1plus": {
+  "text": "Speaking is set at B1+.",
+  "seconds": 2.6
+ },
+ "placed-speaking-b2": {
+  "text": "Speaking is set at B2.",
+  "seconds": 2.3
+ },
+ "placed-speaking-b2plus": {
+  "text": "Speaking is set at B2+.",
+  "seconds": 2.6
+ },
+ "placed-speaking-c1": {
+  "text": "Speaking is set at C1.",
+  "seconds": 2.2
+ },
+ "placed-speaking-c2": {
+  "text": "Speaking is set at C2.",
+  "seconds": 2.2
+ },
+ "placed-writing-pre-a1": {
+  "text": "Writing is set at Pre-A1.",
+  "seconds": 2.3
+ },
+ "placed-writing-a1": {
+  "text": "Writing is set at A1.",
+  "seconds": 2.2
+ },
+ "placed-writing-a2": {
+  "text": "Writing is set at A2.",
+  "seconds": 2.1
+ },
+ "placed-writing-a2plus": {
+  "text": "Writing is set at A2+.",
+  "seconds": 2.5
+ },
+ "placed-writing-b1": {
+  "text": "Writing is set at B1.",
+  "seconds": 2.2
+ },
+ "placed-writing-b1plus": {
+  "text": "Writing is set at B1+.",
+  "seconds": 2.5
+ },
+ "placed-writing-b2": {
+  "text": "Writing is set at B2.",
+  "seconds": 2.2
+ },
+ "placed-writing-b2plus": {
+  "text": "Writing is set at B2+.",
+  "seconds": 2.5
+ },
+ "placed-writing-c1": {
+  "text": "Writing is set at C1.",
+  "seconds": 2.1
+ },
+ "placed-writing-c2": {
+  "text": "Writing is set at C2.",
+  "seconds": 2.2
+ },
+ "check-listening": {
+  "text": "To check, play a short recording once or twice, then ask what it was about. If they catch the gist without your help, the level is about right.",
+  "seconds": 9.0
+ },
+ "check-reading": {
+  "text": "To check, give a short new text and ask for the main point in their own words. Reading aloud well is not the same as understanding.",
+  "seconds": 8.7
+ },
+ "check-speaking": {
+  "text": "To check, chat for three minutes about something they know. Listen for how long they keep going alone, not for how many mistakes they make.",
+  "seconds": 8.7
+ },
+ "check-writing": {
+  "text": "To check, look at something they wrote without help. Are the sentences single, joined with simple words, or built into a connected text?",
+  "seconds": 8.9
+ },
+ "fit-far-below": {
+  "text": "The yellow box says the book is too hard in places. Don’t push through it. Keep the topics if the student likes them, but replace the texts and tasks with easier ones.",
+  "seconds": 10.9
+ },
+ "fit-below": {
+  "text": "The yellow box says the book needs support. Teach the key words before each text, do the first task together, and use the easier project goals.",
+  "seconds": 9.6
+ },
+ "fit-partly-below": {
+  "text": "The yellow box says the book fits, with support. Use it as it is in the stronger skills, and prepare the way in the weaker ones: key words first, then a model to follow.",
+  "seconds": 11.2
+ },
+ "fit-at": {
+  "text": "The yellow box says the book is right for this student. Follow it, and put your energy into the skill that is lagging behind.",
+  "seconds": 7.9
+ },
+ "fit-above": {
+  "text": "The yellow box says the student is ready for the next book. If you stay with this one, choose the harder project goals and ask for reasons, not just answers.",
+  "seconds": 10.2
+ },
+ "plus": {
+  "text": "This is a plus level, the stronger half. The student does the same things, for longer and with less help. Teach as you would here, and borrow a little from the level above.",
+  "seconds": 10.8
+ },
+ "goals": {
+  "text": "These are the next goals. Choose one or two for this week, not all of them. Teach towards them, and tick a goal once you have seen the student do it more than once.",
+  "seconds": 9.6
+ },
+ "goals-reached": {
+  "text": "There is no higher goal for this skill. Keep it alive with real books, real films and real conversations, and give your time to the other skills.",
+  "seconds": 9.6
+ },
+ "who-pre-a1": {
+  "text": "Pre-A1 comes before the first level. This learner knows a few familiar words. Your job is to make English feel safe, with pictures, gestures, routines and patience.",
+  "seconds": 12.1
+ },
+ "teach-pre-a1-listening": {
+  "text": "For listening, speak slowly and show what you mean. Say a word, point to its picture, and let them point before they have to speak. Use the same few words every lesson.",
+  "seconds": 11.1
+ },
+ "teach-pre-a1-reading": {
+  "text": "For reading, put words beside pictures. Match labels to things, read a photo menu, find a time or a place in a very short note. Words first, sentences later.",
+  "seconds": 11.6
+ },
+ "teach-pre-a1-speaking": {
+  "text": "For speaking, teach a few whole phrases about name, family and home. Say them, say them together, then let the student try. A gesture counts as an answer.",
+  "seconds": 10.7
+ },
+ "teach-pre-a1-writing": {
+  "text": "For writing, begin with copying. Fill in a simple form with name, address and family, with a model beside it. Praise the finished form, not the perfect letters.",
+  "seconds": 10.8
+ },
+ "language-pre-a1": {
+  "text": "There is no grammar list this early. Teach words and set phrases: greetings, names, numbers and family. Grammar can wait until they have something to say.",
+  "seconds": 10.6
+ },
+ "lesson-pre-a1": {
+  "text": "Keep the lesson short and predictable. Greet in the same way each time, teach four to six words, play a matching game, and end with something they already know.",
+  "seconds": 10.6
+ },
+ "who-a1": {
+  "text": "At A1, the learner uses very simple phrases about themselves, and needs you to repeat and slow down. Your job is to give them small sentences that work at once.",
+  "seconds": 11.4
+ },
+ "teach-a1-listening": {
+  "text": "For listening, use very short recordings with clear pauses. Ask for one thing only, a place or a time. Play it again as often as they like. Hearing it twice is not cheating.",
+  "seconds": 12.1
+ },
+ "teach-a1-reading": {
+  "text": "For reading, choose postcards and short messages. Go one phrase at a time, and let them reread. Ask who, where and when, and accept one word as an answer.",
+  "seconds": 10.8
+ },
+ "teach-a1-speaking": {
+  "text": "For speaking, practise basic questions and answers in pairs. Give the start of the sentence, and wait. Count slowly to five before you help. Silence is thinking time.",
+  "seconds": 11.3
+ },
+ "teach-a1-writing": {
+  "text": "For writing, ask for three simple sentences about a pet, a friend or a favourite thing. Show a model, change the details together, then let them write their own.",
+  "seconds": 10.9
+ },
+ "language-a1": {
+  "text": "For A1, teach the small patterns that carry everything else: to be, there is, the present simple, and can. Take one pattern per lesson, and use it to say something true.",
+  "seconds": 11.7
+ },
+ "lesson-a1": {
+  "text": "One way to shape the lesson: warm up with last week’s words, show one new pattern in a picture or a story, practise it together, then let the student use it about their own life.",
+  "seconds": 11.5
+ },
+ "who-a2": {
+  "text": "At A2, the learner handles short, routine exchanges and links simple sentences. They can start, but they can’t keep going alone yet. Your job is to help them say one thing more.",
+  "seconds": 12.9
+ },
+ "teach-a2-listening": {
+  "text": "For listening, use short everyday talks: shopping, plans, directions. Before you play, ask what they expect to hear. Then listen for the outline, and only after that for details.",
+  "seconds": 12.3
+ },
+ "teach-a2-reading": {
+  "text": "For reading, use short letters and simple stories in common words. Teach them to guess a new word from the sentence around it, and to read on instead of stopping.",
+  "seconds": 10.4
+ },
+ "teach-a2-speaking": {
+  "text": "For speaking, ask one more question after every answer: why, when, who with? Give them phrases for joining in, and let them prepare for a minute before they talk.",
+  "seconds": 11.1
+ },
+ "teach-a2-writing": {
+  "text": "For writing, work on joining sentences with and, but and because. Start from a list of ideas, then connect them. Correct one kind of mistake at a time.",
+  "seconds": 10.4
+ },
+ "language-a2": {
+  "text": "For A2, teach the past simple, going to and will, comparing things, and should and have to. Practise them by describing people, places, and what happened yesterday.",
+  "seconds": 11.3
+ },
+ "lesson-a2": {
+  "text": "One way to shape the lesson: start with a real situation, collect the words they need, practise the exchange twice with different partners or roles, and finish by writing a short note about it.",
+  "seconds": 12.7
+ },
+ "who-b1": {
+  "text": "At B1, the learner gets the main point and copes with familiar topics unprepared. This is where independence begins. Your job is to help less, and ask for more.",
+  "seconds": 11.7
+ },
+ "teach-b1-listening": {
+  "text": "For listening, use clear talks and films where the pictures help. First listen for the main points, then ask how they know. Move gently towards news, and opinions they haven’t heard before.",
+  "seconds": 12.4
+ },
+ "teach-b1-reading": {
+  "text": "For reading, use factual texts on things they care about. Ask for the main idea first, then the detail. Show that we read a recipe, a story and an article in different ways.",
+  "seconds": 12.0
+ },
+ "teach-b1-speaking": {
+  "text": "For speaking, go from describing to explaining. Ask for an opinion, and then for a reason and an example. Let small mistakes pass while they talk, and come back to them after.",
+  "seconds": 11.9
+ },
+ "teach-b1-writing": {
+  "text": "For writing, move from sentences to paragraphs. One paragraph, one idea. Plan together, write alone, then read it aloud and ask: does each sentence lead to the next?",
+  "seconds": 11.7
+ },
+ "language-b1": {
+  "text": "For B1, teach the present perfect continuous, the second conditional, reported speech and the simple passive. Add words for cause, effect and contrast, and use them to give opinions.",
+  "seconds": 12.9
+ },
+ "lesson-b1": {
+  "text": "One way to shape the lesson: open with a big question, read or listen for ideas, notice one piece of language in the text, then use it to talk or write an answer to the question.",
+  "seconds": 12.4
+ },
+ "who-b2": {
+  "text": "At B2, the learner follows complex ideas and argues a view with reasons. They are fluent enough to hide their gaps. Your job is to stretch them: more precise, more organised, more natural.",
+  "seconds": 13.4
+ },
+ "teach-b2-listening": {
+  "text": "For listening, use longer talks and real interviews. Ask them to follow the argument: what is claimed, and what supports it? Then notice idioms, and what is meant but not said.",
+  "seconds": 12.1
+ },
+ "teach-b2-reading": {
+  "text": "For reading, let them choose longer texts, and read for a purpose. Ask what the writer thinks, and which words give it away. Look up less, and infer more.",
+  "seconds": 10.0
+ },
+ "teach-b2-speaking": {
+  "text": "For speaking, set up discussions and short presentations. Ask them to answer the other side, not only to give their own view. Make a recording, and let them hear one thing to improve.",
+  "seconds": 12.5
+ },
+ "teach-b2-writing": {
+  "text": "For writing, work on essays that weigh two sides and use more than one source. Spend real time on the plan. Then ask who the reader is, and adjust the tone.",
+  "seconds": 11.1
+ },
+ "language-b2": {
+  "text": "For B2, teach relative clauses, the passive in more tenses, the past perfect and mixed conditionals. Put them to work in justifying an opinion, speculating, and reviewing something.",
+  "seconds": 13.1
+ },
+ "lesson-b2": {
+  "text": "One way to shape the lesson: begin with a claim they can disagree with, gather evidence from two sources, debate it, and then write the strongest paragraph from what was said.",
+  "seconds": 11.3
+ },
+ "who-c1": {
+  "text": "At C1, the learner expresses themselves fluently, almost without effort, on complex subjects. Your job changes: less teaching of rules, more feedback on choice, tone and structure.",
+  "seconds": 12.9
+ },
+ "teach-c1-listening": {
+  "text": "For listening, use lectures, podcasts and lively conversation at natural speed. Ask about attitude and humour, and what a listener from that culture would understand between the lines.",
+  "seconds": 12.4
+ },
+ "teach-c1-reading": {
+  "text": "For reading, use demanding texts from outside their field, and some fiction. Compare two writers on one subject. How does each one build trust, or irony, or doubt?",
+  "seconds": 11.3
+ },
+ "teach-c1-speaking": {
+  "text": "For speaking, ask for presentations with a clear thread and a proper ending. Practise saying the same thing in three ways, and rephrasing smoothly when a word won’t come.",
+  "seconds": 11.4
+ },
+ "teach-c1-writing": {
+  "text": "For writing, take one text and rewrite it for another reader: a friend, a manager, a newspaper. Comment on the flow and the register before you comment on grammar.",
+  "seconds": 11.4
+ },
+ "language-c1": {
+  "text": "For C1, teach inversion for emphasis, mixed conditionals, and modals in the past. Work on hedging, conceding a point, and moving between formal and informal registers.",
+  "seconds": 12.3
+ },
+ "lesson-c1": {
+  "text": "One way to shape the lesson: study a strong example, name what makes it work, try the same moves on a new subject, and give feedback on just two choices that would lift it.",
+  "seconds": 11.3
+ },
+ "who-c2": {
+  "text": "At C2, the learner understands virtually everything and expresses fine shades of meaning. Your job is to be a good reader, a good listener, and an honest editor.",
+  "seconds": 11.4
+ },
+ "teach-c2-listening": {
+  "text": "For listening, use fast, natural talk of every kind: comedy, debate, regional accents. Discuss what was implied, and why it was funny, rude or kind.",
+  "seconds": 10.8
+ },
+ "teach-c2-reading": {
+  "text": "For reading, enjoy literature, essays and satire together. Look closely at a single paragraph, and ask what would be lost if one word were changed.",
+  "seconds": 10.2
+ },
+ "teach-c2-speaking": {
+  "text": "For speaking, talk as equals. Take on subtle subjects, and ask for the exact word. Notice how they recover when a sentence goes wrong, and praise it.",
+  "seconds": 10.3
+ },
+ "teach-c2-writing": {
+  "text": "For writing, edit as a colleague would. Ask for several points of view, each presented fairly, and kept apart from the student’s own. Then cut everything that does no work.",
+  "seconds": 11.8
+ },
+ "language-c2": {
+  "text": "The inventory stops at C1, so there is no list to follow here. Collect language from what the student reads and hears: idioms, collocations and fine differences in tone.",
+  "seconds": 12.2
+ },
+ "lesson-c2": {
+  "text": "One way to shape the lesson: let the student bring the text or the subject, discuss it in depth, and end with a short piece of writing that you edit together, line by line.",
+  "seconds": 11.4
+ },
+ "student-1-1": {
+  "text": "Welcome. Let’s plan the next lessons for one student, step by step. Start a new student with a nickname or initials, or stay with the one on the screen. Pause me whenever you need time.",
+  "seconds": 12.3
+ },
+ "student-2-1": {
+  "text": "Here are the four skills. For each one, tap the highest level that is true on most days, not on the best day. It is normal for the four to be different. Let’s take them one by one.",
+  "seconds": 12.1
+ },
+ "student-8-1": {
+  "text": "Now, how to teach. The skill marked “start here” is the lowest one, and the best place to begin.",
+  "seconds": 6.3
+ },
+ "student-10-1": {
+  "text": "Next, what language to teach. Check what the student already has before you teach anything new.",
+  "seconds": 6.1
+ },
+ "student-12-1": {
+  "text": "After a few lessons, come back and tick what you have seen. When most goals are ticked, move that level up one step, and listen again: the advice will have changed. Place, choose, teach, notice. That is the whole cycle.",
+  "seconds": 14.1
+ },
+ "od5-1-1": {
+  "text": "This page is about the course book. Each number is a unit. Blue units teach grammar at B1, pale ones review earlier levels, and yellow ones mix the two. Spend your time on blue, and move quickly through pale if the student already knows it.",
+  "seconds": 16.1
+ },
+ "od5-2-1": {
+  "text": "Here is B1 grammar that no unit heading in this book covers. Look inside the lessons first. If a point really is missing, add it yourself, in a lesson where the topic calls for it.",
+  "seconds": 12.1
+ },
+ "od5-3-1": {
+  "text": "Below, the units come in pairs, with one big question and one writing project. Start from the question, and let the student answer it before reading, and again at the end. The difference is what they learned.",
+  "seconds": 13.6
+ },
+ "od5-4-1": {
+  "text": "Each project has three goals: easier, on level, and harder. Choose one for each student. Everyone does the same project, and you simply expect different things from it.",
+  "seconds": 11.2
+ },
+ "level-1-1": {
+  "text": "Tap another step at any time, and I’ll follow you.",
+  "seconds": 3.4
+ },
+ "level-6-1": {
+  "text": "This is the full list for the level, one skill at a time. On the left is what to expect now, and on the right, what comes next. The highlighted words are the help a learner may still need, so give that help.",
+  "seconds": 13.7
+ },
+ "level-7-1": {
+  "text": "And here is the language side of the level.",
+  "seconds": 3.1
+ },
+ "level-8-1": {
+  "text": "When you are ready, go to the student tab, and use this with someone you teach.",
+  "seconds": 5.0
+ },
+ "ladder-1-1": {
+  "text": "Here you follow one ability from the first level to the last. Choose something you’re teaching this week, such as conversation or reading for information.",
+  "seconds": 9.7
+ },
+ "ladder-2-1": {
+  "text": "Read from the bottom up. Find your student’s level, then look one step above it. The words that change between the two are what to teach next: a longer text, a less familiar topic, or less help from you.",
+  "seconds": 13.6
+ },
+ "search-1-1": {
+  "text": "Already have a lesson in mind? Type its topic or activity here, such as film, letter or phone. You’ll see what learners can do with it, from the lowest level to the highest.",
+  "seconds": 11.6
+ },
+ "search-2-1": {
+  "text": "Pick the statement at your student’s level, or one step above, and make it the aim of the lesson. If you can say what the student will be able to do at the end, the lesson almost plans itself.",
+  "seconds": 11.7
+ },
+ "quiz-1-1": {
+  "text": "This quiz helps you recognise a level when you meet it. Read the statement, and look for clues. How long, how familiar, how much help? Words like simple, slow and familiar belong to the lower levels. Complex, abstract and implied belong higher up.",
+  "seconds": 16.9
+ },
+ "quiz-2-1": {
+  "text": "After you answer, compare it with the other levels to see why. A few questions a day is enough. Soon you’ll hear a student speak, and have a good idea of where they are.",
+  "seconds": 11.0
+ },
+ "notes-1-1": {
+  "text": "These notes say where everything comes from, and what to be careful with. The one to remember is this: expect uneven profiles. A student does not have one level. They have one for each skill, and it’s your eyes and ears that decide, not this page.",
+  "seconds": 16.2
+ }
+}
