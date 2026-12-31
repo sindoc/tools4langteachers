@@ -10,6 +10,7 @@ either in `xml/` or in what is made from it in `site/`.
 | Grammar, functions, vocabulary and topics by level | `xml/course/core-inventory.xml` | *British Council – EAQUALS Core Inventory for General English* | Rights remain with its publishers. |
 | Unit titles and grammar headings | `xml/course/oxford-discover.xml` | *Oxford Discover*, Oxford University Press | Rights remain with the publisher. Used here only to refer to the book. |
 | Voice of the audio companion | `web/audio/`, `site/audio/` | Synthetic speech, made with [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M). The words, in `xml/companion.xml`, are ours | The model is under Apache 2.0. |
+| The bird in the logo of Lutino | `xml/lutino.xml` | “Dove”, [Font Awesome Free](https://fontawesome.com/license/free) | CC BY 4.0. |
 | Logos in the footer | `xml/colophon.xml` | [Simple Icons](https://simpleicons.org/) | CC0 1.0. The logos are trademarks of their owners, used here only to link to those sites. |
 
 This project is independent. It is not affiliated with or endorsed by the Council of Europe,

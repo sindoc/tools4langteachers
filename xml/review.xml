@@ -4,7 +4,7 @@
 <review xmlns="https://sindoc.github.io/tools4langteachers/ns/site"
         xmlns:db="http://docbook.org/ns/docbook">
   <db:info>
-    <db:title>Review the planner</db:title>
+    <db:title>Review the CEFR Dashboard</db:title>
     <db:abstract>
       <db:para>The parts of the CEFR planner that need a teacher’s judgement, with room for comments, on screen or on paper.</db:para>
     </db:abstract>

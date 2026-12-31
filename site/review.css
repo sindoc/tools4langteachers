@@ -4,10 +4,6 @@
   padding-bottom: 22px;
 }
 
-.masthead a {
-  color: inherit;
-}
-
 .how p + p,
 .how label {
   margin-top: 12px;
@@ -149,7 +145,8 @@ textarea {
     color: #000;
   }
 
-  .link-groups,
+  .lutino,
+  .colophon,
   .masthead p,
   .how > :not(label, .aside),
   #message,

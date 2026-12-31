@@ -62,6 +62,16 @@ def files(folder: Path) -> set:
     return {f.relative_to(folder) for f in folder.rglob("*") if f.is_file()}
 
 
+def pictures() -> str:
+    """Name, bytes, width and height of the pictures for the feed: a PNG has its size in bytes 16 to 24."""
+    found = []
+    for f in sorted((HERE / "web" / "img").glob("*.png")):
+        data = f.read_bytes()
+        width, height = (int.from_bytes(data[i:i + 4], "big") for i in (16, 20))
+        found.append(f"img/{f.name} {len(data)} {width} {height}")
+    return "|".join(found)
+
+
 def unrecorded(site: Path) -> list:
     """Lines of the audio companion without a recording of these words. The browser reads them."""
     lines = json.loads((site / "data" / "companion.json").read_text(encoding="utf-8"))["lines"]
@@ -85,7 +95,8 @@ def main() -> int:
     with tempfile.TemporaryDirectory() as temp:
         made = Path(temp).resolve() / "site"
         print("Making      xslt/planner.xsl")
-        java(jars, *saxon, "-xsl:xslt/planner.xsl", f"-o:{made / 'index.html'}")
+        java(jars, *saxon, "-xsl:xslt/planner.xsl", f"-o:{made / 'index.html'}",
+             f"pictures={pictures()}")
         shutil.copytree(HERE / "web", made, dirs_exist_ok=True)
 
         silent = unrecorded(made)

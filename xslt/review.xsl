@@ -21,8 +21,9 @@
       </xsl:call-template>
       <body>
         <header class="band masthead">
+          <xsl:apply-templates select="/site:planner/site:lutino"/>
           <h1>{db:info/db:title}</h1>
-          <p><a href="index.html">Open the planner</a></p>
+          <p><a href="index.html">Open the CEFR Dashboard</a></p>
         </header>
         <main class="band">
           <section class="how">

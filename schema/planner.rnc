@@ -11,7 +11,7 @@ namespace xi      = "http://www.w3.org/2001/XInclude"
 namespace xlink   = "http://www.w3.org/1999/xlink"
 datatypes xsd = "http://www.w3.org/2001/XMLSchema-datatypes"
 
-start = planner | page | review | companion | changes | colophon | framework | summaries | scales | course | inventory | synonyms
+start = planner | page | review | companion | changes | lutino | colophon | framework | summaries | scales | course | inventory | synonyms
 
 # ── shared ────────────────────────────────────────────────────────────
 
@@ -37,6 +37,7 @@ planner =
     (review | xinclude),
     (companion | xinclude),
     (changes | xinclude),
+    (lutino | xinclude),
     (colophon | xinclude),
     element content { xinclude+ }
   }
@@ -106,21 +107,34 @@ changes =
       attribute date { xsd:dateTime { pattern = ".*Z" } },
       attribute version { xsd:token { pattern = "\d+\.\d+\.\d+" } }?,
       attribute xlink:href { xsd:anyURI },
-      title, para+
+      title, para+,
+      # a file in web/, with what it shows; the first one is the enclosure of the item
+      element picture { attribute src { xsd:token { pattern = "img/[a-z0-9\-]+\.png" } }, title, para }*
     }+
+  }
+
+# The bar at the top of every page, and the foot: the ways to the rest of Lutino.
+href  = attribute xlink:href { xsd:anyURI }
+place = element place { href, words }
+name  = element name { words }
+about = element about { words }
+linked-name = element name { href, words }
+
+lutino =
+  element lutino {
+    icon, linked-name,
+    element part { href, words },
+    element products { title, element product { href, name, about, place* }+ },
+    place*
   }
 
 colophon =
   element colophon {
-    element links {
-      title,
-      element place {
-        attribute xlink:href { xsd:anyURI },
-        icon,
-        element name { words },
-        element about { words }
-      }+
-    }+,
+    linked-name, about,
+    element division { href?, title, about?, place+ }+,
+    element follow { title, element profile { href, icon, name }+ },
+    element also { title, place+ }*,
+    element legal { linked-name, place+ },
     para
   }
 

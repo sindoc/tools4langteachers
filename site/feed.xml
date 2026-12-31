@@ -1,15 +1,92 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+<rss xmlns:atom="http://www.w3.org/2005/Atom"
+     xmlns:content="http://purl.org/rss/1.0/modules/content/"
+     xmlns:media="http://search.yahoo.com/mrss/"
+     version="2.0">
    <channel>
-      <title>Tools for language teachers: changes</title>
+      <title>CEFR Dashboard: what is new</title>
       <link>https://sindoc.github.io/tools4langteachers/</link>
-      <description>What is new in the CEFR planner for English teachers.</description>
+      <description>News of the CEFR Dashboard, a free tool for language teachers, by Lutino.</description>
       <language>en</language>
-      <lastBuildDate>Thu, 31 Dec 2026 12:42:46 GMT</lastBuildDate>
+      <lastBuildDate>Thu, 31 Dec 2026 13:17:02 GMT</lastBuildDate>
       <docs>https://www.rssboard.org/rss-specification</docs>
       <atom:link href="https://sindoc.github.io/tools4langteachers/feed.xml"
                  rel="self"
                  type="application/rss+xml"/>
+      <item>
+         <title>Version 1.1.0: The CEFR Dashboard joins Lutino, with a tour in pictures</title>
+         <link>https://sindoc.github.io/tools4langteachers/</link>
+         <description>The CEFR Dashboard shows language teachers where a student is on the European scale of language levels, and what to teach next. It is free and open source, and what you write about your students stays on your own device. It is now one of the digital products of Lutino: the bar at the top and the foot of every page take you to the others. CEFR descriptors in the pictures: © Council of Europe, 2020.</description>
+         <pubDate>Thu, 31 Dec 2026 13:17:02 GMT</pubDate>
+         <guid isPermaLink="false">tag:sindoc.github.io,2026:tools4langteachers/lutino-and-pictures</guid>
+         <enclosure url="https://sindoc.github.io/tools4langteachers/img/staircase.png"
+                    length="111116"
+                    type="image/png"/>
+         <content:encoded>&lt;p&gt;The CEFR Dashboard shows language teachers where a student is on the European scale of language levels, and what to teach next. It is free and open source, and what you write about your students stays on your own device.&lt;/p&gt;&lt;p&gt;It is now one of the digital products of Lutino: the bar at the top and the foot of every page take you to the others. CEFR descriptors in the pictures: © Council of Europe, 2020.&lt;/p&gt;&lt;h3&gt;See where a student is&lt;/h3&gt;&lt;p&gt;Four levels on one staircase: listening, reading, speaking and writing.&lt;/p&gt;&lt;p&gt;&lt;a href="https://sindoc.github.io/tools4langteachers/"&gt;&lt;img src="https://sindoc.github.io/tools4langteachers/img/staircase.png" width="1800" height="1125" alt="See where a student is" style="max-width:100%;height:auto"/&gt;&lt;/a&gt;&lt;/p&gt;&lt;h3&gt;Know what to teach next&lt;/h3&gt;&lt;p&gt;It starts with the weakest skill and lists the next can-do goals. Tick a goal when you have seen the student do it more than once.&lt;/p&gt;&lt;p&gt;&lt;a href="https://sindoc.github.io/tools4langteachers/"&gt;&lt;img src="https://sindoc.github.io/tools4langteachers/img/teach-next.png" width="1800" height="1125" alt="Know what to teach next" style="max-width:100%;height:auto"/&gt;&lt;/a&gt;&lt;/p&gt;&lt;h3&gt;Let a voice guide you&lt;/h3&gt;&lt;p&gt;An audio walkthrough follows the levels of your student, with a short text to read along, at 1×, 1.5× or 2×.&lt;/p&gt;&lt;p&gt;&lt;a href="https://sindoc.github.io/tools4langteachers/"&gt;&lt;img src="https://sindoc.github.io/tools4langteachers/img/audio-walkthrough.png" width="1800" height="1125" alt="Let a voice guide you" style="max-width:100%;height:auto"/&gt;&lt;/a&gt;&lt;/p&gt;&lt;h3&gt;Understand each level&lt;/h3&gt;&lt;p&gt;What a learner can do at a level, and not yet, for each skill.&lt;/p&gt;&lt;p&gt;&lt;a href="https://sindoc.github.io/tools4langteachers/"&gt;&lt;img src="https://sindoc.github.io/tools4langteachers/img/by-level.png" width="1800" height="1125" alt="Understand each level" style="max-width:100%;height:auto"/&gt;&lt;/a&gt;&lt;/p&gt;&lt;h3&gt;Plan with Oxford Discover 5&lt;/h3&gt;&lt;p&gt;See which units teach new B1 grammar and which are review.&lt;/p&gt;&lt;p&gt;&lt;a href="https://sindoc.github.io/tools4langteachers/"&gt;&lt;img src="https://sindoc.github.io/tools4langteachers/img/oxford-discover.png" width="1800" height="1125" alt="Plan with Oxford Discover 5" style="max-width:100%;height:auto"/&gt;&lt;/a&gt;&lt;/p&gt;&lt;h3&gt;Compare one ability across all levels&lt;/h3&gt;&lt;p&gt;Read upwards to see exactly what changes from one level to the next.&lt;/p&gt;&lt;p&gt;&lt;a href="https://sindoc.github.io/tools4langteachers/"&gt;&lt;img src="https://sindoc.github.io/tools4langteachers/img/one-scale.png" width="1800" height="1125" alt="Compare one ability across all levels" style="max-width:100%;height:auto"/&gt;&lt;/a&gt;&lt;/p&gt;&lt;h3&gt;Find any descriptor by word&lt;/h3&gt;&lt;p&gt;In English or French. Synonyms count: movie also finds film and cinema.&lt;/p&gt;&lt;p&gt;&lt;a href="https://sindoc.github.io/tools4langteachers/"&gt;&lt;img src="https://sindoc.github.io/tools4langteachers/img/search.png" width="1800" height="1125" alt="Find any descriptor by word" style="max-width:100%;height:auto"/&gt;&lt;/a&gt;&lt;/p&gt;</content:encoded>
+         <media:content url="https://sindoc.github.io/tools4langteachers/img/staircase.png"
+                        fileSize="111116"
+                        type="image/png"
+                        medium="image"
+                        width="1800"
+                        height="1125">
+            <media:title>See where a student is</media:title>
+            <media:description>Four levels on one staircase: listening, reading, speaking and writing.</media:description>
+         </media:content>
+         <media:content url="https://sindoc.github.io/tools4langteachers/img/teach-next.png"
+                        fileSize="264013"
+                        type="image/png"
+                        medium="image"
+                        width="1800"
+                        height="1125">
+            <media:title>Know what to teach next</media:title>
+            <media:description>It starts with the weakest skill and lists the next can-do goals. Tick a goal when you have seen the student do it more than once.</media:description>
+         </media:content>
+         <media:content url="https://sindoc.github.io/tools4langteachers/img/audio-walkthrough.png"
+                        fileSize="165587"
+                        type="image/png"
+                        medium="image"
+                        width="1800"
+                        height="1125">
+            <media:title>Let a voice guide you</media:title>
+            <media:description>An audio walkthrough follows the levels of your student, with a short text to read along, at 1×, 1.5× or 2×.</media:description>
+         </media:content>
+         <media:content url="https://sindoc.github.io/tools4langteachers/img/by-level.png"
+                        fileSize="221893"
+                        type="image/png"
+                        medium="image"
+                        width="1800"
+                        height="1125">
+            <media:title>Understand each level</media:title>
+            <media:description>What a learner can do at a level, and not yet, for each skill.</media:description>
+         </media:content>
+         <media:content url="https://sindoc.github.io/tools4langteachers/img/oxford-discover.png"
+                        fileSize="192019"
+                        type="image/png"
+                        medium="image"
+                        width="1800"
+                        height="1125">
+            <media:title>Plan with Oxford Discover 5</media:title>
+            <media:description>See which units teach new B1 grammar and which are review.</media:description>
+         </media:content>
+         <media:content url="https://sindoc.github.io/tools4langteachers/img/one-scale.png"
+                        fileSize="202130"
+                        type="image/png"
+                        medium="image"
+                        width="1800"
+                        height="1125">
+            <media:title>Compare one ability across all levels</media:title>
+            <media:description>Read upwards to see exactly what changes from one level to the next.</media:description>
+         </media:content>
+         <media:content url="https://sindoc.github.io/tools4langteachers/img/search.png"
+                        fileSize="155485"
+                        type="image/png"
+                        medium="image"
+                        width="1800"
+                        height="1125">
+            <media:title>Find any descriptor by word</media:title>
+            <media:description>In English or French. Synonyms count: movie also finds film and cinema.</media:description>
+         </media:content>
+      </item>
       <item>
          <title>Version 1.0.0: Audio walkthroughs guide you through every tab</title>
          <link>https://sindoc.github.io/tools4langteachers/</link>

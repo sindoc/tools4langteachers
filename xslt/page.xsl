@@ -60,37 +60,109 @@
       <xsl:for-each select="$style">
         <link rel="stylesheet" href="{.}"/>
       </xsl:for-each>
+      <script type="module" src="js/menu.js"/>
       <script type="module" src="{$script}"/>
     </head>
   </xsl:template>
 
+  <!-- The bar of Lutino, at the top of the masthead: js/menu.js opens it -->
+  <xsl:template match="site:lutino">
+    <div class="lutino">
+      <a class="brand" href="{site:name/@xlink:href}">
+        <xsl:call-template name="logo"/>
+        <span>{site:name}</span>
+      </a>
+      <a class="lutino-part" href="{site:part/@xlink:href}">{site:part}</a>
+      <nav aria-label="Lutino">
+        <button class="burger" type="button" aria-expanded="false" aria-controls="lutino-menu" aria-label="Lutino menu"><i/></button>
+        <div class="lutino-menu" id="lutino-menu">
+          <button class="opens" type="button" aria-expanded="false" aria-controls="lutino-products">{site:products/db:title}</button>
+          <div class="products" id="lutino-products" hidden="">
+            <xsl:for-each select="site:products/site:product">
+              <div>
+                <a href="{@xlink:href}"><b>{site:name}</b></a>
+                <p>{site:about}</p>
+                <xsl:apply-templates select="site:place"/>
+              </div>
+            </xsl:for-each>
+          </div>
+          <xsl:apply-templates select="site:place"/>
+        </div>
+      </nav>
+    </div>
+  </xsl:template>
+
+  <!-- The foot of lutino.io: where to go, whom to follow, and the small print -->
   <xsl:template match="site:colophon">
     <footer class="band colophon">
-      <div class="link-groups">
-        <xsl:apply-templates select="site:links"/>
+      <div class="who">
+        <p><a href="{site:name/@xlink:href}">{site:name}</a></p>
+        <p>{site:about}</p>
       </div>
-      <xsl:apply-templates select="db:para"/>
+      <nav class="divisions" aria-label="More on Lutino">
+        <xsl:for-each select="site:division">
+          <section>
+            <h2>
+              <xsl:choose>
+                <xsl:when test="@xlink:href"><a href="{@xlink:href}">{db:title}</a></xsl:when>
+                <xsl:otherwise>{db:title}</xsl:otherwise>
+              </xsl:choose>
+            </h2>
+            <xsl:for-each select="site:about"><p>{.}</p></xsl:for-each>
+            <xsl:call-template name="places"/>
+          </section>
+        </xsl:for-each>
+      </nav>
+      <div class="follow">
+        <h2>{site:follow/db:title}</h2>
+        <ul class="profiles">
+          <xsl:for-each select="site:follow/site:profile">
+            <li>
+              <a href="{@xlink:href}" rel="me">
+                <xsl:call-template name="logo"/>
+                <span>{site:name}</span>
+              </a>
+            </li>
+          </xsl:for-each>
+        </ul>
+        <xsl:for-each select="site:also">
+          <div class="also">
+            <b>{db:title}</b>
+            <xsl:call-template name="places"/>
+          </div>
+        </xsl:for-each>
+      </div>
+      <div class="legal">
+        <p>© 2026 <a href="{site:legal/site:name/@xlink:href}">{site:legal/site:name}</a></p>
+        <xsl:apply-templates select="db:para"/>
+        <xsl:for-each select="site:legal">
+          <xsl:call-template name="places"/>
+        </xsl:for-each>
+      </div>
     </footer>
   </xsl:template>
 
-  <xsl:template match="site:links">
-    <section>
-      <h2>{db:title}</h2>
-      <ul>
-        <xsl:for-each select="site:place">
-          <li>
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="{*:svg/@viewBox}" aria-hidden="true">
-              <xsl:apply-templates select="*:svg/*" mode="icon"/>
-            </svg>
-            <p><a href="{@xlink:href}">{site:name}</a> <small>{site:about}</small></p>
-          </li>
-        </xsl:for-each>
-      </ul>
-    </section>
+  <xsl:template name="places">
+    <ul>
+      <xsl:for-each select="site:place">
+        <li><xsl:apply-templates select="."/></li>
+      </xsl:for-each>
+    </ul>
+  </xsl:template>
+
+  <xsl:template match="site:place">
+    <a href="{@xlink:href}">{.}</a>
+  </xsl:template>
+
+  <xsl:template name="logo">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="{*:svg/@viewBox}" aria-hidden="true">
+      <xsl:apply-templates select="*:svg/*" mode="icon"/>
+    </svg>
   </xsl:template>
 
   <xsl:template name="masthead">
     <header class="band masthead">
+      <xsl:apply-templates select="site:lutino"/>
       <nav class="tabs" id="tabs">
         <xsl:for-each select="site:pages/site:page">
           <a href="#{@name}">{db:info/db:titleabbrev}</a>

@@ -1,15 +1,49 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?xml-model href="../schema/planner.rnc" type="application/relax-ng-compact-syntax"?>
 <!-- What changed, for the people who use the planner: the newest first.
+     A picture is a PNG in web/img/; feed readers and lutino.io can show it.
      xslt/feed.xsl makes feed.xml (RSS 2.0) from it.
      Add a change on top for every release. Keep the id of a published change: feed readers
      know a change by its id, and show it again as new if the id is different. -->
 <changes xmlns="https://sindoc.github.io/tools4langteachers/ns/site"
          xmlns:db="http://docbook.org/ns/docbook"
          xmlns:xlink="http://www.w3.org/1999/xlink">
-  <db:title>Tools for language teachers: changes</db:title>
-  <db:para>What is new in the CEFR planner for English teachers.</db:para>
+  <db:title>CEFR Dashboard: what is new</db:title>
+  <db:para>News of the CEFR Dashboard, a free tool for language teachers, by Lutino.</db:para>
 
+  <change id="lutino-and-pictures" date="2026-12-31T13:17:02Z" version="1.1.0" xlink:href="https://sindoc.github.io/tools4langteachers/">
+    <db:title>The CEFR Dashboard joins Lutino, with a tour in pictures</db:title>
+    <db:para>The CEFR Dashboard shows language teachers where a student is on the European scale of language levels, and what to teach next. It is free and open source, and what you write about your students stays on your own device.</db:para>
+    <db:para>It is now one of the digital products of Lutino: the bar at the top and the foot of every page take you to the others. CEFR descriptors in the pictures: © Council of Europe, 2020.</db:para>
+    <picture src="img/staircase.png">
+      <db:title>See where a student is</db:title>
+      <db:para>Four levels on one staircase: listening, reading, speaking and writing.</db:para>
+    </picture>
+    <picture src="img/teach-next.png">
+      <db:title>Know what to teach next</db:title>
+      <db:para>It starts with the weakest skill and lists the next can-do goals. Tick a goal when you have seen the student do it more than once.</db:para>
+    </picture>
+    <picture src="img/audio-walkthrough.png">
+      <db:title>Let a voice guide you</db:title>
+      <db:para>An audio walkthrough follows the levels of your student, with a short text to read along, at 1×, 1.5× or 2×.</db:para>
+    </picture>
+    <picture src="img/by-level.png">
+      <db:title>Understand each level</db:title>
+      <db:para>What a learner can do at a level, and not yet, for each skill.</db:para>
+    </picture>
+    <picture src="img/oxford-discover.png">
+      <db:title>Plan with Oxford Discover 5</db:title>
+      <db:para>See which units teach new B1 grammar and which are review.</db:para>
+    </picture>
+    <picture src="img/one-scale.png">
+      <db:title>Compare one ability across all levels</db:title>
+      <db:para>Read upwards to see exactly what changes from one level to the next.</db:para>
+    </picture>
+    <picture src="img/search.png">
+      <db:title>Find any descriptor by word</db:title>
+      <db:para>In English or French. Synonyms count: movie also finds film and cinema.</db:para>
+    </picture>
+  </change>
   <change id="audio-walkthroughs" date="2026-12-31T12:42:46Z" version="1.0.0" xlink:href="https://sindoc.github.io/tools4langteachers/">
     <db:title>Audio walkthroughs guide you through every tab</db:title>
     <db:para>Press play at the foot of any tab. A calm voice explains each step, with a short text to read along, at 1×, 1.5× or 2×. For a student it follows the levels you set: how to check them, how to teach the weakest skill, which language to teach and how to shape the lesson. By level, it explains how to teach each skill.</db:para>

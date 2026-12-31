@@ -6,7 +6,7 @@
          xmlns:xi="http://www.w3.org/2001/XInclude"
          xml:lang="en">
   <db:info>
-    <db:title>CEFR levels by skill</db:title>
+    <db:title>CEFR Dashboard</db:title>
     <db:abstract>
       <db:para>A planner for English teachers. Set a student’s CEFR level in listening, reading, speaking and writing on a blue staircase, see what to teach next, tick off can-do statements and save the profile. Includes an Oxford Discover 5 unit map with easier and harder goals, grammar and vocabulary by level, all CEFR 2020 descriptors in English and French, search and a quiz. Also known as a student progress tracker or can-do checklist.</db:para>
     </db:abstract>
@@ -31,6 +31,9 @@
 
   <!-- what changed, for the RSS feed -->
   <xi:include href="changes.xml"/>
+
+  <!-- the bar at the top of every page -->
+  <xi:include href="lutino.xml"/>
 
   <!-- the foot of every page -->
   <xi:include href="colophon.xml"/>

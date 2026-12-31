@@ -1,6 +1,8 @@
 <div align="center">
 
-# Tools for language teachers
+# CEFR Dashboard
+
+**Tools for language teachers**, one of the digital products of [Lutino](https://lutino.io/)
 
 **See where a student is on the CEFR, and what to teach next.**
 
@@ -160,9 +162,10 @@ This is how the XML looks:
 | The advice about a student | `<advice>` in the same file |
 | What to teach at each level | `xml/course/core-inventory.xml` |
 | What the audio companion says | `xml/companion.xml`, then [record it](#record-the-audio-companion) |
-| What is new, in the [RSS feed](https://sindoc.github.io/tools4langteachers/feed.xml) | `xml/changes.xml`: add a change on top for every release |
+| What is new, in the [RSS feed](https://sindoc.github.io/tools4langteachers/feed.xml) | `xml/changes.xml`: add a change on top for every release. Its pictures are PNG files in `web/img/` |
 | Words the search treats as the same | `xml/synonyms.xml` |
 | The text of a page | `xml/pages/` |
+| The Lutino bar and the foot of every page | `xml/lutino.xml`, `xml/colophon.xml` |
 | How it all looks in HTML | `xslt/`, `web/style.css` |
 
 **Teachers:** the [review page](https://sindoc.github.io/tools4langteachers/review.html) has the parts that need your
@@ -198,6 +201,7 @@ which sounds less natural and, in some browsers, comes from an online service.
 
 | Project | What it is |
 |---|---|
+| [Lutino](https://lutino.io/) | Digital products, consulting and an institute |
 | [The Diary of a #DataCitizen](https://lutino.substack.com/) | Podcast and blog |
 | [KnowYourAI](https://github.com/sindoc/knowyourai-framework) | A risk framework for AI |
 | [Public Knowledge Graph](https://sindoc.github.io/website/) | Linked notes on data and AI |
