@@ -1,2 +1,117 @@
-# tools4langteachers
-Starting with a tool to map students' skills against CEFR levels and potentially beyond
+<div align="center">
+
+# Tools for language teachers
+
+**See where a student is on the CEFR, and what to teach next.**
+
+[**Open the planner**](https://sindoc.github.io/tools4langteachers/) &nbsp;·&nbsp; [Run it on your computer](#run-it-on-your-computer) &nbsp;·&nbsp; [Privacy](#where-your-students-are-kept)
+
+[![site](https://github.com/sindoc/tools4langteachers/actions/workflows/site.yml/badge.svg)](https://github.com/sindoc/tools4langteachers/actions/workflows/site.yml)
+[![Code: GPL v3](https://img.shields.io/badge/code-GPLv3-1747c9)](LICENSE)
+![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-1747c9)
+![No dependencies](https://img.shields.io/badge/dependencies-none-ffd83d)
+
+<a href="https://sindoc.github.io/tools4langteachers/"><img src="docs/planner.png" width="820" alt="The planner: a blue staircase of CEFR levels, with an example student between A2 and B1"></a>
+
+</div>
+
+## Plan for one student in five minutes
+
+1. **Start a new student.** Use a nickname or initials.
+2. **Set four levels**: listening, reading, speaking and writing. Pick the highest level that is true on most days.
+3. **Read "Teach next".** It starts with the weakest skill and lists the next can-do goals.
+4. **Tick a goal** when you have seen the student do it more than once.
+5. **Move the level up** when most goals are ticked.
+
+## What is inside
+
+| Tab | Use it to |
+|---|---|
+| **A student** | Keep a profile per student, see the next goals, and the grammar and vocabulary to teach now |
+| **Oxford Discover 5** | See which units suit the level, with an easier and a harder goal for each project |
+| **By level** | Read what a learner can do at a level, and not yet; copy it as a checklist |
+| **One scale, all levels** | Compare one ability from Pre-A1 to C2 |
+| **Search** | Find any descriptor by word, in English or French |
+| **Quiz me** | Practise recognising levels |
+| **Notes** | Read how the data was made, and its limits |
+
+<table>
+<tr>
+<td width="50%"><img src="docs/od5.png" alt="Oxford Discover 5 units coloured by grammar level"></td>
+<td width="50%"><img src="docs/ladder.png" alt="One CEFR scale from B1 to C2, with conditions highlighted"></td>
+</tr>
+<tr>
+<td align="center"><sub>Which units are really B1?</sub></td>
+<td align="center"><sub>What changes from one level to the next?</sub></td>
+</tr>
+</table>
+
+## Where your students are kept
+
+| | On the website | On your computer |
+|---|---|---|
+| **Stored in** | The browser you are using | `students.db`, a SQLite file |
+| **Sent anywhere?** | No | No |
+| **Seen in your other browsers** | No | Yes, on the same computer |
+| **Clearing browser data** | Deletes them | Does not touch them |
+| **Backup** | None | Stop the tool and copy the file |
+
+The page loads its font from Google Fonts; student data is not part of that request.
+Keep health and family details out, wherever you use it.
+
+## Run it on your computer
+
+You need [Python](https://www.python.org/downloads/) 3.9 or newer, and nothing else.
+
+```bash
+git clone https://github.com/sindoc/tools4langteachers.git
+cd tools4langteachers
+python langlearning.py start      # opens http://localhost:8460/
+python langlearning.py status
+python langlearning.py stop
+```
+
+On Windows you can double-click `start.cmd`. On macOS and Linux the command may be `python3`.
+Only your own computer can open it.
+
+<details>
+<summary><b>Options, and questions you can ask the database</b></summary>
+
+`start` also takes `--port 9000`, `--no-browser`, `--foreground` and `--dir DIR`, for a folder with its own `site/` and `students.db`.
+
+```sql
+-- everyone still below B1 in writing
+SELECT name, writing FROM students WHERE writing IN ('Pre-A1', 'A1', 'A2', 'A2+');
+
+-- goals ticked per student
+SELECT name, count(descriptor) AS ticked
+FROM students LEFT JOIN goals ON goals.student = students.id
+GROUP BY students.id ORDER BY ticked DESC;
+```
+
+`goals.descriptor` is the number shown as `#320` on the page, and `n` in `site/descriptors.json`.
+
+</details>
+
+## Change it
+
+| File | What it is |
+|---|---|
+| `site/course.js` | The course data. **Teaching another book? Start here.** |
+| `site/descriptors.json` | The CEFR descriptors, English and French |
+| `site/index.html` | The page |
+| `site/storage.js` | Chooses between the browser and `students.db` |
+| `langlearning.py` | The local server |
+
+```bash
+python -m unittest tests.test_langlearning
+```
+
+A push to `main` is tested, then published to GitHub Pages.
+
+## Licence and sources
+
+The code is under the [GNU GPL v3](LICENSE). **The teaching content is not**: the CEFR descriptors are
+© Council of Europe, 2020, for non-commercial use with the source named. See [NOTICE.md](NOTICE.md) before
+you reuse them. This project is not affiliated with the Council of Europe, the British Council, Eaquals or
+Oxford University Press.
