@@ -26,6 +26,9 @@
   <!-- a page of its own, for teachers who review the content -->
   <xi:include href="review.xml"/>
 
+  <!-- the foot of every page -->
+  <xi:include href="colophon.xml"/>
+
   <!-- what the pages are made from -->
   <content>
     <xi:include href="cefr/framework.xml"/>

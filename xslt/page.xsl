@@ -3,6 +3,7 @@
                 xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
                 xmlns:xs="http://www.w3.org/2001/XMLSchema"
                 xmlns:db="http://docbook.org/ns/docbook"
+                xmlns:xlink="http://www.w3.org/1999/xlink"
                 xmlns:site="https://sindoc.github.io/tools4langteachers/ns/site"
                 xmlns:cefr="https://sindoc.github.io/tools4langteachers/ns/cefr"
                 xmlns:course="https://sindoc.github.io/tools4langteachers/ns/course"
@@ -37,6 +38,7 @@
         <main>
           <xsl:apply-templates select="site:pages/site:page"/>
         </main>
+        <xsl:apply-templates select="site:colophon"/>
       </body>
     </html>
   </xsl:template>
@@ -58,6 +60,31 @@
       </xsl:for-each>
       <script type="module" src="{$script}"/>
     </head>
+  </xsl:template>
+
+  <xsl:template match="site:colophon">
+    <footer class="band colophon">
+      <div class="link-groups">
+        <xsl:apply-templates select="site:links"/>
+      </div>
+      <xsl:apply-templates select="db:para"/>
+    </footer>
+  </xsl:template>
+
+  <xsl:template match="site:links">
+    <section>
+      <h2>{db:title}</h2>
+      <ul>
+        <xsl:for-each select="site:place">
+          <li>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="{*:svg/@viewBox}" aria-hidden="true">
+              <xsl:apply-templates select="*:svg/*" mode="icon"/>
+            </svg>
+            <p><a href="{@xlink:href}">{site:name}</a> <small>{site:about}</small></p>
+          </li>
+        </xsl:for-each>
+      </ul>
+    </section>
   </xsl:template>
 
   <xsl:template name="masthead">

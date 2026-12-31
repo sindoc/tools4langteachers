@@ -201,6 +201,7 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 class Server(ThreadingHTTPServer):
+    request_queue_size = 128     # a page asks for many files at once; with the usual 5, some are refused
     daemon_threads = False                              # a save under way is finished before the end
     allow_reuse_address = os.name != "nt"               # on Windows it would let two servers share the port
 
@@ -339,7 +340,8 @@ def add_langlearning_commands(parser) -> None:
 
 
 def main(words=None) -> int:
-    parser = argparse.ArgumentParser(prog="langlearning.py", description="The CEFR planner on your own computer")
+    parser = argparse.ArgumentParser(prog="langlearning.py", description="The CEFR planner on your own computer",
+                                     epilog="Made with <3 by Sina K. Heshmati aka. SinDoc as Free Software (GNU GPL v3)")
     add_langlearning_commands(parser)
     args = parser.parse_args(words)
     return args.func(args)

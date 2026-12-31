@@ -167,9 +167,24 @@ exists, that the three goals of a project go up in level, that every unit named 
 Do not edit `site/`: it is made by the build, and kept here so that the tool runs without Java.
 A push to `main` is tested, built again and published to GitHub Pages.
 
+## More from SinDoc
+
+| Project | What it is |
+|---|---|
+| [The Diary of a #DataCitizen](https://lutino.substack.com/) | Podcast and blog |
+| [KnowYourAI](https://github.com/sindoc/knowyourai-framework) | A risk framework for AI |
+| [Public Knowledge Graph](https://sindoc.github.io/website/) | Linked notes on data and AI |
+| [Open Source tools for Collibra](https://github.com/sindoc/collibra) | For interacting with the Collibra platform |
+| [Singine](https://github.com/sindoc/singine) | A command line that runs agents and local tools |
+| [SilkPage](https://github.com/sindoc/silkpage) | Websites from XML |
+
+[GitHub](https://github.com/sindoc) · [LinkedIn](https://www.linkedin.com/in/sinaheshmati) · [YouTube](https://youtube.com/@sindoc42) · [Mastodon](https://mastodon.social/@sindoc) · [Bluesky](https://bsky.app/profile/sindoc.bsky.social) · [X](https://x.com/sindoc) · [Reddit](https://www.reddit.com/user/sindoc) · [Strava](https://www.strava.com/athletes/sina_heshmati)
+
 ## Licence and sources
 
 The code is under the [GNU GPL v3](LICENSE). **The teaching content is not**: the CEFR descriptors are
 © Council of Europe, 2020, for non-commercial use with the source named. See [NOTICE.md](NOTICE.md) before
 you reuse them. This project is not affiliated with the Council of Europe, the British Council, Eaquals or
 Oxford University Press.
+
+Made with ❤️ by [Sina K. Heshmati aka. SinDoc](https://github.com/sindoc) as Free Software.

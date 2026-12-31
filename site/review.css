@@ -149,6 +149,7 @@ textarea {
     color: #000;
   }
 
+  .link-groups,
   .masthead p,
   .how > :not(label, .aside),
   #message,

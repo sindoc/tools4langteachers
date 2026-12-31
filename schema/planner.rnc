@@ -11,7 +11,7 @@ namespace xi      = "http://www.w3.org/2001/XInclude"
 namespace xlink   = "http://www.w3.org/1999/xlink"
 datatypes xsd = "http://www.w3.org/2001/XMLSchema-datatypes"
 
-start = planner | page | review | framework | summaries | scales | course | inventory | synonyms
+start = planner | page | review | colophon | framework | summaries | scales | course | inventory | synonyms
 
 # ── shared ────────────────────────────────────────────────────────────
 
@@ -35,6 +35,7 @@ planner =
     element db:info { title, element db:abstract { para } },
     element pages { (page | xinclude)+ },
     (review | xinclude),
+    (colophon | xinclude),
     element content { xinclude+ }
   }
 
@@ -58,6 +59,21 @@ review =
       | element themes-to-review { book-ref }
       | element conditions-to-review { empty } )
     }+
+  }
+
+# The foot of every page: links in groups, then who made it.
+colophon =
+  element colophon {
+    element links {
+      title,
+      element place {
+        attribute xlink:href { xsd:anyURI },
+        icon,
+        element name { words },
+        element about { words }
+      }+
+    }+,
+    para
   }
 
 block = para | important | section | widget

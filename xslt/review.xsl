@@ -36,6 +36,7 @@
           </section>
           <xsl:apply-templates select="site:review-part"/>
         </main>
+        <xsl:apply-templates select="/site:planner/site:colophon"/>
       </body>
     </html>
   </xsl:template>

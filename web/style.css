@@ -72,6 +72,71 @@ button {
   box-shadow: 0 0 0 2px #10183a;
 }
 
+/* ── The foot of the page ────────────────────────────────────────────── */
+
+.colophon {
+  margin-top: 32px;
+  background: var(--soft);
+}
+
+.colophon a {
+  color: inherit;
+}
+
+.colophon > p {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1.5px solid var(--line);
+  color: var(--dim);
+  text-align: center;
+}
+
+.link-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 40px;
+}
+
+@media (max-width: 700px) {
+  .link-groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.link-groups h2 {
+  font-size: 20px;
+}
+
+.link-groups ul {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link-groups li {
+  display: flex;
+  gap: 12px;
+  padding: 6px 0;
+}
+
+.link-groups svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  fill: currentColor;
+}
+
+.link-groups a {
+  font-weight: 600;
+}
+
+.link-groups small {
+  margin-left: 4px;
+  color: var(--dim);
+  font-size: 14px;
+}
+
 /* ── Buttons and fields ──────────────────────────────────────────────── */
 
 .choices {
