@@ -150,7 +150,8 @@ This is how the XML looks:
 | The text of a page | `xml/pages/` |
 | How it all looks in HTML | `xslt/`, `web/style.css` |
 
-**Teachers:** you can edit these on GitHub with the pencil button, or
+**Teachers:** the [review page](https://sindoc.github.io/tools4langteachers/review.html) has the parts that need your
+judgement, with room for comments, on screen or on paper. You can also edit these on GitHub with the pencil button, or
 [open an issue](https://github.com/sindoc/tools4langteachers/issues) and quote the number of the descriptor, such as #320.
 
 Then make the site:

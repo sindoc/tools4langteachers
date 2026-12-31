@@ -26,17 +26,10 @@
 
   <xsl:template match="site:planner">
     <html lang="{@xml:lang}" data-descriptors="en">
-      <head>
-        <xsl:comment> Made from XML with XSLT 3.0. Study it, change it: https://github.com/sindoc/tools4langteachers </xsl:comment>
-        <meta charset="utf-8"/>
-        <meta name="viewport" content="width=device-width, initial-scale=1"/>
-        <title>{db:info/db:title}</title>
-        <meta name="description" content="{normalize-space(db:info/db:abstract)}"/>
-        <link rel="icon" href="data:,"/>
-        <link rel="stylesheet" href="{$font}"/>
-        <link rel="stylesheet" href="style.css"/>
-        <script type="module" src="js/main.js"/>
-      </head>
+      <xsl:call-template name="head">
+        <xsl:with-param name="style" select="'style.css'"/>
+        <xsl:with-param name="script" select="'js/main.js'"/>
+      </xsl:call-template>
       <body>
         <xsl:call-template name="icons"/>
         <xsl:call-template name="masthead"/>
@@ -46,6 +39,25 @@
         </main>
       </body>
     </html>
+  </xsl:template>
+
+  <!-- For a planner or a review: anything with db:info -->
+  <xsl:template name="head">
+    <xsl:param name="style" as="xs:string+"/>
+    <xsl:param name="script" as="xs:string"/>
+    <head>
+      <xsl:comment> Made from XML with XSLT 3.0. Study it, change it: https://github.com/sindoc/tools4langteachers </xsl:comment>
+      <meta charset="utf-8"/>
+      <meta name="viewport" content="width=device-width, initial-scale=1"/>
+      <title>{db:info/db:title}</title>
+      <meta name="description" content="{normalize-space(db:info/db:abstract)}"/>
+      <link rel="icon" href="data:,"/>
+      <link rel="stylesheet" href="{$font}"/>
+      <xsl:for-each select="$style">
+        <link rel="stylesheet" href="{.}"/>
+      </xsl:for-each>
+      <script type="module" src="{$script}"/>
+    </head>
   </xsl:template>
 
   <xsl:template name="masthead">

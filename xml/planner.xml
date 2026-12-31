@@ -23,6 +23,9 @@
     <xi:include href="pages/notes.xml"/>
   </pages>
 
+  <!-- a page of its own, for teachers who review the content -->
+  <xi:include href="review.xml"/>
+
   <!-- what the pages are made from -->
   <content>
     <xi:include href="cefr/framework.xml"/>

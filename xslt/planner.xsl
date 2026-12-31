@@ -14,6 +14,7 @@
 
          index.html              the page: page.xsl, docbook.xsl, cefr.xsl, course.xsl;
                                  layout.xsl breaks its lines
+         review.html             the page for reviewers: review.xsl
          data/*.json             the same content for the scripts: json.xsl
 
        XSLT 3.0; tested with Saxon-HE 12. Run it with: python build.py -->
@@ -22,6 +23,7 @@
   <xsl:include href="docbook.xsl"/>
   <xsl:include href="cefr.xsl"/>
   <xsl:include href="course.xsl"/>
+  <xsl:include href="review.xsl"/>
   <xsl:include href="json.xsl"/>
   <xsl:include href="layout.xsl"/>
 
@@ -43,6 +45,13 @@
       <xsl:apply-templates select="site:planner"/>
     </xsl:variable>
     <xsl:apply-templates select="$page" mode="layout"/>
+
+    <xsl:variable name="review">
+      <xsl:apply-templates select="site:planner/site:review"/>
+    </xsl:variable>
+    <xsl:result-document href="review.html">
+      <xsl:apply-templates select="$review" mode="layout"/>
+    </xsl:result-document>
 
     <xsl:variable name="content" select="site:planner/site:content"/>
     <xsl:result-document href="data/descriptors.json" format="json">

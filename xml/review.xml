@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="../schema/planner.rnc" type="application/relax-ng-compact-syntax"?>
+<!-- The page for teachers who review the content: review.html, on screen or on paper. -->
+<review xmlns="https://sindoc.github.io/tools4langteachers/ns/site"
+        xmlns:db="http://docbook.org/ns/docbook">
+  <db:info>
+    <db:title>Review the planner</db:title>
+    <db:abstract>
+      <db:para>The parts of the CEFR planner that need a teacher’s judgement, with room for comments, on screen or on paper.</db:para>
+    </db:abstract>
+  </db:info>
+  <db:para>These three parts of the planner were written or chosen for it. They are not the words of the Council of Europe or Oxford University Press, so please say where they are wrong. You do not have to do all three.</db:para>
+  <db:para><db:emphasis role="strong">On screen:</db:emphasis> choose, type, then copy your comments into an e-mail. They stay in this browser until you do. <db:emphasis role="strong">On paper:</db:emphasis> print one part or all of it, and write in the boxes.</db:para>
+  <db:para role="aside">CEFR descriptors: Companion volume, © Council of Europe, 2020. Unit titles and grammar headings: Oxford Discover, Oxford University Press. This planner is independent of both.</db:para>
+
+  <review-part name="summaries">
+    <db:title>What a learner can do, and not yet</db:title>
+    <db:para>Each summary was written from the CEFR descriptors under it. Is it true to them, and would it help you to place a student?</db:para>
+    <summaries-to-review/>
+  </review-part>
+
+  <review-part name="themes">
+    <db:title>Oxford Discover 5: levels and goals</db:title>
+    <db:para>Is the level of each unit’s grammar right? Do the three writing goals suit the project, for a weaker, an average and a stronger student?</db:para>
+    <themes-to-review book="OD5"/>
+  </review-part>
+
+  <review-part name="conditions">
+    <db:title>Highlighted conditions</db:title>
+    <db:para>The highlight should cover the help or the limit that a descriptor sets, such as <db:phrase role="condition">provided people speak clearly</db:phrase>, and nothing else. It was picked out automatically. Tick the ones that are wrong. Descriptors without a highlight are not listed here; if you know of one that should have it, give its number.</db:para>
+    <conditions-to-review/>
+  </review-part>
+</review>

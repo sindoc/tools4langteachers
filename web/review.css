@@ -1,0 +1,218 @@
+/* review.html, on top of style.css. The last section is for paper. */
+
+.masthead {
+  padding-bottom: 22px;
+}
+
+.masthead a {
+  color: inherit;
+}
+
+.how p + p,
+.how label {
+  margin-top: 12px;
+}
+
+.how label {
+  display: block;
+  max-width: 340px;
+}
+
+.how input {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1.5px solid var(--dim);
+  border-radius: 6px;
+  background: var(--bg);
+}
+
+.how .toolbar {
+  justify-content: flex-start;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.review-part {
+  margin-top: 56px;
+}
+
+.review-part > .button,
+.review-part > .choices {
+  margin-top: 14px;
+}
+
+.level {
+  margin-top: 36px;
+  font-size: 24px;
+}
+
+.to-review {
+  margin-top: 16px;
+  padding: 16px 0;
+  border-top: 1.5px solid var(--line);
+}
+
+.to-review > h4 {
+  margin: 0 0 6px;
+  color: var(--c, inherit);
+  font-size: 18px;
+}
+
+.to-review > .theme {
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
+.sources {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  color: var(--dim);
+  font-size: 14px;
+}
+
+.judgement {
+  display: flex;
+  gap: 18px;
+  align-items: start;
+  margin-top: 14px;
+}
+
+.judgement > div {
+  flex: none;
+}
+
+.judgement label {
+  display: block;
+  min-height: 28px;
+  white-space: nowrap;
+}
+
+textarea {
+  width: 100%;
+  min-height: 60px;
+  padding: 8px 12px;
+  border: 1.5px solid var(--dim);
+  border-radius: 6px;
+  background: var(--bg);
+  color: inherit;
+  font: inherit;
+  resize: vertical;
+  field-sizing: content;
+}
+
+.tick {
+  display: grid;
+  grid-template-columns: 20px 58px 1fr;
+  gap: 8px;
+  max-width: 90ch;
+  padding: 6px 0;
+}
+
+.tick input {
+  width: 18px;
+  height: 18px;
+  margin: 3px 0 0;
+}
+
+.tick + textarea {
+  margin-top: 8px;
+}
+
+/* In one language, leave out what is marked only in the other. */
+[data-descriptors=en] [data-marked=fr],
+[data-descriptors=fr] [data-marked=en] {
+  display: none;
+}
+
+/* ── On paper ──────────────────────────────────────────────────────── */
+
+@media print {
+  :root {
+    color-scheme: light;
+  }
+
+  body {
+    font-size: 10.5pt;
+  }
+
+  .band,
+  .masthead {
+    padding: 0;
+  }
+
+  .masthead,
+  .masthead * {
+    background: none;
+    color: #000;
+  }
+
+  .masthead p,
+  .how > :not(label, .aside),
+  #message,
+  .review-part .button,
+  .review-part .choices {
+    display: none;
+  }
+
+  /* <body data-print="themes"> prints that part only */
+  [data-print=summaries] .review-part:not(#summaries),
+  [data-print=themes] .review-part:not(#themes),
+  [data-print=conditions] .review-part:not(#conditions) {
+    display: none;
+  }
+
+  .review-part {
+    margin-top: 16pt;
+  }
+
+  .review-part + .review-part {
+    break-before: page;
+  }
+
+  body[data-print] .review-part {
+    break-before: auto;
+  }
+
+  .level,
+  h2,
+  h4 {
+    break-after: avoid;
+  }
+
+  .to-review:not(:has(.tick)),
+  .tick {
+    break-inside: avoid;
+  }
+
+  .goals-by-aim > div[class],
+  .goals-by-aim > div[class] * {
+    background: none;
+    color: #000;
+  }
+
+  .goals-by-aim > div {
+    border: 1pt solid #888;
+  }
+
+  mark {
+    print-color-adjust: exact;
+    text-decoration: underline;
+  }
+
+  .tick {
+    padding: 3pt 0;
+  }
+
+  textarea {
+    min-height: 54pt;
+    border: 1pt solid #888;
+    resize: none;
+  }
+
+  textarea::placeholder {
+    color: #888;
+  }
+}

@@ -11,7 +11,7 @@ namespace xi      = "http://www.w3.org/2001/XInclude"
 namespace xlink   = "http://www.w3.org/1999/xlink"
 datatypes xsd = "http://www.w3.org/2001/XMLSchema-datatypes"
 
-start = planner | page | framework | summaries | scales | course | inventory | synonyms
+start = planner | page | review | framework | summaries | scales | course | inventory | synonyms
 
 # ── shared ────────────────────────────────────────────────────────────
 
@@ -34,6 +34,7 @@ planner =
     attribute xml:lang { "en" },
     element db:info { title, element db:abstract { para } },
     element pages { (page | xinclude)+ },
+    (review | xinclude),
     element content { xinclude+ }
   }
 
@@ -44,6 +45,19 @@ page =
     attribute name { xsd:NCName },
     element db:info { title, element db:titleabbrev { text } },
     (block+ | element part { block+ }+ | simplesect+)
+  }
+
+review =
+  element review {
+    element db:info { title, element db:abstract { para } },
+    para+,
+    element review-part {
+      attribute name { "summaries" | "themes" | "conditions" },    # review.css knows these
+      title, para+,
+      ( element summaries-to-review { empty }
+      | element themes-to-review { book-ref }
+      | element conditions-to-review { empty } )
+    }+
   }
 
 block = para | important | section | widget
