@@ -31,7 +31,7 @@
 | **Oxford Discover 5** | See which units suit the level, with an easier and a harder goal for each project |
 | **By level** | Read what a learner can do at a level, and not yet; copy it as a checklist |
 | **One scale, all levels** | Compare one ability from Pre-A1 to C2 |
-| **Search** | Find any descriptor by word, in English or French |
+| **Search** | Find any descriptor by word, in English or French. Synonyms count: *movie* finds *film*, *vacation* finds *holiday* |
 | **Quiz me** | Practise recognising levels |
 | **Notes** | Read how the data was made, and its limits |
 
@@ -98,6 +98,8 @@ GROUP BY students.id ORDER BY ticked DESC;
 | File | What it is |
 |---|---|
 | `site/course.js` | The course data. **Teaching another book? Start here.** |
+| `site/synonyms.js` | Words the search treats as the same. **Easy to add to**: one line per idea |
+| `site/search.js` | The search |
 | `site/descriptors.json` | The CEFR descriptors, English and French |
 | `site/index.html` | The page |
 | `site/storage.js` | Chooses between the browser and `students.db` |
@@ -105,6 +107,7 @@ GROUP BY students.id ORDER BY ticked DESC;
 
 ```bash
 python -m unittest tests.test_langlearning
+node --test tests/search.test.mjs        # needs Node.js; the tool itself does not
 ```
 
 A push to `main` is tested, then published to GitHub Pages.
