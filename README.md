@@ -209,7 +209,7 @@ which sounds less natural and, in some browsers, comes from an online service.
 | [Singine](https://github.com/sindoc/singine) | A command line that runs agents and local tools |
 | [SilkPage](https://github.com/sindoc/silkpage) | Websites from XML |
 
-[GitHub](https://github.com/sindoc) · [LinkedIn](https://www.linkedin.com/in/sinaheshmati) · [YouTube](https://youtube.com/@sindoc42) · [Mastodon](https://mastodon.social/@sindoc) · [Bluesky](https://bsky.app/profile/sindoc.bsky.social) · [X](https://x.com/sindoc) · [Reddit](https://www.reddit.com/user/sindoc) · [Strava](https://www.strava.com/athletes/72432385)
+[GitHub](https://github.com/sindoc) · [LinkedIn](https://www.linkedin.com/in/sinaheshmati) · [YouTube](https://youtube.com/@sindoc42) · [Mastodon](https://mastodon.social/@sindoc) · [Bluesky](https://bsky.app/profile/sindoc.bsky.social) · [X](https://x.com/sindoc) · [Reddit](https://www.reddit.com/user/sindoc42) · [Strava](https://www.strava.com/athletes/72432385)
 
 ## Licence and sources
 

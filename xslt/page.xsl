@@ -72,7 +72,7 @@
         <xsl:call-template name="logo"/>
         <span>{site:name}</span>
       </a>
-      <a class="lutino-part" href="{site:part/@xlink:href}">{site:part}</a>
+      <span class="lutino-part">{site:part}</span>
       <nav aria-label="Lutino">
         <button class="burger" type="button" aria-expanded="false" aria-controls="lutino-menu" aria-label="Lutino menu"><i/></button>
         <div class="lutino-menu" id="lutino-menu">

@@ -123,7 +123,7 @@ linked-name = element name { href, words }
 lutino =
   element lutino {
     icon, linked-name,
-    element part { href, words },
+    element part { words },
     element products { title, element product { href, name, about, place* }+ },
     place*
   }
